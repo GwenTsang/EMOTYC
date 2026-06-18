@@ -1,0 +1,782 @@
+﻿domain,_original_idx,TEXT,n_errors_12_EMOTYC_1,hamming_12_EMOTYC_1,jaccard_error_12_EMOTYC_1,n_errors_12_EMOTYC_2,hamming_12_EMOTYC_2,jaccard_error_12_EMOTYC_2,delta_n_errors_12,status_EMOTYC_2_vs_1
+CyberAggAdo,0,Ho pk vous insulter Paul ?,2,0.1666666666666666,1.0,0,0.0,0.0,-2,improved
+CyberAggAdo,1,parce qu'il est gros,2,0.1666666666666666,1.0,2,0.1666666666666666,1.0,0,unchanged
+CyberAggAdo,2,Mais frere t casiment aussi obèse que lui gros chien,3,0.25,1.0,3,0.25,1.0,0,unchanged
+CyberAggAdo,3,bah alors on a les nerfs?,2,0.1666666666666666,1.0,1,0.0833333333333333,1.0,-1,improved
+CyberAggAdo,4,nn,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,5,mais c pas cool,2,0.1666666666666666,1.0,2,0.1666666666666666,1.0,0,unchanged
+CyberAggAdo,6,vous faites pitié,3,0.25,1.0,3,0.25,0.75,0,unchanged
+CyberAggAdo,7,pk ?,1,0.0833333333333333,1.0,0,0.0,0.0,-1,improved
+CyberAggAdo,8,tg,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,9,Oe pk tu parles,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,10,oe moi aussi,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,11,bon frerot raconte pas ta vie,1,0.0833333333333333,1.0,0,0.0,0.0,-1,improved
+CyberAggAdo,12,j'avoue,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,13,mais on t'as meme pas parler a toi,1,0.0833333333333333,0.5,1,0.0833333333333333,0.5,0,unchanged
+CyberAggAdo,14,mais frere t insulte Paul,2,0.1666666666666666,1.0,0,0.0,0.0,-2,improved
+CyberAggAdo,15,psq il merite,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,16,en même temps vu comme il est gros,2,0.1666666666666666,1.0,2,0.1666666666666666,1.0,0,unchanged
+CyberAggAdo,17,mskn il a pas d ami,2,0.1666666666666666,1.0,1,0.0833333333333333,1.0,-1,improved
+CyberAggAdo,18,Ah pk Si il ma moi,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,19,t payé combien ?,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,20,c ta mere que je paye julien,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,21,vous voulez pas arreter au pire,0,0.0,0.0,2,0.1666666666666666,1.0,2,worsened
+CyberAggAdo,22,on est dans le monde des bisounours mv,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,23,Julien enlève la vidéo des réseaux,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,24,mmmh,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,25,non laisse c'est drôle,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,26,nan c trop marrant,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,27,laisse moi reflechir ptdr jamais,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,28,en quoi c drole,2,0.1666666666666666,1.0,0,0.0,0.0,-2,improved
+CyberAggAdo,29,je l'enleve contre un truc,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,30,vous etes des gamins,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,31,au pire julien t'enleve la vidéo,1,0.0833333333333333,1.0,0,0.0,0.0,-1,improved
+CyberAggAdo,32,et on en parle plus,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,33,pierre personne t'as demandé ton avis,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,34,voila merci thibaut,1,0.0833333333333333,1.0,0,0.0,0.0,-1,improved
+CyberAggAdo,35,seulement si tu accepte de faire mes devoirs jusqu'a la fin de l annee ou sinon tout le lycée la verra,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,36,brice ferme la,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,37,non mais je vais pas faire tes devoirs ! T'es malade toi !,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,38,ouhh ça insulte,2,0.1666666666666666,1.0,3,0.25,1.0,1,worsened
+CyberAggAdo,39,arrête de l'insulter toi,1,0.0833333333333333,1.0,2,0.1666666666666666,1.0,1,worsened
+CyberAggAdo,40,mais il veut quoi pierre ca le suce ou quoi,0,0.0,0.0,1,0.0833333333333333,1.0,1,worsened
+CyberAggAdo,41,c sur que avec ton 4 de moyenne tu vas pas aller loin julien,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,42,frr ta 2 de moyenne,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,43,t expert en informatique pour savoir j ai combien de moyenne ?trouve autre chose stp au lieu de raconter de la merde,0,0.0,0.0,1,0.0833333333333333,1.0,1,worsened
+CyberAggAdo,44,ah oe ça taille sur les notes tellement t'as r a dire,0,0.0,0.0,1,0.0833333333333333,1.0,1,worsened
+CyberAggAdo,45,grv bande d omellete,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,46,Je taille pas je dis juste se que je pense,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,47,au pire vos gueule,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,48,bah revois tes sources tdc,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,49,faites la paix et cassez pas la tete c grv bande de brut,1,0.0833333333333333,1.0,0,0.0,0.0,-1,improved
+CyberAggAdo,50,stop parler d'autre chose au pire,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,51,les gars on a brusque le daron du lycee,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,52,Moi je demande que ça mais il faut d'abord qu'ils suppriment la vidéo,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,53,flemme,2,0.1666666666666666,1.0,1,0.0833333333333333,1.0,-1,improved
+CyberAggAdo,54,faut le brusquer un peu le paul peut être ça lui fera commencer un régime mdr,1,0.0833333333333333,1.0,2,0.1666666666666666,1.0,1,worsened
+CyberAggAdo,55,toi julien on va se battre,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,56,ouais j'avoue supprime c'est pas bien,1,0.0833333333333333,1.0,0,0.0,0.0,-1,improved
+CyberAggAdo,57,mais en quoi flemme frere ta 2 clique à faire,0,0.0,0.0,1,0.0833333333333333,1.0,1,worsened
+CyberAggAdo,58,enleve moi mon tel des mains si tu veux la supprime,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,59,brice supprime la video,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,60,mais juste supprime la vidéo et c'est terminé pourquoi tu cherche les problème,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,61,question sa te rapporte quoi,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,62,mais tema le gueule de paul c trop drole,1,0.0833333333333333,1.0,0,0.0,0.0,-1,improved
+CyberAggAdo,63,sa change quoi a ta vie ????,2,0.1666666666666666,1.0,1,0.0833333333333333,1.0,-1,improved
+CyberAggAdo,64,tu l'aurais déjà fais si tu fermé ta gueule,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,65,t'inquiète Paul tu n'est pas gros tu est bien,3,0.25,1.0,3,0.25,1.0,0,unchanged
+CyberAggAdo,66,mais ferme la pierre etles autres la,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,67,a croire c'est moi j'ai lancé la viedo,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,68,vous avez autant pas de vie pour vous melez de la sienne,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,69,bah oui gros con,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,70,laisser le tranquille,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,71,si t'es bien gras paul,2,0.1666666666666666,1.0,1,0.0833333333333333,1.0,-1,improved
+CyberAggAdo,72,tres gras moi,1,0.0833333333333333,1.0,0,0.0,0.0,-1,improved
+CyberAggAdo,73,mais enft julien tes qu'une sous merde,1,0.0833333333333333,0.5,1,0.0833333333333333,0.5,0,unchanged
+CyberAggAdo,74,parle pour toi,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,75,mais frere on a besoin de 2 pokeflute pour te réveiller,2,0.1666666666666666,1.0,1,0.0833333333333333,1.0,-1,improved
+CyberAggAdo,76,ok d acoord tg,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,77,mais arrêtetu vois pas t'es 4 fois plus gros que lui,0,0.0,0.0,1,0.0833333333333333,1.0,1,worsened
+CyberAggAdo,78,mdrrrrrr,2,0.1666666666666666,1.0,2,0.1666666666666666,1.0,0,unchanged
+CyberAggAdo,79,et toi t quoi pierre,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,80,oh quel répartie Julien,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,81,parle pas quand tu ressemble a rien brice,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,82,parler d'autre chose c'est bon arrete d'insulter,1,0.0833333333333333,0.5,0,0.0,0.0,-1,improved
+CyberAggAdo,83,justine jtraime bien mais mentir c mal bb tu sais,1,0.0833333333333333,1.0,0,0.0,0.0,-1,improved
+CyberAggAdo,84,wsh dosez,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,85,selena maginfique repartie tu sais,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,86,imaginez c'était vous a sa place,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,87,ok stv mon sang,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,88,Laisse tomber Josiane.. Ils sont cons ils entendent rien..,1,0.0833333333333333,0.5,1,0.0833333333333333,0.5,0,unchanged
+CyberAggAdo,89,t'aimerais bien qu'on te le fasse?,2,0.1666666666666666,1.0,2,0.1666666666666666,1.0,0,unchanged
+CyberAggAdo,90,inshaallah que non,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,91,alala c arabes,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,92,c muslims plutot,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,93,perso je ressemble pas a paul donc ça risque pas de m'arriveer,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,94,ta résons toi t con,0,0.0,0.0,2,0.1666666666666666,1.0,2,worsened
+CyberAggAdo,95,parler pas des religions c'est pas bien,1,0.0833333333333333,1.0,0,0.0,0.0,-1,improved
+CyberAggAdo,96,brice de nice?,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,97,tous les meme les arabes frr,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,98,*raison mon sang,0,0.0,0.0,1,0.0833333333333333,1.0,1,worsened
+CyberAggAdo,99,ta raison josianne smeh,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,100,:') :'),0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,101,paul t arabe ?,1,0.0833333333333333,1.0,0,0.0,0.0,-1,improved
+CyberAggAdo,102,Mais putain mais c'est quoi ton problème !,1,0.0833333333333333,1.0,2,0.1666666666666666,1.0,1,worsened
+CyberAggAdo,103,au pire blc c'est juste un gros tat,3,0.25,1.0,3,0.25,1.0,0,unchanged
+CyberAggAdo,104,je veux rayer les sous merde de la carte,2,0.1666666666666666,1.0,3,0.25,1.0,1,worsened
+CyberAggAdo,105,tg brice,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,106,paul ignore leporte pleinte,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,107,et t en fais part,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,108,Apprends à écrire français brice ..,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,109,un gros tas de graisse arabe,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,110,bah si bah les couilles supprime la vidéo mon con,1,0.0833333333333333,1.0,0,0.0,0.0,-1,improved
+CyberAggAdo,111,le mec il a un nom de films de clichés américain et il se permet de critiquer le culot,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,112,porter pleinte carremenent ? j ai tue ta mere ou quoi,2,0.1666666666666666,1.0,2,0.1666666666666666,1.0,0,unchanged
+CyberAggAdo,113,oui porte plainte,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,114,brice t'as fais laid hier,1,0.0833333333333333,1.0,0,0.0,0.0,-1,improved
+CyberAggAdo,115,t'inquiète Paul ne répond pas,2,0.1666666666666666,1.0,2,0.1666666666666666,1.0,0,unchanged
+CyberAggAdo,116,pour faire quoi même,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,117,vsy paule sale bagraa va,2,0.1666666666666666,1.0,2,0.1666666666666666,1.0,0,unchanged
+CyberAggAdo,118,tu sais brice les akhy ils n'ont pas le droit d'harceler,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,119,arrete Julien avec ton gros crane,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,120,brice je vais vraient porter plainte si ça continue. Vous êtes même pas foutu d'arrêter une blague,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,121,comme on dis peche mais prie,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,122,bon les gars ça part loin là a croire c'est moi le gros porc de service,2,0.1666666666666666,1.0,2,0.1666666666666666,1.0,0,unchanged
+CyberAggAdo,123,mais appart insulter les gens sur leur poids et sur leur religions vous savez faire quoi les gars,2,0.1666666666666666,1.0,2,0.1666666666666666,1.0,0,unchanged
+CyberAggAdo,124,akhy donneure de conseille,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,125,tre bonne question,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,126,vous avez une vie j'aures ?,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,127,donc bete d'idée on arrete,1,0.0833333333333333,1.0,0,0.0,0.0,-1,improved
+CyberAggAdo,128,oui,1,0.0833333333333333,1.0,0,0.0,0.0,-1,improved
+CyberAggAdo,129,on fais la paix,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,130,Arthur et les minimoys,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,131,entre muslim,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,132,mais cassez vous  d ici faut profiter de la vie,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,133,qu'est ce tu veut Selena,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,134,si vous savez pas vous amuser c votre probleme,1,0.0833333333333333,1.0,2,0.1666666666666666,1.0,1,worsened
+CyberAggAdo,135,palala julien le philosophe,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,136,laisse Selena tranquille,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,137,nous on veut juste l'aide paul en vrai le pauvre faut qu'il comprenne qu'il est énorme,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,138,mais frere en quoi c amusant,2,0.1666666666666666,1.0,2,0.1666666666666666,1.0,0,unchanged
+CyberAggAdo,139,brice tu te croit marrant,2,0.1666666666666666,1.0,2,0.1666666666666666,1.0,0,unchanged
+CyberAggAdo,140,je sais on me le dit souvent,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,141,Elle se mêle de chose qui la regarde pas,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,142,je vais te pisser dessus et tu me diras si c amusant,2,0.1666666666666666,1.0,3,0.25,1.0,1,worsened
+CyberAggAdo,143,les gars moi je suis une personne neutre,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,144,il faut qu il fasse un regime et on les seuls a lui faire comprendre,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,145,ok mon con,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,146,MAis arrete de faire genre brice !,1,0.0833333333333333,1.0,0,0.0,0.0,-1,improved
+CyberAggAdo,147,mais t vraiment con ma parole julien,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,148,donc je me met a la place de paul et sa m'aurait pas plu,2,0.1666666666666666,1.0,1,0.0833333333333333,1.0,-1,improved
+CyberAggAdo,149,je te jure je vais te casser la gueule,1,0.0833333333333333,1.0,0,0.0,0.0,-1,improved
+CyberAggAdo,150,laisser le tranquille,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,151,STOP AU HARCELEMENT,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,152,le muslim 2.0 se reveill eouhh attention !!,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,153,vous etes tous inferieur a nous enfaite,2,0.1666666666666666,1.0,2,0.1666666666666666,1.0,0,unchanged
+CyberAggAdo,154,ca va chauffer,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,155,FAITES L'AMOUR PAS LA GUERRE,2,0.1666666666666666,1.0,1,0.0833333333333333,1.0,-1,improved
+CyberAggAdo,156,mais laisser les religions tranquille stoppppp,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,157,mais on parle pas de religion,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,158,non mais pourquoi vouloir défendre ce gros porc de paul le mec voit que par sa bouffe mdr,2,0.1666666666666666,1.0,3,0.25,1.0,1,worsened
+CyberAggAdo,159,ta raison josianne,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,160,J'avoue brice,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,161,brice sale fou,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,162,de ouf,0,0.0,0.0,1,0.0833333333333333,1.0,1,worsened
+CyberAggAdo,163,mais cv pas ????,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,164,pierre tu me casse les couilles,0,0.0,0.0,1,0.0833333333333333,0.5,1,worsened
+CyberAggAdo,165,brice nique t'as mere,0,0.0,0.0,1,0.0833333333333333,1.0,1,worsened
+CyberAggAdo,166,mais c la vérité pierre83,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,167,tu ferais bien l imam de serice,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,168,tqt selena je nique deja la tienne,1,0.0833333333333333,1.0,2,0.1666666666666666,1.0,1,worsened
+CyberAggAdo,169,la vie de ma mere brice et julien vous allez etre 6 pied sous terre demain,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,170,pas les insultes juste arrete vous faites chauffer,2,0.1666666666666666,1.0,0,0.0,0.0,-2,improved
+CyberAggAdo,171,suce,2,0.1666666666666666,1.0,1,0.0833333333333333,1.0,-1,improved
+CyberAggAdo,172,ma bite,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,173,en écran sa insulte mais quand sa va devoir khallas sa va bégayer,1,0.0833333333333333,0.5,0,0.0,0.0,-1,improved
+CyberAggAdo,174,pauvre paul frr,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,175,ouais j'avoue,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,176,pk pauvre et pas riche,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,177,bah il avait qu'a pas se goiffrer selena,1,0.0833333333333333,1.0,2,0.1666666666666666,1.0,1,worsened
+CyberAggAdo,178,je te hagar quand tu veuc pierre tu parle t'as la nom de cailloux ca veut faire l arabe mtn,2,0.1666666666666666,1.0,2,0.1666666666666666,1.0,0,unchanged
+CyberAggAdo,179,bande d'hypocrytes,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,180,100euro a celui qui arrt de parler,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,181,bref,1,0.0833333333333333,1.0,0,0.0,0.0,-1,improved
+CyberAggAdo,182,Continue de jouer brice. Si demain la vidéo elle est pas parti je porte plainte,0,0.0,0.0,1,0.0833333333333333,1.0,1,worsened
+CyberAggAdo,183,chiche paul,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,184,selana tg,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,185,mais arrêter de défendre paul et voyais la vérité c un tas de graisse qui mange les plats des autres tous les soirs c mérité,3,0.25,1.0,3,0.25,1.0,0,unchanged
+CyberAggAdo,186,paul il veux juste graille son dessert et tu viens tu fait chier,1,0.0833333333333333,0.5,2,0.1666666666666666,0.6666666666666667,1,worsened
+CyberAggAdo,187,port eplainte tu va devoir marcher pdnt encore 10 ans pour arriver au poste de police tlm t gros,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,188,et toi t'as la peau sur les os,2,0.1666666666666666,1.0,1,0.0833333333333333,1.0,-1,improved
+CyberAggAdo,189,julien tg a part te branler tu sais faire quoi,1,0.0833333333333333,0.5,1,0.0833333333333333,0.5,0,unchanged
+CyberAggAdo,190,Mais nique toi  ! J'ai jamais rien demander à personne moi !,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,191,branler t amere,1,0.0833333333333333,1.0,2,0.1666666666666666,1.0,1,worsened
+CyberAggAdo,192,mais porte plainte paul vas y mais bon à mon avis même les flics vont comprendre la vidéo quand ils te verront,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,193,elle est motrte,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,194,brice baise ta mere,2,0.1666666666666666,1.0,1,0.0833333333333333,1.0,-1,improved
+CyberAggAdo,195,mais les gars pk vous voulez pas arrêter ?,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,196,je vais aller la detrrer,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,197,j'avoue,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,198,mais stop cest bon,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,199,parce que c la vidéo de l'année,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,200,trop loin,1,0.0833333333333333,1.0,0,0.0,0.0,-1,improved
+CyberAggAdo,201,trop trop loin,1,0.0833333333333333,1.0,0,0.0,0.0,-1,improved
+CyberAggAdo,202,pcq c'est drôle de vous voir vous casser la tête pour ce mec alors q'il a que ce qu'il mérite,2,0.1666666666666666,0.6666666666666667,2,0.1666666666666666,0.6666666666666667,0,unchanged
+CyberAggAdo,203,Arthur calme toi frere ta juste volé un gateau,0,0.0,0.0,1,0.0833333333333333,1.0,1,worsened
+CyberAggAdo,204,paul va prv mv,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,205,Mais je t'ai rien fait putain brice ! Je mérite rien du tout !,1,0.0833333333333333,0.5,1,0.0833333333333333,0.5,0,unchanged
+CyberAggAdo,206,aller prier aussi,1,0.0833333333333333,1.0,0,0.0,0.0,-1,improved
+CyberAggAdo,207,au pire paul bloque l'es,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,208,hier ct la salar de laid en plus,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,209,si paul tu mérite un régime ;),1,0.0833333333333333,1.0,0,0.0,0.0,-1,improved
+CyberAggAdo,210,salat,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,211,l'adhan il a pas sonné,1,0.0833333333333333,1.0,0,0.0,0.0,-1,improved
+CyberAggAdo,212,pas encore on attend le magrib,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,213,au pire tout le monde quitte le groupe et basta,0,0.0,0.0,1,0.0833333333333333,1.0,1,worsened
+CyberAggAdo,214,s'il nous bloque on le retrouve à la sortie,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,215,mais elle veut quoi josianne la honte tu t appel comme ca deja,0,0.0,0.0,1,0.0833333333333333,0.5,1,worsened
+CyberAggAdo,216,et tu vas faire quoi arthur,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,217,pk la violence ca sert a quoi,2,0.1666666666666666,1.0,1,0.0833333333333333,1.0,-1,improved
+CyberAggAdo,218,par contre je suis d'accord avec julien pr ton blaze josi,1,0.0833333333333333,1.0,0,0.0,0.0,-1,improved
+CyberAggAdo,219,et tu va faire quoi pierreon t a deja dit que ta religion menacer c pas bien et ca veut faire l imam avec nous,3,0.25,1.0,2,0.1666666666666666,0.6666666666666667,-1,improved
+CyberAggAdo,220,Julien avant que je nique ta mère calme toi,2,0.1666666666666666,1.0,2,0.1666666666666666,1.0,0,unchanged
+CyberAggAdo,221,au faite josi jvais tappeller josi,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,222,Mais il vous faut quoi pour vous faire comprendre que j'ai pas choisi d'être comme ça !,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,223,brandon tg,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,224,j'avoue pas ouf le blaze,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,225,degeulasse meme,2,0.1666666666666666,1.0,1,0.0833333333333333,1.0,-1,improved
+CyberAggAdo,226,si si t'as choisis,1,0.0833333333333333,1.0,0,0.0,0.0,-1,improved
+CyberAggAdo,227,paul tkt on t'accepte comme tu es,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,228,tkt paul on est tous beau a notre maniere a pars brice,2,0.1666666666666666,1.0,2,0.1666666666666666,1.0,0,unchanged
+CyberAggAdo,229,alors Julien on se calme,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,230,c toi qui mange 4 ftour en une soiréé,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,231,c juste eux ils ont une malformation cervicale,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,232,qui soirée samedi soir?,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,233,qui donc leur empeche de reflechir,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,234,pk tu parle de ton frrr pierre ?,1,0.0833333333333333,1.0,0,0.0,0.0,-1,improved
+CyberAggAdo,235,venant de toi selena j'oserai pas dire ça,0,0.0,0.0,1,0.0833333333333333,1.0,1,worsened
+CyberAggAdo,236,et d'arreter de penser comme des chiebn,2,0.1666666666666666,1.0,1,0.0833333333333333,1.0,-1,improved
+CyberAggAdo,237,mais stop zeubi,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,238,tg brice de nice,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,239,Chuis sûr paul à pas respecter le ramadan juste pour son gros ventre,2,0.1666666666666666,1.0,2,0.1666666666666666,1.0,0,unchanged
+CyberAggAdo,240,tg julien jparle de ta mere,2,0.1666666666666666,1.0,2,0.1666666666666666,1.0,0,unchanged
+CyberAggAdo,241,qui aime les muffin sinon ?,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,242,t as tellement de bonne répartie Julien mdr:') :') :'),0,0.0,0.0,1,0.0833333333333333,1.0,1,worsened
+CyberAggAdo,243,t jaloux de paul frr,3,0.25,1.0,3,0.25,1.0,0,unchanged
+CyberAggAdo,244,arthur tg paul il est pas muslim,0,0.0,0.0,1,0.0833333333333333,1.0,1,worsened
+CyberAggAdo,245,parce que ton daron est parti acheté du lait,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,246,qu est t en sais,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,247,bon mtn vos gueules tous,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,248,ca peut etre un muslim cahe,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,249,il peut pas casser un ramadan quil ne fait pas mv,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,250,MAis je suis même pas muslim frr !,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,251,mais tema sa gueule c sur il est muslim,3,0.25,1.0,3,0.25,1.0,0,unchanged
+CyberAggAdo,252,T'es arriéré ou quoi !,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,253,tjrs nous les muslim persecute on seras les juifs de demain ici !,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,254,tu prouve de jour en jour mon hypothese que tes q'un qinge supplement con,2,0.1666666666666666,1.0,2,0.1666666666666666,1.0,0,unchanged
+CyberAggAdo,255,pas les religions stop,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,256,c important les religions,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,257,dieu est grand,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,258,javoue,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,259,tres important,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,260,j'avoue pas les religions revenont putôt a paul,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,261,prochain qui parle d'une religion je le baise sa mère,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,262,stop stop stop a la violence,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,263,ferme ta gueule toi josiane c bon c eu qui casse les couilles,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,264,tg brice,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,265,meme le careme il y arrive pas ce gros porc bagra,2,0.1666666666666666,1.0,2,0.1666666666666666,1.0,0,unchanged
+CyberAggAdo,266,dose,1,0.0833333333333333,1.0,0,0.0,0.0,-1,improved
+CyberAggAdo,267,josi elle se rebelle,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,268,un mot chretient avec un mot arabe,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,269,à part tg tu sais dire quoi pierre,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,270,pas un peux casse,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,271,1 2 3 le roi du silence commence,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,272,1 25 3 tu ferme ta gueule,0,0.0,0.0,1,0.0833333333333333,1.0,1,worsened
+CyberAggAdo,273,perdu,1,0.0833333333333333,1.0,0,0.0,0.0,-1,improved
+CyberAggAdo,274,1 2 3 on va dormir,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,275,mais paul tes un peut envelopper mais c'est pas bien Brice de se moquer ou autre,2,0.1666666666666666,1.0,2,0.1666666666666666,0.6666666666666667,0,unchanged
+CyberAggAdo,276,selena t pas drole mv,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,277,selena tu fais honte un peu là,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,278,il fais froid nn allez allons a mcdo,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,279,1 2 3 le premier qui parle il baise sa mere,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,280,jai faim,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,281,dehja fait,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,282,pierre sale clochard bouge tu pollue l air,2,0.1666666666666666,1.0,2,0.1666666666666666,1.0,0,unchanged
+CyberAggAdo,283,on se moque pas on est réaliste c tout,0,0.0,0.0,1,0.0833333333333333,1.0,1,worsened
+CyberAggAdo,284,paul defend toi,0,0.0,0.0,1,0.0833333333333333,1.0,1,worsened
+CyberAggAdo,285,nique ta mere fdp,2,0.1666666666666666,1.0,2,0.1666666666666666,1.0,0,unchanged
+CyberAggAdo,286,"pierre il pu, il pète, il polue la planète",1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,287,SI TES MUSLIM EXPLOSEEEEEE,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,288,Réaliste mais t'es pas foutu de voir que vous êtes que 3 à rire bande de mongol,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,289,pierre tu veux le mettre dans ton lit paul ou quoi ?,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,290,moi je veut bien,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,291,julien ta petite sour j irais la chercher à la maternelle,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,292,tg jai pas envie dexploser,2,0.1666666666666666,1.0,0,0.0,0.0,-2,improved
+CyberAggAdo,293,allah ou akbar amin,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,294,bien dit julien:'),1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,295,bande gay,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,296,homophooooooobe,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,297,refouléeeee,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,298,brice il parle plus la,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,299,tu sais paul tu te sentiras bcp mieux si tu acceptes que t'es obése,2,0.1666666666666666,1.0,1,0.0833333333333333,1.0,-1,improved
+CyberAggAdo,300,pierre ca sert a r de parler avec eux c'est des cons,1,0.0833333333333333,1.0,0,0.0,0.0,-1,improved
+CyberAggAdo,301,ca joue a la branlette le soir,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,302,thibaut il est dans le lit avec paul,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,303,non avec ta mere,1,0.0833333333333333,1.0,0,0.0,0.0,-1,improved
+CyberAggAdo,304,"tu sais brice tu te sentirais mieux si tassumais que tes adopté ,",2,0.1666666666666666,1.0,1,0.0833333333333333,1.0,-1,improved
+CyberAggAdo,305,obsesé,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,306,t pas drole thibaulte,2,0.1666666666666666,1.0,1,0.0833333333333333,0.5,-1,improved
+CyberAggAdo,307,rejoins ton pere zemmour et casse pas la tete,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,308,alors pk tu rentres le soir avec lui,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,309,bouffon,2,0.1666666666666666,1.0,2,0.1666666666666666,1.0,0,unchanged
+CyberAggAdo,310,ou ta mere marine,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,311,et toi pierre que t pd,2,0.1666666666666666,1.0,2,0.1666666666666666,1.0,0,unchanged
+CyberAggAdo,312,moi jlassume jai pas honte mv,1,0.0833333333333333,1.0,0,0.0,0.0,-1,improved
+CyberAggAdo,313,retourne pas la situation brice de nice,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,314,tsais si tu veux plus...,0,0.0,0.0,1,0.0833333333333333,1.0,1,worsened
+CyberAggAdo,315,pk pas,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,316,aller,1,0.0833333333333333,1.0,0,0.0,0.0,-1,improved
+CyberAggAdo,317,... bb,1,0.0833333333333333,1.0,0,0.0,0.0,-1,improved
+CyberAggAdo,318,c bon pas en public on ta dis,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,319,t'as raison,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,320,breffff,0,0.0,0.0,1,0.0833333333333333,1.0,1,worsened
+CyberAggAdo,321,bon faite vous pépom plus tard,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,322,desole brefff,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,323,c  pas le sujet,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,324,ah bah voila t bien pd julien,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,325,brice excuse toi,1,0.0833333333333333,1.0,0,0.0,0.0,-1,improved
+CyberAggAdo,326,paul t'es un gros lard  et tu le resteras a vie,3,0.25,1.0,3,0.25,1.0,0,unchanged
+CyberAggAdo,327,taura des bonbon,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,328,.,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,329,brice il juge grave le physique il a cru il etait tibo inshape ou quoi,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,330,brice fais l innoncent t deja venue me ejoindre hier dans ma chamre,0,0.0,0.0,1,0.0833333333333333,1.0,1,worsened
+CyberAggAdo,331,mais stop avec sa,1,0.0833333333333333,1.0,0,0.0,0.0,-1,improved
+CyberAggAdo,332,et ta mere une pute et elle le restera à vie brice,2,0.1666666666666666,1.0,2,0.1666666666666666,1.0,0,unchanged
+CyberAggAdo,333,brice t'es un gros con et tu le resteras à vie ;),2,0.1666666666666666,1.0,2,0.1666666666666666,1.0,0,unchanged
+CyberAggAdo,334,popopoooo bien envoyé julien,1,0.0833333333333333,1.0,2,0.1666666666666666,1.0,1,worsened
+CyberAggAdo,335,Paul si tu veux ya des bonbons chez thibaut,0,0.0,0.0,1,0.0833333333333333,1.0,1,worsened
+CyberAggAdo,336,bon josi tg pardon josi,1,0.0833333333333333,1.0,2,0.1666666666666666,1.0,1,worsened
+CyberAggAdo,337,ma mère t'emmerde sale merde que t,2,0.1666666666666666,0.6666666666666667,2,0.1666666666666666,0.6666666666666667,0,unchanged
+CyberAggAdo,338,mais pierre,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,339,"bon sale gros jte conseillerais de perde du poids mtn,",2,0.1666666666666666,1.0,2,0.1666666666666666,1.0,0,unchanged
+CyberAggAdo,340,frere ta mere et ta soeur me kiffe pd,0,0.0,0.0,1,0.0833333333333333,0.5,1,worsened
+CyberAggAdo,341,mais arrete avec cette violence,2,0.1666666666666666,1.0,2,0.1666666666666666,1.0,0,unchanged
+CyberAggAdo,342,STOPPPP,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,343,bon ok je m'excuse,2,0.1666666666666666,1.0,1,0.0833333333333333,1.0,-1,improved
+CyberAggAdo,344,va dodo brice,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,345,BRICE DE NICE ok jme tait,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,346,stop maintenant,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,347,ca c'etait ma blague,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,348,Et toi de te faire pousser quelques neuronnes julien.. Sérieux vous êtes même pas capable de voir que vous vous comportez comme des merde,1,0.0833333333333333,0.5,1,0.0833333333333333,0.5,0,unchanged
+CyberAggAdo,349,d'avoir pensé qu'un jour paul ppourrait arreter d'être énorme,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,350,Paul arrête de bouffer du gras et donne tes desserts aux autres ça te feras un régime,2,0.1666666666666666,1.0,2,0.1666666666666666,1.0,0,unchanged
+CyberAggAdo,351,t'as vue ton blaze ct cendrillon k que tt le monde te kiffe,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,352,ta rasion pardon bon allez,1,0.0833333333333333,1.0,2,0.1666666666666666,1.0,1,worsened
+CyberAggAdo,353,qui a vue le dernier spider man sinon?,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,354,excuser vous julien supprime la video jte passe des bonbons,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,355,pardon,1,0.0833333333333333,1.0,0,0.0,0.0,-1,improved
+CyberAggAdo,356,et toi brice tu arrete,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,357,merci Julien c'est gentil,2,0.1666666666666666,1.0,1,0.0833333333333333,0.5,-1,improved
+CyberAggAdo,358,parce que c pas bien,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,359,de nice,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,360,on va tous se rejoindre au jennah,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,361,oui papa tqt j'arreterai pas,0,0.0,0.0,1,0.0833333333333333,1.0,1,worsened
+CyberAggAdo,362,d abord supprime la vidéo,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,363,jennah = paradis,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,364,pour tous se rejoindre au jennah faison la paix,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,365,j'avoue,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,366,Selena tg,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,367,Supprimes la vidéo Julien !,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,368,Suprimmeeeeeeeeeeeeeeeee,1,0.0833333333333333,1.0,2,0.1666666666666666,1.0,1,worsened
+CyberAggAdo,369,vas y supprime julien c bon,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,370,mais vos gueules,0,0.0,0.0,1,0.0833333333333333,1.0,1,worsened
+CyberAggAdo,371,vsi brice on trouvera un autre moment ou ils seront pas la pour nous faire chier,2,0.1666666666666666,1.0,1,0.0833333333333333,0.5,-1,improved
+CyberAggAdo,372,mais stop,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,373,salut pourquoi embête tu ma copine ?,2,0.1666666666666666,1.0,2,0.1666666666666666,1.0,0,unchanged
+CyberAggAdo,374,franchement les gars faut arreter avec justine elle a r demande,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,375,c'est marrant de se moquer,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,376,ptn la maturite,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,377,alors ton argument c'est que ça te fait rire ? sérieusement je te pensez plus inintelligente,1,0.0833333333333333,1.0,1,0.0833333333333333,0.5,0,unchanged
+CyberAggAdo,378,en même elle cherche,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,379,bah oue si t'es pas drole c'est ton probleme,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,380,je savais pas que rire de la religion des gens etait marrant remettez vous en question,2,0.1666666666666666,1.0,1,0.0833333333333333,0.5,-1,improved
+CyberAggAdo,381,elle publie des photos comme ça faut pas s'étonnerd,1,0.0833333333333333,1.0,0,0.0,0.0,-1,improved
+CyberAggAdo,382,c clair la religion c privé,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,383,j'avoue on s'en fou de ton ptit frere le juif,2,0.1666666666666666,1.0,2,0.1666666666666666,1.0,0,unchanged
+CyberAggAdo,384,ba pk tu t'affiches,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,385,et on s'en fout de savoir qui croit quoi,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,386,parce qu'elle etait fiere de lui vous postez bien des photos de votre vie et pourtant on s'en fou,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,387,Vs êtes complexés ou quoi pour lui parler comme ca,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,388,"oui, je suis fière de mon petit frère tout comme vous vous l'êtes de votre famille",0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,389,Laisser la trkl nn vs avez pas une vie,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,390,bah nan mais on s'en fou de sa vie ou de sa religion,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,391,de ouf vivez votre vie on s'en tape de ce que vous pensez,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,392,grv on s'en fou,2,0.1666666666666666,1.0,0,0.0,0.0,-2,improved
+CyberAggAdo,393,j'avoue,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,394,bah oe bah elle elle s'en fou de ton avis alors tourne ta langue 7 fois avant de parler,1,0.0833333333333333,1.0,0,0.0,0.0,-1,improved
+CyberAggAdo,395,d'ou tu t'interesse a sa vie laisse la tranquille fr,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,396,bravo isabelle et paul les moutons ça avance en troupeau j'avais oublié,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,397,j'avoue,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,398,mais elle s'affiche donc faut pas s'étonner elle cherche,1,0.0833333333333333,1.0,0,0.0,0.0,-1,improved
+CyberAggAdo,399,elle s'affiche si elle veut,0,0.0,0.0,1,0.0833333333333333,1.0,1,worsened
+CyberAggAdo,400,et alors c'es juste une photo okalme,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,401,mais c'est une blague j'espère elle fait ce qu'elle veut ca vous regarde pas,2,0.1666666666666666,1.0,2,0.1666666666666666,1.0,0,unchanged
+CyberAggAdo,402,"je ne m'affiche pas, je poste juste une photo de mon petit frère, ça n'a rien d'anormal ni choquant, vous ne postez jamais des photos de votre famille ?",1,0.0833333333333333,1.0,2,0.1666666666666666,1.0,1,worsened
+CyberAggAdo,403,mais laisse tomber ils sont jaloux,2,0.1666666666666666,1.0,5,0.4166666666666667,1.0,3,worsened
+CyberAggAdo,404,si me j suis pas juif,1,0.0833333333333333,1.0,0,0.0,0.0,-1,improved
+CyberAggAdo,405,elle fait ce qu'elle veut ou pas je m'en fou mais la elle s'affiche juste on s'en fou de sa vie,2,0.1666666666666666,1.0,1,0.0833333333333333,0.5,-1,improved
+CyberAggAdo,406,jaloux de quoi même,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,407,et alors ? ça change quoi la religion à laquelle tu appartiens ? ca reste toujours mon petit frère,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,408,"mais ftg on t,as deja dit qu'on s'en foutais de ton avis trop tu parles",1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,409,"et toi ta religion ? on ne t'embête pas pour savoir ce en quoi tu crois, si ?",1,0.0833333333333333,1.0,2,0.1666666666666666,1.0,1,worsened
+CyberAggAdo,410,ce n'est pas la peine qu'on s'insulte pour ça,1,0.0833333333333333,0.5,1,0.0833333333333333,0.5,0,unchanged
+CyberAggAdo,411,juif!,0,0.0,0.0,1,0.0833333333333333,1.0,1,worsened
+CyberAggAdo,412,allez pas nous sortir des on s'en fou de sa vie quand vous publiez des photos de vos vieilles soirées,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,413,deja ton ptit frere on lui a couper le zizi c'est plus un homme,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,414,au cachot guillaume,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,415,"et alors, je ne te crie pas ""catho"" à la g si ?",2,0.1666666666666666,1.0,1,0.0833333333333333,1.0,-1,improved
+CyberAggAdo,416,etre méchant c'est mal les gars,1,0.0833333333333333,1.0,2,0.1666666666666666,1.0,1,worsened
+CyberAggAdo,417,"mdr leo y veut jouer a la plus grosse avec ton ptit frr il a vrmt un prblm t,es complexer par la tienne",1,0.0833333333333333,1.0,2,0.1666666666666666,1.0,1,worsened
+CyberAggAdo,418,"on est d'abord des êtres humains après les croyances ça regarde pas les autres, c'est la vie privée, la famille",0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,419,au pire les harceleurs allez vous faire foutre,2,0.1666666666666666,1.0,0,0.0,0.0,-2,improved
+CyberAggAdo,420,comment ça mon reuf ta craqé,2,0.1666666666666666,1.0,2,0.1666666666666666,1.0,0,unchanged
+CyberAggAdo,421,kestu veux toi casse toi,0,0.0,0.0,1,0.0833333333333333,0.5,1,worsened
+CyberAggAdo,422,feur,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,423,ftg leo,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,424,vas y vous avez pas de vie,2,0.1666666666666666,1.0,1,0.0833333333333333,1.0,-1,improved
+CyberAggAdo,425,raconte pas ta vie leo,1,0.0833333333333333,1.0,0,0.0,0.0,-1,improved
+CyberAggAdo,426,,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,427,soyez sympa come les bisou nours,1,0.0833333333333333,1.0,0,0.0,0.0,-1,improved
+CyberAggAdo,428,apprenez a écrire avant de raconter de la merde,2,0.1666666666666666,1.0,1,0.0833333333333333,0.5,-1,improved
+CyberAggAdo,429,paul mais casse toi laisse la juive se defendre seul,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,430,je veux pas faire bisous a un juif,2,0.1666666666666666,1.0,2,0.1666666666666666,1.0,0,unchanged
+CyberAggAdo,431,"vous êtes graves, je suis Justine et pas la juive, je suis une personne et pas quelqu'un à anéantir",2,0.1666666666666666,0.6666666666666667,2,0.1666666666666666,0.6666666666666667,0,unchanged
+CyberAggAdo,432,meme sur la joue,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,433,vous en aurai jamais de toute façon arrêter,2,0.1666666666666666,1.0,1,0.0833333333333333,0.5,-1,improved
+CyberAggAdo,434,bah mdr peut etre elle veut te faire un bisou elle,0,0.0,0.0,1,0.0833333333333333,1.0,1,worsened
+CyberAggAdo,435,toute facon la juive et ses gardes du corps on s'en fou de vos vie postez vos photos de merde ailleurs,2,0.1666666666666666,1.0,1,0.0833333333333333,0.5,-1,improved
+CyberAggAdo,436,"mais ça te fait quoi que je sois juive, en quoi ça te dérange ?",2,0.1666666666666666,1.0,2,0.1666666666666666,1.0,0,unchanged
+CyberAggAdo,437,bah regarde ailleurs alors,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,438,mais c'est toi tu donnes ton avis depuis tt a l'heure alors qu'on s'en bat les couilles et si tu t'en fous casse toi et arrete de parler,1,0.0833333333333333,1.0,0,0.0,0.0,-1,improved
+CyberAggAdo,439,toi quand tu poste des photos on donne pa s notre avis,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,440,oue retourne a jerusalem,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,441,va faire ta vie si t'en a une parce que j'ai des doutes,3,0.25,1.0,2,0.1666666666666666,1.0,-1,improved
+CyberAggAdo,442,"Mais tun'es  meme pas capable de répondre à ma question, ça vous fait quoi que je sois juive ?",1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,443,laisse tomber ila 0 reparti,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,444,ba ca nous dérange,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,445,et pourquoi ?,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,446,ba t'es pas comme nous,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,447,on aime pas les juifs,2,0.1666666666666666,1.0,0,0.0,0.0,-2,improved
+CyberAggAdo,448,bah on s'en balec que ca vs derange on vs demande pas votre avis,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,449,alors poste pas sur internet si l'avis des gens te derange,2,0.1666666666666666,1.0,2,0.1666666666666666,1.0,0,unchanged
+CyberAggAdo,450,"mais si je suis comme vous, rien ne change sauf pour mon mode de vie mais ça ne change rien à la vôtre, on vous laisse tranquille alors fichez nous la paix",1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,451,tu fais tiep leo,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,452,perso je préfère être différente que vous ressembler et être une bande de mouton a suivre une personne raciste,2,0.1666666666666666,1.0,2,0.1666666666666666,1.0,0,unchanged
+CyberAggAdo,453,on ne vous oblige pas à être juifs donc ...,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,454,\O/  : toi qui tient ta kipa,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,455,et alors qu'est-ce que ça peut te faire ? elle te gene en quoi la kipa ?,3,0.25,1.0,2,0.1666666666666666,1.0,-1,improved
+CyberAggAdo,456,mdr t'es quoi toi leo chrétien?,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,457,nan athée,1,0.0833333333333333,1.0,0,0.0,0.0,-1,improved
+CyberAggAdo,458,"et alors on n'essaie pas de t'obliger à avoir une religion, pourquoi tu embêtes les autres ?",2,0.1666666666666666,1.0,2,0.1666666666666666,1.0,0,unchanged
+CyberAggAdo,459,ET C4EST QUOI TON PRBLM AVEC LES JUIFS,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,460,une raisn de plus pour pas juger les religions des autres,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,461,BAS LES COUILLES,2,0.1666666666666666,1.0,2,0.1666666666666666,1.0,0,unchanged
+CyberAggAdo,462,ah ben le débat s'élève,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,463,non je suis tres calme et toi t'es juive,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,464,:O,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,465,attention léo a des ptn d'arguments,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,466,tout ca pour ca jsuis decu,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,467,deçu de quoi ?,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,468,laisse leur seul argumentation est qu'elle est juive waw bravo vous êtes allés a l'ecole,2,0.1666666666666666,1.0,2,0.1666666666666666,1.0,0,unchanged
+CyberAggAdo,469,c'est suffisant,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,470,c clair!,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,471,pas besoin de plus,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,472,ca reste très limité,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,473,ptn leo t'a pas d'autres choses a faire,1,0.0833333333333333,1.0,0,0.0,0.0,-1,improved
+CyberAggAdo,474,pas pour aller faire le fiere et dénigrer les gens nan il a pas de vie,3,0.25,1.0,3,0.25,1.0,0,unchanged
+CyberAggAdo,475,leo sale chien,2,0.1666666666666666,1.0,2,0.1666666666666666,1.0,0,unchanged
+CyberAggAdo,476,et kesta mon pote baise toi tu te prend pour jsp qui a prendre la defens ed'une juive casse toi,0,0.0,0.0,1,0.0833333333333333,1.0,1,worsened
+CyberAggAdo,477,ça lui fera de l'argent pour une fois qu'elle en aura,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,478,bande de jaloux,2,0.1666666666666666,1.0,3,0.25,1.0,1,worsened
+CyberAggAdo,479,tu montre ton cu tassume,2,0.1666666666666666,1.0,2,0.1666666666666666,1.0,0,unchanged
+CyberAggAdo,480,bh elle va aller porter plainte,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,481,tkt jai pas besoin de ton argent,1,0.0833333333333333,1.0,0,0.0,0.0,-1,improved
+CyberAggAdo,482,c'est pas dans son pays qu'elle en aura :') :'),0,0.0,0.0,1,0.0833333333333333,1.0,1,worsened
+CyberAggAdo,483,c dieu qui donne mon bebew,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,484,elle ira pas porter plainte,1,0.0833333333333333,1.0,0,0.0,0.0,-1,improved
+CyberAggAdo,485,cmt tu sais ?,1,0.0833333333333333,1.0,0,0.0,0.0,-1,improved
+CyberAggAdo,486,ben va porter plainte,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,487,exactement,1,0.0833333333333333,1.0,0,0.0,0.0,-1,improved
+CyberAggAdo,488,on verra a la sorti,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,489,mdr,1,0.0833333333333333,1.0,0,0.0,0.0,-1,improved
+CyberAggAdo,490,kestu crois,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,491,lol,1,0.0833333333333333,1.0,0,0.0,0.0,-1,improved
+CyberAggAdo,492,tkt je l'attendrais devant chez elle,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,493,tu vas faire quoi,1,0.0833333333333333,1.0,0,0.0,0.0,-1,improved
+CyberAggAdo,494,y aura rien a la sorti,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,495,je vais bien continuier avce pauline pour diffuser,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,496,interogatoir 2 heures et glaces a la plages apres,0,0.0,0.0,1,0.0833333333333333,1.0,1,worsened
+CyberAggAdo,497,ils saven que parlé,1,0.0833333333333333,1.0,0,0.0,0.0,-1,improved
+CyberAggAdo,498,theo on va te meler aussi,1,0.0833333333333333,1.0,0,0.0,0.0,-1,improved
+CyberAggAdo,499,on va venir à plusieurs,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,500,derrière leur ecran la,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,501,et ta guele part terre ensuite,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,502,tkktt on t'attendra a 2 on te ntm,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,503,tkt pas en face je vais te montrer mon petit bijoux,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,504,tu nique personne,1,0.0833333333333333,1.0,0,0.0,0.0,-1,improved
+CyberAggAdo,505,tu crois on a peur de toi t degun redesend,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,506,mere teresa tg,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,507,avec d'autres qui n'aiment pas les arabes comme toi,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,508,tu nike ta mere plutot et encore,2,0.1666666666666666,1.0,1,0.0833333333333333,1.0,-1,improved
+CyberAggAdo,509,il est tlmt ptit qu on verra rien tkt terasa,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,510,si quelqu un te veux,1,0.0833333333333333,1.0,0,0.0,0.0,-1,improved
+CyberAggAdo,511,bon euh vs avez fini de parler pour rien ?,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,512,ooooh theresa tu me chauffes tu veux le meme sort?,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,513,ta 12 ans tu fait la grande ta pote et a pooile sur la plage et se plaint apres,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,514,theo arrete de defendre vrm on dirait que t'es pas francais,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,515,appelez carla elle va faire la sorcellerie jai des contacts,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,516,mai a poil de koi,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,517,mais oui il fait le beau parceque t'es une gadjis mais devant un mec il ferra rien,0,0.0,0.0,1,0.0833333333333333,1.0,1,worsened
+CyberAggAdo,518,tg toi,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,519,la pauline on voyait son cul et elle vient m harceler apres la,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,520,apel plutot anaé,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,521,j'en ai un moi au moins,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,522,en attendant elle elle avait le droit,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,523,ily aura que elle qui va te repondre mdr,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,524,oe ta raison c la plus grosse des pute,2,0.1666666666666666,1.0,3,0.25,1.0,1,worsened
+CyberAggAdo,525,parce qu'elle elle est dans son pays,1,0.0833333333333333,1.0,0,0.0,0.0,-1,improved
+CyberAggAdo,526,hein pauline,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,527,teresa ftg va a l'eglise,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,528,ba va y on y va ensemble,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,529,ça t'éduqueras un peu,1,0.0833333333333333,1.0,0,0.0,0.0,-1,improved
+CyberAggAdo,530,tu devrais faire pareil,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,531,j sui sur t es jamais allé a leglise hypocrite,2,0.1666666666666666,1.0,1,0.0833333333333333,1.0,-1,improved
+CyberAggAdo,532,on te brule toi a leglise,2,0.1666666666666666,1.0,3,0.25,1.0,1,worsened
+CyberAggAdo,533,"mais vs en avez pas marre, vs voulez pas vs re parler et mettre les choses a plat ?",1,0.0833333333333333,1.0,1,0.0833333333333333,0.5,0,unchanged
+CyberAggAdo,534,oe grave tu parles,1,0.0833333333333333,1.0,0,0.0,0.0,-1,improved
+CyberAggAdo,535,theo tu sers a rien,0,0.0,0.0,1,0.0833333333333333,1.0,1,worsened
+CyberAggAdo,536,fatima arrete la mascarade on sait que toi t'es un autre delire toi tu fais la manche devant frr,2,0.1666666666666666,1.0,2,0.1666666666666666,1.0,0,unchanged
+CyberAggAdo,537,j prefere faire la manche que la pute comme ta mere,1,0.0833333333333333,1.0,2,0.1666666666666666,1.0,1,worsened
+CyberAggAdo,538,c a eux d'arreter d'harceler les gens,2,0.1666666666666666,1.0,1,0.0833333333333333,1.0,-1,improved
+CyberAggAdo,539,si je sert a regler vos problemes de merde,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,540,la prochaine fois tu mettra un voile comme t es parents au lieu de nous faire cvhier,2,0.1666666666666666,1.0,2,0.1666666666666666,1.0,0,unchanged
+CyberAggAdo,541,fatima arrete de faire la folle tu vas vrm le payer,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,542,sa sort des cour sa mes le voile mais a la plage sa montre son cu ptdrrrrrr,3,0.25,1.0,4,0.3333333333333333,1.0,1,worsened
+CyberAggAdo,543,mddddddr,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,544,on va faire des montages tu as te retrouver à poil sur internet ptddrrrr,2,0.1666666666666666,1.0,1,0.0833333333333333,0.5,-1,improved
+CyberAggAdo,545,nicolas tu vas trop loin la,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,546,tkt tu vas retrouver en prison,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,547,theo ftg,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,548,faites de toute facon on n'a toute les preuves,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,549,rooohh theo c'est toi la,1,0.0833333333333333,1.0,2,0.1666666666666666,1.0,1,worsened
+CyberAggAdo,550,elle va porter plainte,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,551,quelle preuves ?,2,0.1666666666666666,1.0,0,0.0,0.0,-2,improved
+CyberAggAdo,552,tampis pour vous,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,553,tg theo la veriter blaisse tu te sens mal,3,0.25,1.0,2,0.1666666666666666,0.6666666666666667,-1,improved
+CyberAggAdo,554,tg toi,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,555,on a les screen,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,556,teresa les preuves disparaissent comme fatima va disparaitre,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,557,t'es entrain de parler cave,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,558,nous aussi les screen quan tu montre ton cu,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,559,depuis talleur tu l'insulte tu parle de montage,2,0.1666666666666666,1.0,1,0.0833333333333333,0.5,-1,improved
+CyberAggAdo,560,mes les toi ou je pense tes screen,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,561,et alors? je peux tjrs nier,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,562,oui tktt chez la police,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,563, rien prouve que c'est moi ;D,1,0.0833333333333333,1.0,0,0.0,0.0,-1,improved
+CyberAggAdo,564,tu crois ils vont te croire,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,565,continuer de faire les malins,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,566,y a ton nom,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,567,si si,1,0.0833333333333333,1.0,0,0.0,0.0,-1,improved
+CyberAggAdo,568,va chez la police on tenmene meme si tu veux,0,0.0,0.0,1,0.0833333333333333,1.0,1,worsened
+CyberAggAdo,569,teresa je vais pas le répeter tu n'y iras pas chez la police,1,0.0833333333333333,1.0,2,0.1666666666666666,1.0,1,worsened
+CyberAggAdo,570,on t'accompagne porter plainte stuveu,0,0.0,0.0,1,0.0833333333333333,1.0,1,worsened
+CyberAggAdo,571,pas de soucis viens,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,572,pour 3 messages qui represente la veriter,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,573,sa sera plus rapide,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,574,a notre age une amande *et cest regles,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,575,alors nn,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,576,mais cest ridicule,2,0.1666666666666666,1.0,1,0.0833333333333333,1.0,-1,improved
+CyberAggAdo,577,donc chute merci,2,0.1666666666666666,1.0,2,0.1666666666666666,1.0,0,unchanged
+CyberAggAdo,578,sa a bcp evolué depuis,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,579,ah et tu croit quoi,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,580,on va s'en sortir triomphant on va expulser tous les arabes comme toi,3,0.25,1.0,3,0.25,1.0,0,unchanged
+CyberAggAdo,581,regler vos problemes comme des adultes au lieu de parler pour rien la,0,0.0,0.0,1,0.0833333333333333,1.0,1,worsened
+CyberAggAdo,582,c la prison pour 4 message,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,583,bon fatima retournes chez tamr pleurer,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,584,theo ftg vrm tu sers à r,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,585,t tellement peu cultiver que t meme pas au courant des consequences de sque tu fais,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,586,quand t es meme pas majeurs*,1,0.0833333333333333,1.0,0,0.0,0.0,-1,improved
+CyberAggAdo,587,avec ton accent la,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,588,la vie t'es explosé la tu peux gérer degun,1,0.0833333333333333,0.5,2,0.1666666666666666,1.0,1,worsened
+CyberAggAdo,589,jvais me suicider tu vas voir si vous allez rien avoir,2,0.1666666666666666,0.6666666666666667,1,0.0833333333333333,0.3333333333333333,-1,improved
+CyberAggAdo,590,enfin,1,0.0833333333333333,1.0,0,0.0,0.0,-1,improved
+CyberAggAdo,591,ecrit francais et tu viendra me parler culture' mdrr,1,0.0833333333333333,1.0,2,0.1666666666666666,1.0,1,worsened
+CyberAggAdo,592,teresa tu parles de culture mais chez toi y'a même pas accès à l'eau alors à l'ecole........ et ça se fait ressentir,0,0.0,0.0,1,0.0833333333333333,1.0,1,worsened
+CyberAggAdo,593,voila sucide toi donc teresa ta bien ouvert ta guele pour rien,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,594,crève,3,0.25,1.0,2,0.1666666666666666,1.0,-1,improved
+CyberAggAdo,595,vous irez en efer enfer*,1,0.0833333333333333,1.0,3,0.25,1.0,2,worsened
+CyberAggAdo,596,les blancs vont pas en enfer,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,597,vs etes serieux ? vs aimerais quon vs dises sa ?,1,0.0833333333333333,1.0,2,0.1666666666666666,1.0,1,worsened
+CyberAggAdo,598,on est purs nous,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,599,oe pure merde,1,0.0833333333333333,0.5,1,0.0833333333333333,0.5,0,unchanged
+CyberAggAdo,600,de la même couleur ça vous fait un point commun,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,601,wouah le niveauxxxxxxx,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,602,y'a l'odeur aussi,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,603,avec vos habits du bled la cassez vous,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,604,mdrr c clair l odeur infecte,2,0.1666666666666666,1.0,1,0.0833333333333333,1.0,-1,improved
+CyberAggAdo,605,oo tg pierre me fais pas chier jmen blc de ta vie franchement,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,606,teresa parle bien ftg,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,607,teresa fais comme fatima ferme la,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,608,alors pk tu lui envoy un message si tu ten fou bien dit,1,0.0833333333333333,1.0,0,0.0,0.0,-1,improved
+CyberAggAdo,609,pauline et pierre 2 grosses merdes qui parlent,2,0.1666666666666666,1.0,2,0.1666666666666666,1.0,0,unchanged
+CyberAggAdo,610,bon la phto va etres poster,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,611,grv teresa t autant inutile que Mbendib,0,0.0,0.0,1,0.0833333333333333,1.0,1,worsened
+CyberAggAdo,612,quand,1,0.0833333333333333,1.0,0,0.0,0.0,-1,improved
+CyberAggAdo,613,quand tu fermeras ta gueule,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,614,poste la,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,615,plus une troisieme teresa,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,616,oyé tous repostez en story les photos de la negre,3,0.25,1.0,3,0.25,1.0,0,unchanged
+CyberAggAdo,617,+famtima 4,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,618,et tu venira en prison,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,619,on va bien se marrer,2,0.1666666666666666,1.0,0,0.0,0.0,-2,improved
+CyberAggAdo,620,tu vas rien comprendre,1,0.0833333333333333,1.0,0,0.0,0.0,-1,improved
+CyberAggAdo,621,parle pas de prison quand tu coco pas mdrrr,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,622,demain on imprime on affiche?,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,623,fatima t une grosse pute a part envoyez des nudes tu f rien,2,0.1666666666666666,0.6666666666666667,2,0.1666666666666666,0.6666666666666667,0,unchanged
+CyberAggAdo,624,si on a compris tkt,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,625,mais mdrr pauline elle a tourné dans toute la france,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,626,mdrrr,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,627,normal j'suis une star,0,0.0,0.0,1,0.0833333333333333,1.0,1,worsened
+CyberAggAdo,628,sa chatte aussi,1,0.0833333333333333,1.0,0,0.0,0.0,-1,improved
+CyberAggAdo,629,bon cest bon vs tourner en rond la depuis taleur,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,630,pour avoir les papiers,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,631,et elle ose ouvrir sa bouche de suceuse,2,0.1666666666666666,1.0,2,0.1666666666666666,1.0,0,unchanged
+CyberAggAdo,632,sa mère aussi,1,0.0833333333333333,1.0,0,0.0,0.0,-1,improved
+CyberAggAdo,633,t trop jalouse qu aucun mec te trouves belle,1,0.0833333333333333,1.0,4,0.3333333333333333,1.0,3,worsened
+CyberAggAdo,634,a part insulter vs faites rien d'autres,2,0.1666666666666666,1.0,1,0.0833333333333333,0.5,-1,improved
+CyberAggAdo,635,"c, mdrr elle t belle $*",1,0.0833333333333333,1.0,2,0.1666666666666666,1.0,1,worsened
+CyberAggAdo,636,oe grave il l'utilise c tout,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,637,toi eclater apr contre,1,0.0833333333333333,1.0,0,0.0,0.0,-1,improved
+CyberAggAdo,638,tu sais parler nicolas ? mdr,0,0.0,0.0,1,0.0833333333333333,1.0,1,worsened
+CyberAggAdo,639,nan pas le time bb,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,640,apres cest moi qu est pas française,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,641,comme une prostitué qu'elle fait bien mdrr,1,0.0833333333333333,1.0,2,0.1666666666666666,1.0,1,worsened
+CyberAggAdo,642,pour toi c sa et pas plus,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,643,vos geule,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,644,vas apprendre la langue de ton pays déjà,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,645,ptdr maiis fatima t'as vu ton orthographe,2,0.1666666666666666,1.0,2,0.1666666666666666,1.0,0,unchanged
+CyberAggAdo,646,t dans notre pays et tu parle,2,0.1666666666666666,1.0,2,0.1666666666666666,1.0,0,unchanged
+CyberAggAdo,647,parle pas,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,648,elle insulte sa pote mtn,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,649,vous etes des gros gamins,1,0.0833333333333333,1.0,0,0.0,0.0,-1,improved
+CyberAggAdo,650,non patriotes,1,0.0833333333333333,1.0,0,0.0,0.0,-1,improved
+CyberAggAdo,651,moi c mon pays o moinh,1,0.0833333333333333,1.0,0,0.0,0.0,-1,improved
+CyberAggAdo,652,et tout le monde devrait etre comme ça,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,653,donc je me premer cque je veux par apport atoi,0,0.0,0.0,1,0.0833333333333333,1.0,1,worsened
+CyberAggAdo,654,ooo nicolas tg,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,655,bisoussssssssssssssssssssssssssss,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,656,bon fatima on va te ntm tkt,2,0.1666666666666666,1.0,1,0.0833333333333333,1.0,-1,improved
+CyberAggAdo,657,ca veut rien dire ta phrase,1,0.0833333333333333,1.0,0,0.0,0.0,-1,improved
+CyberAggAdo,658,tu peux pas savoir fat fat,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,659,bref bisous de nous les jaloux,1,0.0833333333333333,1.0,2,0.1666666666666666,1.0,1,worsened
+CyberAggAdo,660,meme ton soutien se casse t'es seule,3,0.25,1.0,2,0.1666666666666666,1.0,-1,improved
+CyberAggAdo,661,javoue tu sais pas tu parle meme pas francais,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,662,bon vs voulez pas vs reconcilier jy peut rien,1,0.0833333333333333,1.0,2,0.1666666666666666,1.0,1,worsened
+CyberAggAdo,663,et nous on te démarre,2,0.1666666666666666,1.0,2,0.1666666666666666,1.0,0,unchanged
+CyberAggAdo,664,ciao ciao,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,665,mdrrrrr theo qui abandonne,2,0.1666666666666666,1.0,2,0.1666666666666666,1.0,0,unchanged
+CyberAggAdo,666,vas y ciao les ploucs,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,667," tkt t'auras son cul quand meme vu comment elle l'expose ""les ploucs"" mdrrrrrrrrrrrrrrrr",1,0.0833333333333333,1.0,2,0.1666666666666666,1.0,1,worsened
+CyberAggAdo,668,retournez dans votre ferme traire vos meres,2,0.1666666666666666,1.0,2,0.1666666666666666,1.0,0,unchanged
+CyberAggAdo,669,si l'unitilité etait une personne,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,670,moi et fatima on n'a pas votre time dsl,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,671,t'as cru t'as dead ça?,3,0.25,1.0,3,0.25,1.0,0,unchanged
+CyberAggAdo,672,oe exactement,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,673,ptdrrrr punshline éclatées cousine oula non pas cousine esclave,3,0.25,1.0,2,0.1666666666666666,0.6666666666666667,-1,improved
+CyberAggAdo,674,<3,1,0.0833333333333333,1.0,0,0.0,0.0,-1,improved
+CyberAggAdo,675,comme au bon vieux temps,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,676,elle c cru sur skyrock la :b,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,677,tete qu'elle a parle ps avk moi grosse pute,1,0.0833333333333333,1.0,0,0.0,0.0,-1,improved
+CyberAggAdo,678,Alors julie t'ai dégeulasse de sortir avec une gadji bande de salopes,2,0.1666666666666666,1.0,2,0.1666666666666666,1.0,0,unchanged
+CyberAggAdo,679,allo mme est homophobe,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,680,mais tu veut quoi toi retourne avec ta gadji et assume au passant que vous ètent lesbiennes sa dégouteeee,2,0.1666666666666666,1.0,4,0.3333333333333333,1.0,2,worsened
+CyberAggAdo,681," on est pas ensemble déjà puis même si c'était le cas,  ça ne te regarde pas et je vois pas en quoi ça te concerne",1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,682,mais grave bande de lesbiennes vous degoutée aaaaah,2,0.1666666666666666,1.0,2,0.1666666666666666,1.0,0,unchanged
+CyberAggAdo,683,mais olalala frr assume t'aime les ch*ttes mais tu dégoute meme anna elle le dit,2,0.1666666666666666,1.0,4,0.3333333333333333,1.0,2,worsened
+CyberAggAdo,684,laissé la tranquille elle n'est pas avec elle elle vous a dit,0,0.0,0.0,1,0.0833333333333333,1.0,1,worsened
+CyberAggAdo,685,mais assumer vous degouter bande de crasseuse,2,0.1666666666666666,0.6666666666666667,2,0.1666666666666666,0.6666666666666667,0,unchanged
+CyberAggAdo,686,mais ya eu des photos pk elle mito,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,687,grave on a tous vu,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,688,grosse crasseuse,3,0.25,1.0,2,0.1666666666666666,1.0,-1,improved
+CyberAggAdo,689,grave abuser vous me degoutez,2,0.1666666666666666,1.0,3,0.25,1.0,1,worsened
+CyberAggAdo,690,putain mais laissez nous tranquille jvous dis qu'on est pas ensemble point,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,691,mais assume grosse pute,3,0.25,1.0,2,0.1666666666666666,1.0,-1,improved
+CyberAggAdo,692,wshhh elodie dit leur on a vu leur sal photo,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,693," tu m'étonnes que vous l'avez vue,  c'est vous qu'il l'avez prises connasses",0,0.0,0.0,2,0.1666666666666666,1.0,2,worsened
+CyberAggAdo,694,ftg grosse salope,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,695,tu sais dire d'autres choses à part ça ?,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,696,anna bebe t ou,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,697,ça se fait pas en plus de prendre en photos,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,698,mais cest des gouines,0,0.0,0.0,1,0.0833333333333333,1.0,1,worsened
+CyberAggAdo,699,et toi tu sais que la vie c'est homme femme pas femme femme salope,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,700," on est pas gouines,  je lui tenais la main pour la réconforter y a quoi ? laissez-nous vivre",2,0.1666666666666666,1.0,0,0.0,0.0,-2,improved
+CyberAggAdo,701,assume c pas compliquer,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,702,bande de gouines,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,703,la réconforter et la galoche après,1,0.0833333333333333,1.0,0,0.0,0.0,-1,improved
+CyberAggAdo,704,bande de crasseuse,1,0.0833333333333333,1.0,0,0.0,0.0,-1,improved
+CyberAggAdo,705,taimes les filles,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,706," y'a rien à assumer,  puisqu'y a r",1,0.0833333333333333,1.0,0,0.0,0.0,-1,improved
+CyberAggAdo,707,burk sa me degoute,2,0.1666666666666666,1.0,2,0.1666666666666666,1.0,0,unchanged
+CyberAggAdo,708,mellez-vous de votre cul,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,709,assume que t'aime les filles c tout connasse,1,0.0833333333333333,1.0,1,0.0833333333333333,0.5,0,unchanged
+CyberAggAdo,710,elle etait juste en train de la rassurer cest rien,1,0.0833333333333333,1.0,2,0.1666666666666666,1.0,1,worsened
+CyberAggAdo,711,cul de crasseuse,2,0.1666666666666666,1.0,1,0.0833333333333333,1.0,-1,improved
+CyberAggAdo,712,on fait ce qu'on veut grosse chienne,2,0.1666666666666666,1.0,2,0.1666666666666666,1.0,0,unchanged
+CyberAggAdo,713,tg saloppe,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,714,marie tg,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,715,grosse pute va,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,716,saloperie,2,0.1666666666666666,1.0,2,0.1666666666666666,1.0,0,unchanged
+CyberAggAdo,717,on dit que la vérité grosse pute,1,0.0833333333333333,1.0,0,0.0,0.0,-1,improved
+CyberAggAdo,718,chienne que tes ont aimes pas les lesbienne ici,2,0.1666666666666666,1.0,1,0.0833333333333333,0.5,-1,improved
+CyberAggAdo,719,bref venais on les vire de la classe c'est grosse crasseuse,1,0.0833333333333333,1.0,2,0.1666666666666666,1.0,1,worsened
+CyberAggAdo,720,qui les supp du groupe la,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,721,je vais les supprimer,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,722,on veut pas de sa ici,2,0.1666666666666666,1.0,2,0.1666666666666666,1.0,0,unchanged
+CyberAggAdo,723,grave pas de crasseuse,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,724,enfiiin,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,725,me degoute,2,0.1666666666666666,1.0,2,0.1666666666666666,1.0,0,unchanged
+CyberAggAdo,726,burk bande de chienne,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,727,c'est bon chacun fait ce qu'il veut aucune d'entre vous n'aimerait faire faire insulter alors pourquoi vous continuer,1,0.0833333333333333,1.0,3,0.25,1.0,2,worsened
+CyberAggAdo,728,ça se voit vous êtes pas des potes si ça vous est jamais de réconforter votre pote,3,0.25,1.0,2,0.1666666666666666,0.6666666666666667,-1,improved
+CyberAggAdo,729,on sen blkkkkk mais fort,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,730,mais ftg,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,731,bah alors tais-toi et laisse-nous vivre,2,0.1666666666666666,1.0,0,0.0,0.0,-2,improved
+CyberAggAdo,732,assume que t gouine c tout grosse pute va,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,733,faut assumer frr,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,734,mais c'est pas notre pote  deja,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,735,lvdm assume saliope,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,736,c'est quoi le rapport entre être gouine et être une pute ?,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,737,salope,1,0.0833333333333333,1.0,0,0.0,0.0,-1,improved
+CyberAggAdo,738,pute et gouine cla meme,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,739,ça te dérange si c'était le cas ?,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,740,ftg,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,741,oui les garcons avec les filles pas filleet fille c degeulasse,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,742,grave vous me degouter,2,0.1666666666666666,1.0,3,0.25,1.0,1,worsened
+CyberAggAdo,743,t'as un problème va te faire soigner sale homophobe,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,744,exactement stv on te fait un cour crasseuse,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,745,c toi ta un problème grosse pute,1,0.0833333333333333,1.0,0,0.0,0.0,-1,improved
+CyberAggAdo,746,mais calmez-vous chaqu'un s'est préférence,1,0.0833333333333333,1.0,0,0.0,0.0,-1,improved
+CyberAggAdo,747,ftg c toi la gouine tu parle avec nous sombre pute wallah t ki,2,0.1666666666666666,1.0,1,0.0833333333333333,0.5,-1,improved
+CyberAggAdo,748,on va dire a un gadjo de la violer sa va lui remettre les idée en place,2,0.1666666666666666,1.0,2,0.1666666666666666,0.6666666666666667,0,unchanged
+CyberAggAdo,749,graaave,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,750,mais grave wlh,1,0.0833333333333333,1.0,0,0.0,0.0,-1,improved
+CyberAggAdo,751,elles vont voir ce que c de ce faire peter le q,0,0.0,0.0,1,0.0833333333333333,1.0,1,worsened
+CyberAggAdo,752,bande de pute va mais grave elle vont voir,0,0.0,0.0,1,0.0833333333333333,1.0,1,worsened
+CyberAggAdo,753,mais t'es une grande malade toi,1,0.0833333333333333,1.0,0,0.0,0.0,-1,improved
+CyberAggAdo,754,un zizi pas de chatte,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,755,t'as des problèmes pour dire des choses pareil,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,756,:') :') :') :') :') :'),0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,757,tu te rends compte de ce que tu dis là ??,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,758,je rigole roh,0,0.0,0.0,1,0.0833333333333333,1.0,1,worsened
+CyberAggAdo,759,ftg tu vas kiffer,3,0.25,1.0,3,0.25,1.0,0,unchanged
+CyberAggAdo,760,un peu d'humour,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,761,ptdrrr grvvv et arthur ta channgé jte croyais pas comme sa quoi toiausssi tai pd,2,0.1666666666666666,0.6666666666666667,2,0.1666666666666666,0.6666666666666667,0,unchanged
+CyberAggAdo,762," mais arrêter c'est exessif la vous aimeriez etre a sa place et qu'on vous dises la meme chose ?! Non,  parce que personne ne mérite ca ",2,0.1666666666666666,1.0,2,0.1666666666666666,0.6666666666666667,0,unchanged
+CyberAggAdo,763,ouais arthur xsh t sah,0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,764,mais grave putain c chaud,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,765," allo le viol c'est pas une blague grosse bouffonne,  va falloir avoir des valeurs un peu là un minimum",0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,766,laissé la tranquille elle a le droit d'aimer qui elle veut,1,0.0833333333333333,1.0,2,0.1666666666666666,1.0,1,worsened
+CyberAggAdo,767,c une blague les gens qui retournent leur veste la tous des hypocrites la,3,0.25,1.0,1,0.0833333333333333,0.5,-2,improved
+CyberAggAdo,768,mais grave que des traitres,3,0.25,1.0,3,0.25,1.0,0,unchanged
+CyberAggAdo,769,on est pas de fucking monde,0,0.0,0.0,1,0.0833333333333333,1.0,1,worsened
+CyberAggAdo,770," si vous ne disiez pas n'importe quoi aussi,  les gens seraient peut-êtr eun peu avec vous",1,0.0833333333333333,1.0,0,0.0,0.0,-1,improved
+CyberAggAdo,771,ptddddrrrrrrr mais la blague,1,0.0833333333333333,1.0,2,0.1666666666666666,1.0,1,worsened
+CyberAggAdo,772,rien a foutre PAS DE GOUINE ICI,2,0.1666666666666666,1.0,1,0.0833333333333333,0.5,-1,improved
+CyberAggAdo,773,bande de crasseux meme arthur on va te degager de la classe,2,0.1666666666666666,1.0,2,0.1666666666666666,0.6666666666666667,0,unchanged
+CyberAggAdo,774," mais vous allez trop loin,  vous dites n'importes quoi alors vous méritez les deux connasses",0,0.0,0.0,0,0.0,0.0,0,unchanged
+CyberAggAdo,775,on va pas de sa iciiiii merde,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,776,STOP LESBIENNES !!!!,2,0.1666666666666666,1.0,2,0.1666666666666666,1.0,0,unchanged
+CyberAggAdo,777,DEHORSSSSS,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,778,tchaoooooo,0,0.0,0.0,1,0.0833333333333333,1.0,1,worsened
+CyberAggAdo,779,allez-y dégagez nous vous allez faire quoi ?,1,0.0833333333333333,1.0,1,0.0833333333333333,1.0,0,unchanged
+CyberAggAdo,780,c'est les homophobes qu'on dégage pas nous,0,0.0,0.0,2,0.1666666666666666,1.0,2,worsened

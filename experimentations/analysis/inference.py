@@ -2,9 +2,6 @@
 """
 Inference — EMOTYC Model Inference & Cached Prediction Loading
 ═══════════════════════════════════════════════════════════════
-
-Handles model loading, batch inference, and loading pre-computed
-predictions from JSONL files.
 """
 
 import json
@@ -17,7 +14,12 @@ import pandas as pd
 from . import config
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_MODEL_DIR = PROJECT_ROOT / "model_onnx"
+DEFAULT_MODEL_REPO = PROJECT_ROOT / "model_onnx" / "EMOTYC_ONNX_repo"
+DEFAULT_MODEL_DIR = (
+    DEFAULT_MODEL_REPO
+    if DEFAULT_MODEL_REPO.exists()
+    else PROJECT_ROOT / "model_onnx"
+)
 MODEL_DOWNLOAD_HINT = "Run `bash setup.sh` from the EMOTYC repository root."
 
 
@@ -25,13 +27,38 @@ MODEL_DOWNLOAD_HINT = "Run `bash setup.sh` from the EMOTYC repository root."
 #  INTERNAL HELPERS
 # ═══════════════════════════════════════════════════════════════════════════
 
-def _resolve_model_paths():
-    """Resolve local ONNX artifacts, with environment overrides."""
+def _first_existing(paths):
+    """Return the first existing path, or the first candidate for errors."""
+    paths = [Path(path).expanduser() for path in paths]
+    return next((path for path in paths if path.exists()), paths[0])
+
+
+def _resolve_model_paths(model_path=None, tokenizer_path=None):
+    """Resolve local ONNX artifacts, with CLI and environment overrides."""
     model_dir = Path(os.environ.get("EMOTYC_MODEL_DIR", DEFAULT_MODEL_DIR)).expanduser()
-    onnx_path = Path(os.environ.get("EMOTYC_ONNX_PATH", model_dir / "model.onnx")).expanduser()
-    tokenizer_path = Path(
-        os.environ.get("EMOTYC_TOKENIZER_PATH", model_dir / "tokenizer.json")
-    ).expanduser()
+
+    if model_path is not None:
+        onnx_path = Path(model_path).expanduser()
+    elif os.environ.get("EMOTYC_ONNX_PATH"):
+        onnx_path = Path(os.environ["EMOTYC_ONNX_PATH"]).expanduser()
+    else:
+        onnx_path = _first_existing([
+            model_dir / "model.onnx",
+            model_dir / "EMOTYC_2" / "model.onnx",
+            PROJECT_ROOT / "model_onnx" / "model.onnx",
+        ])
+
+    if tokenizer_path is not None:
+        tokenizer_path = Path(tokenizer_path).expanduser()
+    elif os.environ.get("EMOTYC_TOKENIZER_PATH"):
+        tokenizer_path = Path(os.environ["EMOTYC_TOKENIZER_PATH"]).expanduser()
+    else:
+        tokenizer_path = _first_existing([
+            onnx_path.parent / "tokenizer.json",
+            onnx_path.parent.parent / "tokenizer.json",
+            model_dir / "tokenizer.json",
+            PROJECT_ROOT / "model_onnx" / "tokenizer.json",
+        ])
     return onnx_path, tokenizer_path
 
 
@@ -45,12 +72,12 @@ def _require_model_artifacts(onnx_path, tokenizer_path):
         )
 
 
-def _load_emotyc_model(device_name=None):
+def _load_emotyc_model(device_name=None, model_path=None, tokenizer_path=None):
     """Charge le modèle EMOTYC ONNX et le tokenizer."""
     import onnxruntime as ort
     from tokenizers import Tokenizer
 
-    onnx_path, tokenizer_path = _resolve_model_paths()
+    onnx_path, tokenizer_path = _resolve_model_paths(model_path, tokenizer_path)
     _require_model_artifacts(onnx_path, tokenizer_path)
 
     tokenizer = Tokenizer.from_file(str(tokenizer_path))
@@ -78,18 +105,8 @@ def _load_emotyc_model(device_name=None):
 
     device_str = "cuda" if "CUDAExecutionProvider" in providers else "cpu"
     print(f"  ✓ Modèle EMOTYC ONNX chargé sur {device_str} ({onnx_path})")
+    print(f"  ✓ Tokenizer chargé depuis {tokenizer_path}")
     return tokenizer, model
-
-
-def _format_input(tokenizer, sentence, prev_sentence=None, next_sentence=None,
-                  use_context=False):
-    """Formate l'input selon le template bca_v3."""
-    eos = "</s>"
-    if use_context:
-        prev = prev_sentence or eos
-        nxt = next_sentence or eos
-        return f"before:{prev}{eos}current:{sentence}{eos}after:{nxt}{eos}"
-    return f"before:{eos}current:{sentence}{eos}after:{eos}"
 
 
 def _predict_batch(tokenizer, model, texts, batch_size=16):
@@ -144,46 +161,48 @@ def _predict_batch(tokenizer, model, texts, batch_size=16):
 #  PUBLIC API
 # ═══════════════════════════════════════════════════════════════════════════
 
-def run_emotyc_inference(df, use_context=False, batch_size=16, device=None):
+def run_emotyc_inference(
+    df,
+    use_context=False,
+    batch_size=16,
+    device=None,
+    model_path=None,
+    tokenizer_path=None,
+):
     """
     Exécute l'inférence EMOTYC sur tout le DataFrame.
     Ajoute les colonnes pred_* et proba_* pour chaque label.
-    Respecte les frontières de domaine pour le contexte.
+    Envoie chaque phrase brute de la colonne TEXT au modèle.
 
     Parameters
     ----------
     df : pd.DataFrame
-        Must contain 'TEXT' and 'domain' columns.
+        Must contain 'TEXT' column.
     use_context : bool
-        Use neighboring sentences (i-1, i+1) as context.
+        Kept for CLI compatibility; ignored by this inference path.
     batch_size : int
         Inference batch size.
     device : str or None
         PyTorch device string.
+    model_path : str or Path or None
+        Explicit ONNX model path.
+    tokenizer_path : str or Path or None
+        Explicit tokenizer path. If omitted, resolved next to the model or
+        from the parent ONNX repository.
 
     Returns
     -------
     pd.DataFrame
         Input df augmented with pred_* and proba_* columns.
     """
-    tokenizer, model = _load_emotyc_model(device)
+    tokenizer, model = _load_emotyc_model(device, model_path, tokenizer_path)
 
-    # Préparer les textes formatés, domaine par domaine (pour le contexte)
-    formatted_texts = [""] * len(df)
-    for domain in df["domain"].unique():
-        mask = df["domain"] == domain
-        idxs = df.index[mask].tolist()
-        texts = df.loc[mask, "TEXT"].tolist()
-        for pos, global_idx in enumerate(idxs):
-            prev_s = texts[pos - 1] if (pos > 0 and use_context) else None
-            next_s = texts[pos + 1] if (pos < len(texts) - 1 and use_context) else None
-            formatted_texts[global_idx] = _format_input(
-                tokenizer, texts[pos], prev_s, next_s, use_context
-            )
+    # Préparer les phrases brutes, sans template before/current/after.
+    input_texts = df["TEXT"].fillna("").astype(str).tolist()
 
     # Inférence
     print(f"\n  Inférence sur {len(df)} textes (batch_size={batch_size})…")
-    all_probs_19 = _predict_batch(tokenizer, model, formatted_texts, batch_size)
+    all_probs_19 = _predict_batch(tokenizer, model, input_texts, batch_size)
     print(f"  ✓ Inférence terminée — shape: {all_probs_19.shape}")
 
     # Stocker probabilités et prédictions
@@ -304,4 +323,6 @@ def run_or_load(df, args):
             use_context=args.use_context,
             batch_size=args.batch_size,
             device=args.device,
+            model_path=getattr(args, "model_path", None),
+            tokenizer_path=getattr(args, "tokenizer_path", None),
         )

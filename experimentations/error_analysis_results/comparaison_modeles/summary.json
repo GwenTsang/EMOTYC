@@ -1,0 +1,108 @@
+{
+  "n_samples": 781,
+  "labels_evaluated_for_hamming": [
+    "Colère",
+    "Dégoût",
+    "Joie",
+    "Peur",
+    "Surprise",
+    "Tristesse",
+    "Admiration",
+    "Culpabilité",
+    "Embarras",
+    "Fierté",
+    "Jalousie",
+    "Autre"
+  ],
+  "global_metrics": {
+    "EMOTYC_1": {
+      "n_samples": 781,
+      "mean_n_errors_12": 0.8271446862996159,
+      "total_errors_12": 646,
+      "hamming_12_mean": 0.0689287238583013,
+      "hamming_12_median": 0.0833333333333333,
+      "jaccard_error_12_mean": 0.5770379854886898,
+      "weighted_hamming_12_mean": 0.027103782624343306,
+      "exact_match_rate": 0.41229193341869397,
+      "exact_match_count": 322,
+      "high_error_rate": 0.0,
+      "medium_or_high_error_rate": 0.20614596670934698
+    },
+    "EMOTYC_2": {
+      "n_samples": 781,
+      "mean_n_errors_12": 0.7618437900128041,
+      "total_errors_12": 595,
+      "hamming_12_mean": 0.06348698250106698,
+      "hamming_12_median": 0.0833333333333333,
+      "jaccard_error_12_mean": 0.5033077251387111,
+      "weighted_hamming_12_mean": 0.01712620809773512,
+      "exact_match_rate": 0.469910371318822,
+      "exact_match_count": 367,
+      "high_error_rate": 0.006402048655569782,
+      "medium_or_high_error_rate": 0.1856594110115237
+    }
+  },
+  "global_deltas_EMOTYC_2_minus_1": {
+    "n_samples": 0,
+    "mean_n_errors_12": -0.0653008962868118,
+    "total_errors_12": -51,
+    "hamming_12_mean": -0.005441741357234325,
+    "hamming_12_median": 0.0,
+    "jaccard_error_12_mean": -0.07373026034997865,
+    "weighted_hamming_12_mean": -0.009977574526608187,
+    "exact_match_rate": 0.05761843790012805,
+    "exact_match_count": 45,
+    "high_error_rate": 0.006402048655569782,
+    "medium_or_high_error_rate": -0.02048655569782329
+  },
+  "transition_counts": {
+    "improved_fewer_errors": 151,
+    "unchanged_error_count": 529,
+    "worsened_more_errors": 101,
+    "gained_exact_match": 99,
+    "lost_exact_match": 54,
+    "exact_both": 268,
+    "exact_neither": 360,
+    "total_error_delta": -51
+  },
+  "brier_means": {
+    "emotions_12": {
+      "EMOTYC_1": 0.06211624999999999,
+      "EMOTYC_2": 0.05754416666666667
+    },
+    "modes_4": {
+      "EMOTYC_1": 0.13151775000000002,
+      "EMOTYC_2": 0.13619025
+    },
+    "all_brier_labels_16": {
+      "EMOTYC_1": 0.07946662500000001,
+      "EMOTYC_2": 0.07720568750000001
+    }
+  },
+  "ece_means": {
+    "emotions_12": {
+      "EMOTYC_1": 0.06677024999999999,
+      "EMOTYC_2": 0.05908108333333333
+    },
+    "modes_4": {
+      "EMOTYC_1": 0.11997775000000001,
+      "EMOTYC_2": 0.13324375
+    },
+    "all_brier_labels_16": {
+      "EMOTYC_1": 0.080072125,
+      "EMOTYC_2": 0.07762175
+    }
+  },
+  "artifact_counts": {
+    "EMOTYC_1": 77,
+    "EMOTYC_2": 77
+  },
+  "artifact_signatures": {
+    "tokenizer_json_sha256": "18d0f7a36785b8459a9ffa36c0340337ca09450795a721ce0c089168994836ea",
+    "tokenizer_json_bytes": 2419062,
+    "EMOTYC_1_model_onnx_sha256": "e0c18514933453452929c9f699d68e1fd253414dd44046cc9ea77c445fcfd642",
+    "EMOTYC_2_model_onnx_sha256": "98b3e840ca62584b41540e9c2231688e83c69f63827d4032501aab968fb7a672",
+    "EMOTYC_1_model_onnx_bytes": 442769218,
+    "EMOTYC_2_model_onnx_bytes": 442769189
+  }
+}

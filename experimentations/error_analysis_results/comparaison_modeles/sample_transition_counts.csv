@@ -1,0 +1,8 @@
+﻿transition,count,rate
+improved_fewer_errors,151,0.1933418693982074
+unchanged_error_count,529,0.677336747759283
+worsened_more_errors,101,0.1293213828425096
+gained_exact_match,99,0.1267605633802817
+lost_exact_match,54,0.0691421254801536
+exact_both,268,0.3431498079385403
+exact_neither,360,0.4609475032010243

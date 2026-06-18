@@ -1,6 +1,5 @@
 # EMOTYC Error Analysis — Comprehensive Report
 
-> Generated: 2026-06-12 17:49
 > Configuration: `context=no, thresholds=optimized`
 
 **Dataset**: 781 samples across 1 domains

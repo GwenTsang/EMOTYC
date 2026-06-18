@@ -2,11 +2,6 @@
 """
 EMOTYC Error Analysis — Modular Pipeline
 ═════════════════════════════════════════
-
-Sub-package providing specialized modules for deep error analysis
-of the EMOTYC (CamemBERT-base-EmoTextToKids) model on OOD
-cyberbullying data.
-
 Modules:
     config          — Constants, paths, label mappings, fixed threshold
     data_loader     — Data loading, cleaning, feature engineering

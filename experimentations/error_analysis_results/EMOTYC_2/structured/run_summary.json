@@ -1,0 +1,35 @@
+{
+  "n_rows": 781,
+  "eval_labels": [
+    "Colère",
+    "Dégoût",
+    "Joie",
+    "Peur",
+    "Surprise",
+    "Tristesse",
+    "Admiration",
+    "Culpabilité",
+    "Embarras",
+    "Fierté",
+    "Jalousie",
+    "Autre"
+  ],
+  "domains": {
+    "CyberAggAdo": 781
+  },
+  "run_metadata": {
+    "model_name": "EMOTYC_2",
+    "model_path": "model_onnx/EMOTYC_ONNX_repo/EMOTYC_2/model.onnx",
+    "tokenizer_path": "model_onnx/EMOTYC_ONNX_repo/tokenizer.json",
+    "out_dir": "experimentations/error_analysis_results/EMOTYC_2",
+    "use_context": false,
+    "threshold": 0.5,
+    "batch_size": 64,
+    "device": null,
+    "skip_inference": false,
+    "from_csv": null,
+    "xlsx_paths": {
+      "CyberAggAdo": "/workspaces/workspace/EMOTYC/data/CyberAdoAgg_gold_global_total_latest.xlsx"
+    }
+  }
+}

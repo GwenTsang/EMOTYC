@@ -125,6 +125,7 @@ def _write_df(path, df):
 def _export_structured_outputs(
     out_dir,
     *,
+    run_metadata=None,
     df,
     eval_labels,
     label_errors_df,
@@ -157,6 +158,7 @@ def _export_structured_outputs(
         "n_rows": len(df),
         "eval_labels": list(eval_labels),
         "domains": df["domain"].value_counts().sort_index().to_dict() if "domain" in df.columns else {},
+        "run_metadata": run_metadata or {},
     }
     _write_json(structured_dir / "run_summary.json", summary)
 
@@ -247,6 +249,12 @@ def parse_args(argv=None):
                     help="Directory with pre-computed JSONL predictions")
     p.add_argument("--batch-size", type=int, default=64)
     p.add_argument("--device", type=str, default=None)
+    p.add_argument("--model-path", type=str, default=None,
+                    help="Explicit ONNX model path")
+    p.add_argument("--tokenizer-path", type=str, default=None,
+                    help="Explicit tokenizer.json path")
+    p.add_argument("--model-name", type=str, default=None,
+                    help="Human-readable model name for reports and metadata")
     p.add_argument("--min-support", type=float, default=0.08,
                     help="Minimum support for FP-Growth")
     p.add_argument("--min-confidence", type=float, default=0.5,
@@ -278,16 +286,39 @@ def main():
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     xlsx_paths = None
+    model_name = args.model_name
+    if model_name is None and args.model_path:
+        model_name = Path(args.model_path).parent.name
+    if model_name is None:
+        model_name = "default"
 
     if not args.from_csv:
         xlsx_paths = _build_xlsx_paths_from_args(args)
 
     config_str = (
-        f"context={'yes' if args.use_context else 'no'}, thresholds=0.5"
+        f"context={'yes' if args.use_context else 'no'}, "
+        f"thresholds=0.5, model={model_name}"
     )
+    run_metadata = {
+        "model_name": model_name,
+        "model_path": args.model_path,
+        "tokenizer_path": args.tokenizer_path,
+        "out_dir": str(out_dir),
+        "use_context": args.use_context,
+        "threshold": config.DEFAULT_THRESHOLD,
+        "batch_size": args.batch_size,
+        "device": args.device,
+        "skip_inference": args.skip_inference,
+        "from_csv": args.from_csv,
+        "xlsx_paths": {domain: str(path) for domain, path in (xlsx_paths or {}).items()},
+    }
     print(f"\n{'═' * 70}")
     print(f"  EMOTYC Error Analysis Pipeline (modular)")
     print(f"  Config: {config_str}")
+    if args.model_path:
+        print(f"  Model path: {args.model_path}")
+    if args.tokenizer_path:
+        print(f"  Tokenizer path: {args.tokenizer_path}")
     print(f"{'═' * 70}")
 
     # ══════════════════════════════════════════════════════════════════
@@ -487,6 +518,7 @@ def main():
     print("\n▸ 23. Export structuré…")
     _export_structured_outputs(
         out_dir,
+        run_metadata=run_metadata,
         df=df,
         eval_labels=eval_labels,
         label_errors_df=label_errors_df,
