@@ -190,6 +190,11 @@ TEXT_FEATURES = [
     "text_length", "word_count", "pct_uppercase",
     "has_exclamation", "has_question",
     "mean_span_avg_tok_len", "n_frag_words_in_spans",
+    "mean_text_avg_tok_len", "n_frag_words_in_text",
+    "n_text_suspicious_short_words", "ratio_text_suspicious_short_words",
+    "n_text_slang_abbrev_words", "ratio_text_slang_abbrev_words",
+    "n_text_elongated_words", "ratio_text_elongated_words",
+    "n_text_nonstandard_words", "ratio_text_nonstandard_words",
 ]
 
 # Valid values for each qualitative feature (for cleaning)

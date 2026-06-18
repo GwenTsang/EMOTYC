@@ -1,14 +1,6 @@
 # -*- coding: utf-8 -*-
 """
 Data Loader — Loading, Cleaning, Feature Engineering
-══════════════════════════════════════════════════════
-
-Handles all data I/O and preparation:
-  - Loading 4 OOD XLSX files (cyberbullying domains)
-  - Cleaning qualitative/binary/gold columns
-  - Deriving text-level features
-  - Computing label density features
-  - Building the analysis feature matrix for RF/SHAP
 """
 
 import numpy as np
@@ -180,7 +172,16 @@ def add_text_features(df):
 
     Features added: text_length, word_count, pct_uppercase,
                     has_exclamation, has_question,
-                    mean_span_avg_tok_len, n_frag_words_in_spans
+                    mean_span_avg_tok_len, n_frag_words_in_spans,
+                    mean_text_avg_tok_len, n_frag_words_in_text,
+                    n_text_suspicious_short_words,
+                    ratio_text_suspicious_short_words,
+                    n_text_slang_abbrev_words,
+                    ratio_text_slang_abbrev_words,
+                    n_text_elongated_words,
+                    ratio_text_elongated_words,
+                    n_text_nonstandard_words,
+                    ratio_text_nonstandard_words
     """
     import re
 
@@ -192,30 +193,78 @@ def add_text_features(df):
     df["has_exclamation"] = df["TEXT"].str.contains("!").astype(int)
     df["has_question"] = df["TEXT"].str.contains(r"\?").astype(int)
 
+    word_pattern = re.compile(r"[^\W\d_]+(?:['’][^\W\d_]+)?", flags=re.UNICODE)
+    repeated_char_pattern = re.compile(r"([^\W\d_])\1{2,}", flags=re.UNICODE)
+
+    common_short_words = {
+        "a", "à", "c", "d", "j", "l", "m", "n", "s", "t", "y",
+        "ai", "as", "au", "ça", "ca", "ce", "de", "du", "en", "es",
+        "et", "eu", "il", "je", "la", "le", "ma", "me", "ne", "ni",
+        "on", "ou", "où", "sa", "se", "si", "ta", "te", "tu", "un",
+        "va", "vu",
+    }
+    slang_abbrev_words = {
+        "blc", "cv", "dsl", "fdp", "frr", "ftg", "jsp", "jpp", "jte",
+        "jtm", "mdr", "mtn", "ntm", "osef", "pd", "pk", "pq", "ptdr",
+        "ptdrr", "ptdrrr", "ptn", "sah", "stp", "svp", "tdc", "tg",
+        "tjrs", "tjr", "tkt", "tlm", "tlmt", "tmtc", "vrm", "vrmt",
+        "wsh", "xsh",
+    }
+    vowels = set("aeiouyàâäéèêëîïôöùûüÿœæ")
+
     # ── Tokenization quality of spans ──────────────────────────────
     try:
         from transformers import AutoTokenizer
         tokenizer = AutoTokenizer.from_pretrained("camembert-base", use_fast=True)
 
-        def compute_span_fragmentation(row):
-            span_texts = [
-                str(row.get(f"span{n}_text", ""))
-                for n in range(1, 5)
-                if pd.notna(row.get(f"span{n}_text"))
-            ]
-            if not span_texts:
-                return pd.Series([np.nan, 0])
+        def extract_words(text):
+            if pd.isna(text):
+                return []
+            return word_pattern.findall(str(text).lower())
 
-            combined_spans = " ".join(span_texts).lower()
-            words = set(re.findall(r"\w+", combined_spans))
+        def normalize_word(word):
+            return word.replace("’", "'").strip("'")
+
+        def should_score_fragmentation(word):
+            normalized = normalize_word(word)
+            if "'" in normalized:
+                return False
+            letters_only = re.sub(r"[\W\d_]", "", normalized, flags=re.UNICODE)
+            if not letters_only:
+                return False
+            if len(letters_only) >= 3:
+                return True
+            return letters_only in slang_abbrev_words or letters_only not in common_short_words
+
+        def is_suspicious_short_word(word):
+            normalized = normalize_word(word)
+            letters_only = re.sub(r"[\W\d_]", "", normalized, flags=re.UNICODE)
+            if len(letters_only) != 2:
+                return False
+            return letters_only in slang_abbrev_words or letters_only not in common_short_words
+
+        def is_elongated_word(word):
+            return bool(repeated_char_pattern.search(normalize_word(word)))
+
+        def is_vowel_sparse_word(word):
+            letters_only = re.sub(r"[\W\d_]", "", normalize_word(word), flags=re.UNICODE)
+            if len(letters_only) < 3 or len(letters_only) > 8:
+                return False
+            if letters_only in slang_abbrev_words:
+                return True
+            n_vowels = sum(1 for c in letters_only if c in vowels)
+            return n_vowels == 0 or (len(letters_only) >= 5 and n_vowels / len(letters_only) <= 0.2)
+
+        def compute_fragmentation(text):
+            words = set(extract_words(text))
 
             n_frag = 0
             total_avg = []
 
             for word in words:
-                n_chars = len(word)
-                if n_chars < 3 or word.isdigit():
+                if not should_score_fragmentation(word):
                     continue
+                n_chars = len(re.sub(r"[\W\d_]", "", normalize_word(word), flags=re.UNICODE))
                 tok_ids = tokenizer.encode(word, add_special_tokens=False)
                 if not tok_ids:
                     continue
@@ -227,13 +276,100 @@ def add_text_features(df):
             mean_avg_tok_len = sum(total_avg) / len(total_avg) if total_avg else np.nan
             return pd.Series([mean_avg_tok_len, n_frag])
 
+        def compute_text_irregularity(text):
+            words = extract_words(text)
+            if not words:
+                return pd.Series([0, 0.0, 0, 0.0, 0, 0.0, 0, 0.0])
+
+            n_suspicious_short = 0
+            n_slang_abbrev = 0
+            n_elongated = 0
+            n_nonstandard = 0
+
+            for word in words:
+                normalized = normalize_word(word)
+                letters_only = re.sub(r"[\W\d_]", "", normalized, flags=re.UNICODE)
+                if not letters_only:
+                    continue
+
+                slang_abbrev = letters_only in slang_abbrev_words
+                suspicious_short = is_suspicious_short_word(letters_only)
+                elongated = is_elongated_word(letters_only)
+                vowel_sparse = is_vowel_sparse_word(letters_only)
+
+                low_token_ratio = False
+                if should_score_fragmentation(letters_only):
+                    tok_ids = tokenizer.encode(letters_only, add_special_tokens=False)
+                    if tok_ids:
+                        avg_tok_len = len(letters_only) / len(tok_ids)
+                        low_token_ratio = avg_tok_len <= 2.0
+
+                n_suspicious_short += int(suspicious_short)
+                n_slang_abbrev += int(slang_abbrev)
+                n_elongated += int(elongated)
+                n_nonstandard += int(
+                    slang_abbrev
+                    or suspicious_short
+                    or elongated
+                    or vowel_sparse
+                    or low_token_ratio
+                )
+
+            n_words = len(words)
+            return pd.Series([
+                n_suspicious_short,
+                n_suspicious_short / n_words,
+                n_slang_abbrev,
+                n_slang_abbrev / n_words,
+                n_elongated,
+                n_elongated / n_words,
+                n_nonstandard,
+                n_nonstandard / n_words,
+            ])
+
+        def compute_span_fragmentation(row):
+            span_texts = [
+                str(row.get(f"span{n}_text", ""))
+                for n in range(1, 5)
+                if pd.notna(row.get(f"span{n}_text"))
+            ]
+            if not span_texts:
+                return pd.Series([np.nan, 0])
+
+            combined_spans = " ".join(span_texts).lower()
+            return compute_fragmentation(combined_spans)
+
         res = df.apply(compute_span_fragmentation, axis=1)
         df["mean_span_avg_tok_len"] = res[0]
         df["n_frag_words_in_spans"] = res[1].fillna(0).astype(int)
+
+        text_res = df["TEXT"].apply(compute_fragmentation)
+        df["mean_text_avg_tok_len"] = text_res[0]
+        df["n_frag_words_in_text"] = text_res[1].fillna(0).astype(int)
+
+        irregularity_res = df["TEXT"].apply(compute_text_irregularity)
+        df["n_text_suspicious_short_words"] = irregularity_res[0].astype(int)
+        df["ratio_text_suspicious_short_words"] = irregularity_res[1]
+        df["n_text_slang_abbrev_words"] = irregularity_res[2].astype(int)
+        df["ratio_text_slang_abbrev_words"] = irregularity_res[3]
+        df["n_text_elongated_words"] = irregularity_res[4].astype(int)
+        df["ratio_text_elongated_words"] = irregularity_res[5]
+        df["n_text_nonstandard_words"] = irregularity_res[6].astype(int)
+        df["ratio_text_nonstandard_words"] = irregularity_res[7]
     except Exception as e:
-        print(f"  ⚠ Erreur calcul tokénisation: {e}")
+        print(f"Erreur calcul tokénisation: {e}")
         df["mean_span_avg_tok_len"] = np.nan
         df["n_frag_words_in_spans"] = 0
+        df["mean_text_avg_tok_len"] = np.nan
+        df["n_frag_words_in_text"] = 0
+        df["n_text_suspicious_short_words"] = 0
+        df["ratio_text_suspicious_short_words"] = 0.0
+        df["n_text_slang_abbrev_words"] = 0
+        df["ratio_text_slang_abbrev_words"] = 0.0
+        df["n_text_elongated_words"] = 0
+        df["ratio_text_elongated_words"] = 0.0
+        df["n_text_nonstandard_words"] = 0
+        df["ratio_text_nonstandard_words"] = 0.0
 
     return df
 
