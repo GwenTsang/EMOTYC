@@ -1,0 +1,9 @@
+{
+  "CyberAggAdo": {
+    "n": 781,
+    "mean_density": 0.64,
+    "mean_error": 0.0689,
+    "spearman_rho": 0.7175,
+    "spearman_p": 1.8139147193835743e-124
+  }
+}

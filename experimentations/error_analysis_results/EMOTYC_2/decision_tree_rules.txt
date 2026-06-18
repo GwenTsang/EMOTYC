@@ -1,0 +1,45 @@
+Decision Tree (max_depth=4) — prédiction du Hamming Error
+======================================================================
+|--- mean_span_avg_tok_len <= 0.50
+|   |--- text_length <= 40.50
+|   |   |--- ratio_text_nonstandard_words <= 0.13
+|   |   |   |--- text_length <= 23.50
+|   |   |   |   |--- value: [0.00]
+|   |   |   |--- text_length >  23.50
+|   |   |   |   |--- value: [0.02]
+|   |   |--- ratio_text_nonstandard_words >  0.13
+|   |   |   |--- ratio_text_nonstandard_words <= 0.24
+|   |   |   |   |--- value: [0.03]
+|   |   |   |--- ratio_text_nonstandard_words >  0.24
+|   |   |   |   |--- value: [0.01]
+|   |--- text_length >  40.50
+|   |   |--- mean_text_avg_tok_len <= 4.20
+|   |   |   |--- mean_text_avg_tok_len <= 3.82
+|   |   |   |   |--- value: [0.05]
+|   |   |   |--- mean_text_avg_tok_len >  3.82
+|   |   |   |   |--- value: [0.02]
+|   |   |--- mean_text_avg_tok_len >  4.20
+|   |   |   |--- ratio_text_nonstandard_words <= 0.08
+|   |   |   |   |--- value: [0.04]
+|   |   |   |--- ratio_text_nonstandard_words >  0.08
+|   |   |   |   |--- value: [0.08]
+|--- mean_span_avg_tok_len >  0.50
+|   |--- VERBAL_ABUSE_DNG <= 0.50
+|   |   |--- mépris / haine <= 0.50
+|   |   |   |--- mean_span_avg_tok_len <= 5.58
+|   |   |   |   |--- value: [0.09]
+|   |   |   |--- mean_span_avg_tok_len >  5.58
+|   |   |   |   |--- value: [0.13]
+|   |   |--- mépris / haine >  0.50
+|   |   |   |--- text_length <= 25.50
+|   |   |   |   |--- value: [0.14]
+|   |   |   |--- text_length >  25.50
+|   |   |   |   |--- value: [0.11]
+|   |--- VERBAL_ABUSE_DNG >  0.50
+|   |   |--- text_length <= 33.50
+|   |   |   |--- value: [0.11]
+|   |   |--- text_length >  33.50
+|   |   |   |--- TARGET_victim <= 0.50
+|   |   |   |   |--- value: [0.14]
+|   |   |   |--- TARGET_victim >  0.50
+|   |   |   |   |--- value: [0.18]

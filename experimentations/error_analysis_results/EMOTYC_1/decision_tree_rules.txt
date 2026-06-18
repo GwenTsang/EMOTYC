@@ -1,0 +1,36 @@
+Decision Tree (max_depth=4) — prédiction du Hamming Error
+======================================================================
+|--- mean_span_avg_tok_len <= 0.50
+|   |--- ratio_text_nonstandard_words <= 0.35
+|   |   |--- text_length <= 6.50
+|   |   |   |--- value: [0.06]
+|   |   |--- text_length >  6.50
+|   |   |   |--- ratio_text_nonstandard_words <= 0.16
+|   |   |   |   |--- value: [0.02]
+|   |   |   |--- ratio_text_nonstandard_words >  0.16
+|   |   |   |   |--- value: [0.04]
+|   |--- ratio_text_nonstandard_words >  0.35
+|   |   |--- text_length <= 9.50
+|   |   |   |--- value: [0.02]
+|   |   |--- text_length >  9.50
+|   |   |   |--- word_count <= 3.50
+|   |   |   |   |--- value: [0.01]
+|   |   |   |--- word_count >  3.50
+|   |   |   |   |--- value: [0.00]
+|--- mean_span_avg_tok_len >  0.50
+|   |--- TARGET_victim <= 0.50
+|   |   |--- nature_linguistique_Autre <= 0.50
+|   |   |   |--- CONTEXT_MISSING <= 0.50
+|   |   |   |   |--- value: [0.09]
+|   |   |   |--- CONTEXT_MISSING >  0.50
+|   |   |   |   |--- value: [0.12]
+|   |   |--- nature_linguistique_Autre >  0.50
+|   |   |   |--- value: [0.13]
+|   |--- TARGET_victim >  0.50
+|   |   |--- mépris / haine <= 0.50
+|   |   |   |--- value: [0.10]
+|   |   |--- mépris / haine >  0.50
+|   |   |   |--- ratio_text_nonstandard_words <= 0.08
+|   |   |   |   |--- value: [0.16]
+|   |   |   |--- ratio_text_nonstandard_words >  0.08
+|   |   |   |   |--- value: [0.14]

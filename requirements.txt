@@ -1,0 +1,24 @@
+# Core
+pandas
+openpyxl
+tqdm
+pyarrow
+
+# Comparaison / visualisation
+scikit-learn
+matplotlib
+seaborn
+numpy
+scipy
+argilla
+
+# Error Analysis
+shap
+mlxtend
+
+# EMOTYC local inference
+huggingface_hub
+onnxruntime
+tokenizers
+torch
+transformers

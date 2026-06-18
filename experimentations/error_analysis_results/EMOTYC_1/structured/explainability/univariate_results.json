@@ -1,0 +1,572 @@
+[
+  {
+    "feature": "insulte",
+    "test": "Mann-Whitney U",
+    "statistic": 75602.0,
+    "p_value": 8.981484115811812e-12,
+    "eta_squared": 97.0488,
+    "n_levels": 2,
+    "levels": [
+      {
+        "level": "1",
+        "n": 200,
+        "mean_error": 0.0983,
+        "median_error": 0.0833,
+        "std_error": 0.0732
+      },
+      {
+        "level": "0",
+        "n": 581,
+        "mean_error": 0.0588,
+        "median_error": 0.0833,
+        "std_error": 0.0648
+      }
+    ]
+  },
+  {
+    "feature": "HATE",
+    "test": "Kruskal-Wallis",
+    "statistic": 45.7912,
+    "p_value": 1.1391096462330389e-10,
+    "eta_squared": 0.0563,
+    "n_levels": 3,
+    "levels": [
+      {
+        "level": "OAG",
+        "n": 427,
+        "mean_error": 0.0837,
+        "median_error": 0.0833,
+        "std_error": 0.0711
+      },
+      {
+        "level": "NAG",
+        "n": 261,
+        "mean_error": 0.0533,
+        "median_error": 0.0,
+        "std_error": 0.0642
+      },
+      {
+        "level": "CAG",
+        "n": 93,
+        "mean_error": 0.0448,
+        "median_error": 0.0,
+        "std_error": 0.057
+      }
+    ]
+  },
+  {
+    "feature": "SENTIMENT",
+    "test": "Kruskal-Wallis",
+    "statistic": 27.5212,
+    "p_value": 1.0564682773184941e-06,
+    "eta_squared": 0.0328,
+    "n_levels": 3,
+    "levels": [
+      {
+        "level": "POS",
+        "n": 9,
+        "mean_error": 0.0833,
+        "median_error": 0.0,
+        "std_error": 0.1102
+      },
+      {
+        "level": "NEG",
+        "n": 584,
+        "mean_error": 0.0759,
+        "median_error": 0.0833,
+        "std_error": 0.0697
+      },
+      {
+        "level": "NEU",
+        "n": 188,
+        "mean_error": 0.0465,
+        "median_error": 0.0,
+        "std_error": 0.0604
+      }
+    ]
+  },
+  {
+    "feature": "INTENTION",
+    "test": "Kruskal-Wallis",
+    "statistic": 36.4811,
+    "p_value": 5.880762271731978e-06,
+    "eta_squared": 0.0381,
+    "n_levels": 8,
+    "levels": [
+      {
+        "level": "GSL",
+        "n": 16,
+        "mean_error": 0.0885,
+        "median_error": 0.0833,
+        "std_error": 0.0832
+      },
+      {
+        "level": "DFN",
+        "n": 228,
+        "mean_error": 0.0779,
+        "median_error": 0.0833,
+        "std_error": 0.0635
+      },
+      {
+        "level": "ATK",
+        "n": 272,
+        "mean_error": 0.0757,
+        "median_error": 0.0833,
+        "std_error": 0.0735
+      },
+      {
+        "level": "AIN",
+        "n": 54,
+        "mean_error": 0.0741,
+        "median_error": 0.0833,
+        "std_error": 0.0771
+      },
+      {
+        "level": "CR",
+        "n": 31,
+        "mean_error": 0.0699,
+        "median_error": 0.0833,
+        "std_error": 0.0573
+      },
+      {
+        "level": "CNS",
+        "n": 45,
+        "mean_error": 0.0463,
+        "median_error": 0.0,
+        "std_error": 0.0549
+      },
+      {
+        "level": "OTH",
+        "n": 112,
+        "mean_error": 0.0439,
+        "median_error": 0.0,
+        "std_error": 0.0632
+      },
+      {
+        "level": "EMP",
+        "n": 23,
+        "mean_error": 0.0399,
+        "median_error": 0.0,
+        "std_error": 0.0705
+      }
+    ]
+  },
+  {
+    "feature": "mépris / haine",
+    "test": "Mann-Whitney U",
+    "statistic": 65051.5,
+    "p_value": 0.0005294452795589305,
+    "eta_squared": 83.5051,
+    "n_levels": 2,
+    "levels": [
+      {
+        "level": "1",
+        "n": 344,
+        "mean_error": 0.0807,
+        "median_error": 0.0833,
+        "std_error": 0.0772
+      },
+      {
+        "level": "0",
+        "n": 437,
+        "mean_error": 0.0597,
+        "median_error": 0.0833,
+        "std_error": 0.0606
+      }
+    ]
+  },
+  {
+    "feature": "VERBAL_ABUSE",
+    "test": "Kruskal-Wallis",
+    "statistic": 13.1222,
+    "p_value": 0.004379637012022373,
+    "eta_squared": 0.0197,
+    "n_levels": 4,
+    "levels": [
+      {
+        "level": "DNG",
+        "n": 94,
+        "mean_error": 0.0966,
+        "median_error": 0.0833,
+        "std_error": 0.0746
+      },
+      {
+        "level": "NCG",
+        "n": 63,
+        "mean_error": 0.0899,
+        "median_error": 0.0833,
+        "std_error": 0.0768
+      },
+      {
+        "level": "OTH",
+        "n": 326,
+        "mean_error": 0.0703,
+        "median_error": 0.0833,
+        "std_error": 0.0678
+      },
+      {
+        "level": "THR",
+        "n": 36,
+        "mean_error": 0.0602,
+        "median_error": 0.0833,
+        "std_error": 0.0585
+      }
+    ]
+  },
+  {
+    "feature": "nature_linguistique",
+    "test": "Kruskal-Wallis",
+    "statistic": 21.246,
+    "p_value": 0.01160163785534843,
+    "eta_squared": 0.0431,
+    "n_levels": 10,
+    "levels": [
+      {
+        "level": "Syntagme adjectival",
+        "n": 3,
+        "mean_error": 0.1944,
+        "median_error": 0.1667,
+        "std_error": 0.0481
+      },
+      {
+        "level": "Syntagme nominal",
+        "n": 43,
+        "mean_error": 0.1337,
+        "median_error": 0.1667,
+        "std_error": 0.055
+      },
+      {
+        "level": "Autre",
+        "n": 32,
+        "mean_error": 0.1328,
+        "median_error": 0.1667,
+        "std_error": 0.0593
+      },
+      {
+        "level": "Accumulation",
+        "n": 4,
+        "mean_error": 0.125,
+        "median_error": 0.0833,
+        "std_error": 0.0833
+      },
+      {
+        "level": "Enonce averbal",
+        "n": 3,
+        "mean_error": 0.1111,
+        "median_error": 0.0833,
+        "std_error": 0.0481
+      },
+      {
+        "level": "Proposition",
+        "n": 55,
+        "mean_error": 0.1106,
+        "median_error": 0.0833,
+        "std_error": 0.0662
+      },
+      {
+        "level": "Interjection",
+        "n": 59,
+        "mean_error": 0.1031,
+        "median_error": 0.0833,
+        "std_error": 0.0521
+      },
+      {
+        "level": "Enonce elliptique",
+        "n": 11,
+        "mean_error": 0.0985,
+        "median_error": 0.0833,
+        "std_error": 0.0626
+      },
+      {
+        "level": "Enonce exclamatif",
+        "n": 78,
+        "mean_error": 0.0983,
+        "median_error": 0.0833,
+        "std_error": 0.0668
+      },
+      {
+        "level": "Dislocation gauche",
+        "n": 6,
+        "mean_error": 0.0972,
+        "median_error": 0.0833,
+        "std_error": 0.0627
+      }
+    ]
+  },
+  {
+    "feature": "argot",
+    "test": "Mann-Whitney U",
+    "statistic": 42821.0,
+    "p_value": 0.011643262845663777,
+    "eta_squared": 54.9679,
+    "n_levels": 2,
+    "levels": [
+      {
+        "level": "1",
+        "n": 156,
+        "mean_error": 0.0812,
+        "median_error": 0.0833,
+        "std_error": 0.0708
+      },
+      {
+        "level": "0",
+        "n": 625,
+        "mean_error": 0.0659,
+        "median_error": 0.0833,
+        "std_error": 0.0685
+      }
+    ]
+  },
+  {
+    "feature": "abréviation",
+    "test": "Mann-Whitney U",
+    "statistic": 24589.5,
+    "p_value": 0.015680319805945725,
+    "eta_squared": 31.5642,
+    "n_levels": 2,
+    "levels": [
+      {
+        "level": "1",
+        "n": 83,
+        "mean_error": 0.0853,
+        "median_error": 0.0833,
+        "std_error": 0.0688
+      },
+      {
+        "level": "0",
+        "n": 698,
+        "mean_error": 0.067,
+        "median_error": 0.0833,
+        "std_error": 0.069
+      }
+    ]
+  },
+  {
+    "feature": "elongation",
+    "test": "Mann-Whitney U",
+    "statistic": 4582.5,
+    "p_value": 0.02587692665584648,
+    "eta_squared": 5.8813,
+    "n_levels": 2,
+    "levels": [
+      {
+        "level": "1",
+        "n": 17,
+        "mean_error": 0.1029,
+        "median_error": 0.0833,
+        "std_error": 0.0627
+      },
+      {
+        "level": "0",
+        "n": 764,
+        "mean_error": 0.0682,
+        "median_error": 0.0833,
+        "std_error": 0.0692
+      }
+    ]
+  },
+  {
+    "feature": "interjection",
+    "test": "Mann-Whitney U",
+    "statistic": 32442.5,
+    "p_value": 0.03576813237080319,
+    "eta_squared": 41.6451,
+    "n_levels": 2,
+    "levels": [
+      {
+        "level": "1",
+        "n": 82,
+        "mean_error": 0.0823,
+        "median_error": 0.0833,
+        "std_error": 0.0661
+      },
+      {
+        "level": "0",
+        "n": 699,
+        "mean_error": 0.0674,
+        "median_error": 0.0833,
+        "std_error": 0.0694
+      }
+    ]
+  },
+  {
+    "feature": "TARGET",
+    "test": "Kruskal-Wallis",
+    "statistic": 9.3559,
+    "p_value": 0.05279479155089859,
+    "eta_squared": 0.0104,
+    "n_levels": 5,
+    "levels": [
+      {
+        "level": "victim",
+        "n": 220,
+        "mean_error": 0.0841,
+        "median_error": 0.0833,
+        "std_error": 0.0784
+      },
+      {
+        "level": "bully",
+        "n": 122,
+        "mean_error": 0.0806,
+        "median_error": 0.0833,
+        "std_error": 0.0677
+      },
+      {
+        "level": "conciliator",
+        "n": 42,
+        "mean_error": 0.0714,
+        "median_error": 0.0833,
+        "std_error": 0.0678
+      },
+      {
+        "level": "bully_support",
+        "n": 74,
+        "mean_error": 0.0709,
+        "median_error": 0.0833,
+        "std_error": 0.0546
+      },
+      {
+        "level": "victim_support",
+        "n": 63,
+        "mean_error": 0.0529,
+        "median_error": 0.0833,
+        "std_error": 0.0585
+      }
+    ]
+  },
+  {
+    "feature": "CONTEXT",
+    "test": "Kruskal-Wallis",
+    "statistic": 9.8292,
+    "p_value": 0.19846384056820207,
+    "eta_squared": 0.0044,
+    "n_levels": 8,
+    "levels": [
+      {
+        "level": "CNS",
+        "n": 47,
+        "mean_error": 0.0816,
+        "median_error": 0.0833,
+        "std_error": 0.0824
+      },
+      {
+        "level": "AIN",
+        "n": 22,
+        "mean_error": 0.0795,
+        "median_error": 0.0833,
+        "std_error": 0.0602
+      },
+      {
+        "level": "GSL",
+        "n": 10,
+        "mean_error": 0.075,
+        "median_error": 0.0833,
+        "std_error": 0.0829
+      },
+      {
+        "level": "CR",
+        "n": 18,
+        "mean_error": 0.0741,
+        "median_error": 0.0833,
+        "std_error": 0.0632
+      },
+      {
+        "level": "ATK",
+        "n": 270,
+        "mean_error": 0.0728,
+        "median_error": 0.0833,
+        "std_error": 0.0654
+      },
+      {
+        "level": "DFN",
+        "n": 200,
+        "mean_error": 0.0675,
+        "median_error": 0.0833,
+        "std_error": 0.0711
+      },
+      {
+        "level": "EMP",
+        "n": 10,
+        "mean_error": 0.0667,
+        "median_error": 0.0833,
+        "std_error": 0.0657
+      },
+      {
+        "level": "OTH",
+        "n": 79,
+        "mean_error": 0.0517,
+        "median_error": 0.0,
+        "std_error": 0.0671
+      }
+    ]
+  },
+  {
+    "feature": "ironie",
+    "test": "Mann-Whitney U",
+    "statistic": 21643.5,
+    "p_value": 0.5092766019619666,
+    "eta_squared": 27.7824,
+    "n_levels": 2,
+    "levels": [
+      {
+        "level": "0",
+        "n": 724,
+        "mean_error": 0.0694,
+        "median_error": 0.0833,
+        "std_error": 0.0694
+      },
+      {
+        "level": "1",
+        "n": 57,
+        "mean_error": 0.0629,
+        "median_error": 0.0833,
+        "std_error": 0.0673
+      }
+    ]
+  },
+  {
+    "feature": "ROLE",
+    "test": "Kruskal-Wallis",
+    "statistic": 2.4786,
+    "p_value": 0.6484739461396825,
+    "eta_squared": 0,
+    "n_levels": 5,
+    "levels": [
+      {
+        "level": "bully",
+        "n": 111,
+        "mean_error": 0.0781,
+        "median_error": 0.0833,
+        "std_error": 0.0748
+      },
+      {
+        "level": "bully_support",
+        "n": 267,
+        "mean_error": 0.0705,
+        "median_error": 0.0833,
+        "std_error": 0.0735
+      },
+      {
+        "level": "victim_support",
+        "n": 159,
+        "mean_error": 0.0687,
+        "median_error": 0.0833,
+        "std_error": 0.0673
+      },
+      {
+        "level": "victim",
+        "n": 88,
+        "mean_error": 0.0644,
+        "median_error": 0.0833,
+        "std_error": 0.0628
+      },
+      {
+        "level": "conciliator",
+        "n": 156,
+        "mean_error": 0.0625,
+        "median_error": 0.0833,
+        "std_error": 0.0625
+      }
+    ]
+  }
+]
