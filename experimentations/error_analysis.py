@@ -7,23 +7,20 @@ Thin orchestrator that calls specialized sub-modules for deep error
 analysis of the EMOTYC model on OOD cyberbullying data.
 
 Modules (in experimentations/analysis/):
-    config          — Constants, label mappings, thresholds
+    config          — Constants, label mappings, fixed threshold
     data_loader     — Data loading, cleaning, feature engineering
     inference       — EMOTYC model inference + cached predictions
     metrics         — Error metrics (Hamming, Jaccard, Brier, violations)
     conditional     — Conditional error analysis (modes ↔ emotions)
-    logit_analysis  — Logit distributions, threshold sweep, calibration
+    logit_analysis  — Logit distributions, calibration
     stratification  — Density / length / domain stratification
     explainability  — RF + SHAP, univariate, bivariate, association rules
     visualization   — All plotting functions
     report          — Report generation
 
 Usage:
-    # Full pipeline (inference + analysis) — optimized thresholds, no context
+    # Full pipeline (inference + analysis) — fixed 0.5 thresholds, no context
     python experimentations/error_analysis.py
-
-    # Fixed 0.5 thresholds
-    python experimentations/error_analysis.py --no-optimized-thresholds
 
     # Skip inference (use pre-computed JSONL)
     python experimentations/error_analysis.py --skip-inference --predictions-dir outputs
@@ -137,7 +134,6 @@ def _export_structured_outputs(
     interaction_results,
     profile_stats,
     logit_df,
-    sweep_results,
     calibration_data,
     density_results,
     length_results,
@@ -189,14 +185,6 @@ def _export_structured_outputs(
 
     _write_df(structured_dir / "interaction" / "combination_profiles.csv", profile_stats)
     _write_df(structured_dir / "logits" / "logit_distribution.csv", logit_df)
-
-    if sweep_results:
-        _write_df(structured_dir / "logits" / "threshold_sweep.csv",
-                  sweep_results.get("sweep_results"))
-        _write_json(structured_dir / "logits" / "optimal_thresholds.json",
-                    sweep_results.get("optimal_thresholds", {}))
-        _write_json(structured_dir / "logits" / "pareto_fronts.json",
-                    sweep_results.get("pareto_fronts", {}))
 
     if calibration_data:
         _write_json(structured_dir / "logits" / "calibration_data.json", calibration_data)
@@ -252,8 +240,6 @@ def parse_args(argv=None):
                     help="Output directory")
     p.add_argument("--use-context", action="store_true",
                     help="Use neighboring sentences as context")
-    p.add_argument("--no-optimized-thresholds", action="store_true",
-                    help="Fixed 0.5 threshold instead of optimized")
     p.add_argument("--skip-inference", action="store_true",
                     help="Skip inference, load from pre-computed JSONL")
     p.add_argument("--predictions-dir", type=str,
@@ -297,8 +283,7 @@ def main():
         xlsx_paths = _build_xlsx_paths_from_args(args)
 
     config_str = (
-        f"context={'yes' if args.use_context else 'no'}, "
-        f"thresholds={'0.5' if args.no_optimized_thresholds else 'optimized'}"
+        f"context={'yes' if args.use_context else 'no'}, thresholds=0.5"
     )
     print(f"\n{'═' * 70}")
     print(f"  EMOTYC Error Analysis Pipeline (modular)")
@@ -401,50 +386,47 @@ def main():
     profile_stats = conditional.combination_profile_analysis(df)
 
     # ══════════════════════════════════════════════════════════════════
-    #  PHASE 5: LOGIT & THRESHOLD ANALYSIS (Objective 3)
+    #  PHASE 5: LOGIT & CALIBRATION ANALYSIS (Objective 3)
     # ══════════════════════════════════════════════════════════════════
 
     print("\n▸ 11. Analyse des logits…")
     logit_df = logit_analysis.logit_distribution_analysis(df)
 
-    print("\n▸ 12. Threshold sweep (modes)…")
-    sweep_results = logit_analysis.threshold_sweep_modes(df)
-
-    print("\n▸ 13. Analyse de calibration…")
+    print("\n▸ 12. Analyse de calibration…")
     calibration_data = logit_analysis.calibration_analysis(df)
 
     # ══════════════════════════════════════════════════════════════════
     #  PHASE 6: STRATIFICATION (Objective 4)
     # ══════════════════════════════════════════════════════════════════
 
-    print("\n▸ 14. Stratification par densité…")
+    print("\n▸ 13. Stratification par densité…")
     density_results = stratification.density_stratified_analysis(df)
 
-    print("\n▸ 15. Stratification par longueur…")
+    print("\n▸ 14. Stratification par longueur…")
     length_results = stratification.length_stratified_analysis(df)
 
-    print("\n▸ 16. Cross-stratification (densité × longueur)…")
+    print("\n▸ 15. Cross-stratification (densité × longueur)…")
     cross_results = stratification.cross_stratification(df)
 
-    print("\n▸ 17. Analyse densité contrôlée par domaine…")
+    print("\n▸ 16. Analyse densité contrôlée par domaine…")
     domain_density_results = stratification.domain_controlled_density_analysis(df)
 
     # ══════════════════════════════════════════════════════════════════
     #  PHASE 7: EXPLAINABILITY
     # ══════════════════════════════════════════════════════════════════
 
-    print("\n▸ 18. Analyse univariée…")
+    print("\n▸ 17. Analyse univariée…")
     univar_results = explainability.univariate_analysis(df)
 
-    print("\n▸ 19. Analyse bivariée…")
+    print("\n▸ 18. Analyse bivariée…")
     bivar_results = explainability.bivariate_analysis(df)
 
-    print("\n▸ 20. Random Forest + SHAP…")
+    print("\n▸ 19. Random Forest + SHAP…")
     rf_model, shap_values, feat_names, dt_model = explainability.rf_shap_analysis(
         df, X_df, feature_names
     )
 
-    print("\n▸ 21. Règles d'association (FP-Growth)…")
+    print("\n▸ 20. Règles d'association (FP-Growth)…")
     rules = explainability.association_rule_analysis(
         df, min_support=args.min_support, min_confidence=args.min_confidence,
     )
@@ -453,7 +435,7 @@ def main():
     #  PHASE 8: VISUALIZATION
     # ══════════════════════════════════════════════════════════════════
 
-    print("\n▸ 22. Visualisations…")
+    print("\n▸ 21. Visualisations…")
     visualization.plot_all(
         df, eval_labels, out_dir,
         label_errors_df=label_errors_df,
@@ -466,7 +448,6 @@ def main():
         cond_results=cond_results,
         interaction_results=interaction_results,
         logit_df=logit_df,
-        sweep_results=sweep_results,
         calibration_data=calibration_data,
         density_results=density_results,
         length_results=length_results,
@@ -477,7 +458,7 @@ def main():
     #  PHASE 9: REPORT
     # ══════════════════════════════════════════════════════════════════
 
-    print("\n▸ 23. Génération du rapport…")
+    print("\n▸ 22. Génération du rapport…")
     report.generate_report(
         out_dir, config_str,
         df=df,
@@ -489,7 +470,6 @@ def main():
         interaction_results=interaction_results,
         profile_stats=profile_stats,
         logit_df=logit_df,
-        sweep_results=sweep_results,
         calibration_data=calibration_data,
         density_results=density_results,
         length_results=length_results,
@@ -504,7 +484,7 @@ def main():
         rules=rules,
     )
 
-    print("\n▸ 24. Export structuré…")
+    print("\n▸ 23. Export structuré…")
     _export_structured_outputs(
         out_dir,
         df=df,
@@ -516,7 +496,6 @@ def main():
         interaction_results=interaction_results,
         profile_stats=profile_stats,
         logit_df=logit_df,
-        sweep_results=sweep_results,
         calibration_data=calibration_data,
         density_results=density_results,
         length_results=length_results,

@@ -16,6 +16,7 @@ shap
 mlxtend
 
 # EMOTYC local inference
+huggingface_hub
 onnxruntime
 tokenizers
 torch

@@ -8,7 +8,7 @@ d'un répertoire donné, et exécute l'inférence pour une condition donnée.
 Sauvegarde les résultats (probas + prédictions binaires) en CSV.
 
 Usage :
-    # Condition par défaut (bca template, seuils optimisés, sans contexte)
+    # Condition par défaut (bca template, seuil fixe 0.5, sans contexte)
     python scripts/emotyc_batch_predict.py \\
         --input-dir golds/ \\
         --out-dir results/predictions
@@ -17,7 +17,7 @@ Usage :
     python scripts/emotyc_batch_predict.py \\
         --input-dir golds/ \\
         --out-dir results/predictions \\
-        --use-context --no-optimized-thresholds --no-template
+        --use-context --no-template
 """
 
 import argparse
@@ -34,7 +34,6 @@ if str(SCRIPT_DIR) not in sys.path:
 
 from emotyc_predict import (
     EMOTYC_LABEL2ID,
-    OPTIMIZED_THRESHOLDS,
     load_model,
     format_input,
     predict_batch,
@@ -153,21 +152,21 @@ def load_all_xlsx(xlsx_dict: dict[str, Path]) -> pd.DataFrame:
 #  INFERENCE
 # ═══════════════════════════════════════════════════════════════════════════
 
-def build_condition_tag(use_context: bool, optimized_thresholds: bool,
-                        use_template: bool) -> str:
+DEFAULT_THRESHOLD = 0.5
+
+
+def build_condition_tag(use_context: bool, use_template: bool) -> str:
     """Construit un tag descriptif pour une condition d'inférence."""
     ctx = "ctx1" if use_context else "ctx0"
-    thr = "thr1" if optimized_thresholds else "thr0"
     tpl = "tpl1" if use_template else "tpl0"
-    return f"{ctx}_{thr}_{tpl}"
+    return f"{ctx}_{tpl}"
 
 
-def build_condition_description(use_context: bool, optimized_thresholds: bool,
-                                 use_template: bool) -> str:
+def build_condition_description(use_context: bool, use_template: bool) -> str:
     """Description humainement lisible d'une condition."""
     parts = []
     parts.append("bca" if use_template else "raw")
-    parts.append("opt" if optimized_thresholds else "0.5")
+    parts.append(f"seuil={DEFAULT_THRESHOLD}")
     if use_context:
         parts.append("+ctx")
     return ", ".join(parts)
@@ -176,7 +175,6 @@ def build_condition_description(use_context: bool, optimized_thresholds: bool,
 def run_inference(df: pd.DataFrame, tokenizer, model, device,
                   use_context: bool = False,
                   no_template: bool = False,
-                  use_optimized_thresholds: bool = True,
                   batch_size: int = 16) -> pd.DataFrame:
     """
     Exécute l'inférence EMOTYC sur tout le DataFrame.
@@ -215,14 +213,7 @@ def run_inference(df: pd.DataFrame, tokenizer, model, device,
 
     # ── Seuils ────────────────────────────────────────────────────────
     # Construire la matrice de seuils pour les 19 labels
-    thresholds_19 = np.full(19, 0.5)  # défaut : 0.5
-
-    if use_optimized_thresholds:
-        for gold_name, threshold in OPTIMIZED_THRESHOLDS.items():
-            emotyc_name = GOLD_NAME_TO_EMOTYC.get(gold_name)
-            if emotyc_name and emotyc_name in EMOTYC_LABEL2ID:
-                idx = EMOTYC_LABEL2ID[emotyc_name]
-                thresholds_19[idx] = threshold
+    thresholds_19 = np.full(19, DEFAULT_THRESHOLD)
 
     pred_matrix = (all_probs_19 >= thresholds_19).astype(int)
 
@@ -286,8 +277,6 @@ def parse_args():
                     help="Dossier de sortie pour les CSV de prédictions")
     p.add_argument("--use-context", action="store_true",
                     help="Utiliser les phrases voisines (i-1, i+1) comme contexte")
-    p.add_argument("--no-optimized-thresholds", action="store_true",
-                    help="Utiliser un seuil fixe de 0.5 au lieu des seuils optimisés")
     p.add_argument("--no-template", action="store_true",
                     help="Phrase brute sans template bca")
     p.add_argument("--batch-size", type=int, default=16,
@@ -301,11 +290,10 @@ def main():
     args = parse_args()
 
     use_context = args.use_context
-    optimized_thresholds = not args.no_optimized_thresholds
     use_template = not args.no_template
 
-    condition_tag = build_condition_tag(use_context, optimized_thresholds, use_template)
-    condition_desc = build_condition_description(use_context, optimized_thresholds, use_template)
+    condition_tag = build_condition_tag(use_context, use_template)
+    condition_desc = build_condition_description(use_context, use_template)
 
     print(f"\n{'═' * 70}")
     print(f"  EMOTYC Batch Predict")
@@ -332,7 +320,6 @@ def main():
         df, tokenizer, model, device,
         use_context=use_context,
         no_template=not use_template,
-        use_optimized_thresholds=optimized_thresholds,
         batch_size=args.batch_size,
     )
 

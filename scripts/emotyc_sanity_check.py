@@ -16,7 +16,7 @@ Contraintes métier vérifiées :
 Usage :
     # Vérifier des prédictions
     python scripts/emotyc_sanity_check.py \\
-        --input results/predictions/predictions_ctx0_thr1_tpl1.csv \\
+        --input results/predictions/predictions_ctx0_tpl1.csv \\
         --out-dir results/sanity \\
         --prefix pred_
 

@@ -1,11 +1,10 @@
 # -*- coding: utf-8 -*-
 """
-Logit Analysis — Logit Distributions, Threshold Sweep, Calibration
+Logit Analysis — Logit Distributions and Calibration
 ══════════════════════════════════════════════════════════════════════
 
 Implements Objective 3:
   - Logit/probability distribution analysis per label (gold=0 vs gold=1)
-  - Threshold sweep for expression modes (Pareto: F1 vs violation rate)
   - Calibration analysis (reliability diagrams, Expected Calibration Error)
 """
 
@@ -23,16 +22,6 @@ def _proba_to_logit(p, eps=1e-7):
     """Convert probability to logit (log-odds), clamping to avoid ±inf."""
     p = np.clip(p, eps, 1.0 - eps)
     return np.log(p / (1.0 - p))
-
-
-def _compute_f1_arrays(gold, pred):
-    """F1 from numpy arrays."""
-    tp = ((gold == 1) & (pred == 1)).sum()
-    fp = ((gold == 0) & (pred == 1)).sum()
-    fn = ((gold == 1) & (pred == 0)).sum()
-    prec = tp / (tp + fp) if (tp + fp) > 0 else 0.0
-    rec = tp / (tp + fn) if (tp + fn) > 0 else 0.0
-    return 2 * prec * rec / (prec + rec) if (prec + rec) > 0 else 0.0
 
 
 # ═══════════════════════════════════════════════════════════════════════════
@@ -134,166 +123,6 @@ def logit_distribution_analysis(df):
                   f"{r['proba_overlap']:>8.3f}")
 
     return logit_df
-
-
-# ═══════════════════════════════════════════════════════════════════════════
-#  THRESHOLD SWEEP FOR MODES
-# ═══════════════════════════════════════════════════════════════════════════
-
-def threshold_sweep_modes(df, thresholds=None):
-    """
-    For each expression mode, sweep the decision threshold and compute:
-      - F1 at each threshold
-      - Annotation scheme violation rate (emotion_no_mode)
-      - Precision and recall
-
-    This finds the Pareto-optimal threshold that maximizes F1 while
-    minimizing annotation scheme violations.
-
-    Parameters
-    ----------
-    df : pd.DataFrame
-        Must contain gold mode columns, proba_* columns, and
-        gold/pred emotion columns.
-    thresholds : array-like, optional
-        Threshold values to sweep. Default: 0.05 to 0.95 step 0.01.
-
-    Returns
-    -------
-    dict with keys:
-        "sweep_results" : pd.DataFrame
-            Full sweep results (mode, threshold, f1, precision, recall,
-            violation_rate)
-        "optimal_thresholds" : dict
-            {mode: optimal_threshold} — maximizes F1
-        "pareto_front" : dict
-            {mode: [(threshold, f1, violation_rate), ...]}
-    """
-    if thresholds is None:
-        thresholds = np.arange(0.05, 0.96, 0.01)
-
-    modes = [m for m in config.MODES_4
-             if m in df.columns and f"proba_{m}" in df.columns]
-
-    if not modes:
-        print("  ⚠ Colonnes mode/proba manquantes. Threshold sweep sauté.")
-        return {}
-
-    # Emotions used to compute the annotation-scheme violation rate.
-    emotions = [e for e in config.EMOTION_12 if e in df.columns]
-
-    sweep_rows = []
-    optimal_thresholds = {}
-    pareto_fronts = {}
-
-    for mode in modes:
-        gold = df[mode].values.astype(int)
-        probas = df[f"proba_{mode}"].values.astype(float)
-
-        best_f1 = -1
-        best_thr = 0.5
-
-        for thr in thresholds:
-            pred = (probas >= thr).astype(int)
-
-            f1 = _compute_f1_arrays(gold, pred)
-            tp = ((gold == 1) & (pred == 1)).sum()
-            fp = ((gold == 0) & (pred == 1)).sum()
-            fn = ((gold == 1) & (pred == 0)).sum()
-            prec = tp / (tp + fp) if (tp + fp) > 0 else 0.0
-            rec = tp / (tp + fn) if (tp + fn) > 0 else 0.0
-
-            # Violation rate: samples with emotion but no mode active
-            viol_rate = _compute_violation_rate(df, mode, thr, emotions.copy())
-
-            sweep_rows.append({
-                "mode": mode,
-                "threshold": round(thr, 3),
-                "f1": round(f1, 4),
-                "precision": round(prec, 4),
-                "recall": round(rec, 4),
-                "violation_rate": round(viol_rate, 4),
-            })
-
-            if f1 > best_f1:
-                best_f1 = f1
-                best_thr = thr
-
-        optimal_thresholds[mode] = round(best_thr, 3)
-
-        # Pareto front: non-dominated (f1, -violation_rate) solutions
-        mode_sweep = [r for r in sweep_rows if r["mode"] == mode]
-        pareto = _extract_pareto(mode_sweep)
-        pareto_fronts[mode] = pareto
-
-    sweep_df = pd.DataFrame(sweep_rows)
-
-    # ── Print summary ─────────────────────────────────────────────────
-    print(f"\n  ═══ Threshold Sweep for Modes ═══")
-    for mode in modes:
-        opt_thr = optimal_thresholds.get(mode, 0.5)
-        mode_data = sweep_df[sweep_df["mode"] == mode]
-        at_05 = mode_data[mode_data["threshold"] == 0.5]
-        at_opt = mode_data[
-            (mode_data["threshold"] - opt_thr).abs() < 0.005
-        ]
-
-        f1_05 = at_05["f1"].values[0] if len(at_05) > 0 else np.nan
-        viol_05 = at_05["violation_rate"].values[0] if len(at_05) > 0 else np.nan
-        f1_opt = at_opt["f1"].values[0] if len(at_opt) > 0 else np.nan
-        viol_opt = at_opt["violation_rate"].values[0] if len(at_opt) > 0 else np.nan
-
-        print(f"\n  {mode}:")
-        print(f"    @0.5:    F1={f1_05:.3f}  violations={viol_05:.3f}")
-        print(f"    @opt({opt_thr:.2f}): F1={f1_opt:.3f}  "
-              f"violations={viol_opt:.3f}")
-
-    return {
-        "sweep_results": sweep_df,
-        "optimal_thresholds": optimal_thresholds,
-        "pareto_fronts": pareto_fronts,
-    }
-
-
-def _compute_violation_rate(df, mode, threshold, emotions):
-    """Compute the 'emotion without any mode' violation rate
-    when the given mode uses a custom threshold."""
-    # Predict modes with current thresholds, overriding this mode
-    all_modes = config.MODES_4
-    any_mode_active = np.zeros(len(df), dtype=bool)
-
-    for m in all_modes:
-        proba_col = f"proba_{m}"
-        if proba_col not in df.columns:
-            continue
-        if m == mode:
-            pred = df[proba_col].values >= threshold
-        else:
-            pred = df[proba_col].values >= config.DEFAULT_THRESHOLD
-        any_mode_active |= pred
-
-    # Any emotion active in gold
-    any_emotion = np.zeros(len(df), dtype=bool)
-    for e in emotions:
-        if e in df.columns:
-            any_emotion |= (df[e].values.astype(int) == 1)
-
-    # Violation: emotion present but no mode predicted
-    violations = any_emotion & ~any_mode_active
-    return violations.sum() / len(df) if len(df) > 0 else 0.0
-
-
-def _extract_pareto(sweep_points):
-    """Extract Pareto-optimal points (maximize F1, minimize violation_rate)."""
-    # Sort by F1 descending
-    sorted_pts = sorted(sweep_points, key=lambda x: -x["f1"])
-    pareto = []
-    best_viol = float("inf")
-    for pt in sorted_pts:
-        if pt["violation_rate"] < best_viol:
-            pareto.append((pt["threshold"], pt["f1"], pt["violation_rate"]))
-            best_viol = pt["violation_rate"]
-    return pareto
 
 
 # ═══════════════════════════════════════════════════════════════════════════

@@ -6,21 +6,16 @@ EMOTYC Pipeline — Script 3/3 (Orchestrateur)
 Orchestre le pipeline complet :
   1. Découvre les fichiers XLSX dans un répertoire
   2. Charge le modèle EMOTYC une seule fois
-  3. Itère sur toutes les combinaisons de conditions (2³ = 8)
+  3. Itère sur toutes les combinaisons de conditions (2² = 4)
   4. Pour chaque condition : inférence + sanity check
   5. Produit un rapport comparatif synthétique
 
 Usage :
-    # Pipeline complet (8 conditions)
+    # Pipeline complet (4 conditions)
     python scripts/emotyc_pipeline.py \\
         --input-dir golds/ \\
         --out-dir results/sanity_pipeline
 
-    # Une seule condition spécifique
-    python scripts/emotyc_pipeline.py \\
-        --input-dir golds/ \\
-        --out-dir results/sanity_pipeline \\
-        --use-context --no-optimized-thresholds --no-template
 
     # Batch complet avec batch_size ajusté pour T4
     python scripts/emotyc_pipeline.py \\
@@ -69,18 +64,17 @@ PROJECT_ROOT = SCRIPT_DIR.parent
 
 def generate_all_conditions():
     """
-    Génère les 8 combinaisons de conditions.
+    Génère les 4 combinaisons de conditions.
     Retourne une liste de dicts avec les flags booléens.
     """
     conditions = []
-    for use_context, opt_thresholds, use_template in itertools.product([False, True], repeat=3):
+    for use_context, use_template in itertools.product([False, True], repeat=2):
         cond = {
             "use_context": use_context,
-            "optimized_thresholds": opt_thresholds,
             "use_template": use_template,
         }
-        cond["tag"] = build_condition_tag(use_context, opt_thresholds, use_template)
-        cond["desc"] = build_condition_description(use_context, opt_thresholds, use_template)
+        cond["tag"] = build_condition_tag(use_context, use_template)
+        cond["desc"] = build_condition_description(use_context, use_template)
         conditions.append(cond)
     return conditions
 
@@ -180,7 +174,7 @@ def print_comparative_summary(df_summary, n_samples):
         )
 
         # Marqueur pour la condition canonique
-        marker = " ★" if row["condition"] == "ctx0_thr1_tpl1" else "  "
+        marker = " ★" if row["condition"] == "ctx0_tpl1" else "  "
 
         print(f"{marker}{row['condition']:<25s} {row['description']:<18s} "
               f"{_fmt(emo_total):>6s} {_fmt(bc_total):>6s} {_fmt(mode_total):>6s} "
@@ -239,7 +233,6 @@ def export_comparative_summary(df_summary, all_results, out_dir):
             "desc": entry["condition"]["desc"],
             "flags": {
                 "use_context": entry["condition"]["use_context"],
-                "optimized_thresholds": entry["condition"]["optimized_thresholds"],
                 "use_template": entry["condition"]["use_template"],
             },
             "summary": entry["sanity_results"]["summary"],
@@ -275,11 +268,9 @@ def parse_args():
     # Flags pour restreindre à une seule condition
     single = p.add_argument_group("Condition unique (optionnel)",
         "Si au moins un de ces flags est spécifié, seule cette condition sera "
-        "exécutée au lieu des 8 combinaisons.")
+        "exécutée au lieu des 4 combinaisons.")
     single.add_argument("--use-context", action="store_true", default=None,
                          help="Utiliser les phrases voisines comme contexte")
-    single.add_argument("--no-optimized-thresholds", action="store_true", default=None,
-                         help="Seuil fixe 0.5")
     single.add_argument("--no-template", action="store_true", default=None,
                          help="Phrase brute sans template bca")
 
@@ -299,7 +290,6 @@ def _single_condition_requested(args):
     # explicitement set (True/False) vs laissée à None
     return any([
         args.use_context,
-        args.no_optimized_thresholds,
         args.no_template,
     ])
 
@@ -329,16 +319,13 @@ def main():
     if _single_condition_requested(args):
         conditions = [{
             "use_context": bool(args.use_context),
-            "optimized_thresholds": not bool(args.no_optimized_thresholds),
             "use_template": not bool(args.no_template),
             "tag": build_condition_tag(
                 bool(args.use_context),
-                not bool(args.no_optimized_thresholds),
                 not bool(args.no_template),
             ),
             "desc": build_condition_description(
                 bool(args.use_context),
-                not bool(args.no_optimized_thresholds),
                 not bool(args.no_template),
             ),
         }]
@@ -347,7 +334,7 @@ def main():
         conditions = generate_all_conditions()
         print(f"\n▸ 3. {len(conditions)} conditions à évaluer :")
         for c in conditions:
-            marker = "★" if c["tag"] == "ctx0_thr1_tpl1" else " "
+            marker = "★" if c["tag"] == "ctx0_tpl1" else " "
             print(f"  {marker} {c['tag']} ({c['desc']})")
 
     # ── 4. Chargement du modèle (une seule fois) ─────────────────────
@@ -388,7 +375,6 @@ def main():
                 df_pred, tokenizer, model, device,
                 use_context=cond["use_context"],
                 no_template=not cond["use_template"],
-                use_optimized_thresholds=cond["optimized_thresholds"],
                 batch_size=args.batch_size,
             )
 

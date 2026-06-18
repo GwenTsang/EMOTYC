@@ -169,27 +169,7 @@ ANNOTATION_GROUPS = {
 BASIC_EMOTIONS = ["Colère", "Dégoût", "Joie", "Peur", "Surprise", "Tristesse"]
 COMPLEX_EMOTIONS = ["Admiration", "Culpabilité", "Embarras", "Fierté", "Jalousie", "Autre"]
 
-# ═══════════════════════════════════════════════════════════════════════════
-#  OPTIMIZED THRESHOLDS
-# ═══════════════════════════════════════════════════════════════════════════
-
-# Optimized thresholds for the 11 emotions (from emotyc_predict.py calibration)
-# Template: bca_v3, add_special_tokens=False
-OPTIMIZED_THRESHOLDS = {
-    "Admiration":  0.95,
-    "Colère":      0.28,
-    "Culpabilité": 0.12,
-    "Dégoût":      0.19,
-    "Embarras":    0.95,
-    "Fierté":      0.80,
-    "Jalousie":    0.01,
-    "Joie":        0.91,
-    "Peur":        0.98,
-    "Surprise":    0.97,
-    "Tristesse":   0.69,
-}
-
-# Default threshold for labels without optimized thresholds
+# Fixed decision threshold for all labels
 DEFAULT_THRESHOLD = 0.5
 
 # ═══════════════════════════════════════════════════════════════════════════

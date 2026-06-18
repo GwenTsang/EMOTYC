@@ -144,8 +144,7 @@ def _predict_batch(tokenizer, model, texts, batch_size=16):
 #  PUBLIC API
 # ═══════════════════════════════════════════════════════════════════════════
 
-def run_emotyc_inference(df, use_context=False, use_optimized_thresholds=True,
-                         batch_size=16, device=None):
+def run_emotyc_inference(df, use_context=False, batch_size=16, device=None):
     """
     Exécute l'inférence EMOTYC sur tout le DataFrame.
     Ajoute les colonnes pred_* et proba_* pour chaque label.
@@ -157,8 +156,6 @@ def run_emotyc_inference(df, use_context=False, use_optimized_thresholds=True,
         Must contain 'TEXT' and 'domain' columns.
     use_context : bool
         Use neighboring sentences (i-1, i+1) as context.
-    use_optimized_thresholds : bool
-        Use optimized thresholds for the 11 emotions.
     batch_size : int
         Inference batch size.
     device : str or None
@@ -195,15 +192,7 @@ def run_emotyc_inference(df, use_context=False, use_optimized_thresholds=True,
         pred_col = f"pred_{gold_col}"
         df[proba_col] = all_probs_19[:, model_idx]
 
-        # Seuil : fixe de 0.06 pour les modes d'expression, optimisé pour les émotions, 0.5 sinon
-        if gold_col in ["Suggérée", "Désignée", "Comportementale", "Montrée"]:
-            threshold = 0.06
-        elif use_optimized_thresholds and gold_col in config.OPTIMIZED_THRESHOLDS:
-            threshold = config.OPTIMIZED_THRESHOLDS[gold_col]
-        else:
-            threshold = config.DEFAULT_THRESHOLD
-
-        df[pred_col] = (all_probs_19[:, model_idx] >= threshold).astype(int)
+        df[pred_col] = (all_probs_19[:, model_idx] >= config.DEFAULT_THRESHOLD).astype(int)
 
     return df
 
@@ -301,7 +290,7 @@ def run_or_load(df, args):
     df : pd.DataFrame
     args : argparse.Namespace
         Must have: skip_inference, predictions_dir, use_context,
-        no_optimized_thresholds, batch_size, device
+        batch_size, device
 
     Returns
     -------
@@ -313,7 +302,6 @@ def run_or_load(df, args):
         return run_emotyc_inference(
             df,
             use_context=args.use_context,
-            use_optimized_thresholds=not args.no_optimized_thresholds,
             batch_size=args.batch_size,
             device=args.device,
         )

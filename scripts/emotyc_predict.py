@@ -1,10 +1,6 @@
 #!/usr/bin/env python3
 """
-Inférence EMOTYC locale et comparaison au gold label.
-
-Charge le modèle EMOTYC (TextToKids/CamemBERT-base-EmoTextToKids),
-applique les prédictions sur chaque ligne du gold label, compare
-avec les annotations humaines, et exporte un JSONL de résultats.
+Inférence EMOTYC et comparaison au gold label.
 """
 import argparse
 import json
@@ -23,6 +19,7 @@ from transformers import AutoTokenizer, AutoModelForSequenceClassification
 
 MODEL_NAME = "TextToKids/CamemBERT-base-EmoTextToKids"
 TOKENIZER_NAME = "camembert-base"
+DEFAULT_THRESHOLD = 0.5
 
 # Les 11 émotions cibles — mapping gold label → EMOTYC model label
 GOLD_TO_EMOTYC = {
@@ -336,8 +333,6 @@ def parse_args():
                     help="Taille du batch pour l'inférence (défaut: 16)")
     p.add_argument("--device", default=None,
                     help="Device PyTorch (défaut: auto-détection cuda/cpu)")
-    p.add_argument("--mode-threshold", type=float, default=0.5,
-                    help="Seuil pour les prédictions des modes d'expression (défaut: 0.5)")
     return p.parse_args()
 
 
@@ -417,21 +412,18 @@ def main():
         type_probs[:, j] = all_probs_19[:, TYPE_INDICES[t]]
 
     # ── 6. Seuils et prédictions binaires ─────────────────────────────
-    # Seuil fixe de 0.5 pour toutes les émotions
-    EMOTION_THRESHOLD = 0.5
-    print(f"▸ Seuil émotions : {EMOTION_THRESHOLD}")
-    pred_matrix = (emotion_probs >= EMOTION_THRESHOLD).astype(int)
+    print(f"▸ Seuil : {DEFAULT_THRESHOLD} pour tous les labels")
+    pred_matrix = (emotion_probs >= DEFAULT_THRESHOLD).astype(int)
 
     # Prédictions binaires modes/emo/type
-    print(f"▸ Seuil modes : {args.mode_threshold}")
-    pred_mode_matrix = (mode_probs >= args.mode_threshold).astype(int)
-    pred_emo_array = (emo_probs >= 0.5).astype(int)
-    pred_type_matrix = (type_probs >= 0.5).astype(int)
+    pred_mode_matrix = (mode_probs >= DEFAULT_THRESHOLD).astype(int)
+    pred_emo_array = (emo_probs >= DEFAULT_THRESHOLD).astype(int)
+    pred_type_matrix = (type_probs >= DEFAULT_THRESHOLD).astype(int)
 
     # ── 7. Métriques émotions ─────────────────────────────────────────
     per_emotion, global_metrics = compute_metrics(gold_matrix, pred_matrix, EMOTION_ORDER)
     _print_metrics_table("MÉTRIQUES PAR ÉMOTION", per_emotion, global_metrics, 
-                        threshold_info=f"{EMOTION_THRESHOLD}")
+                        threshold_info=f"{DEFAULT_THRESHOLD}")
 
     # ── 7b. Métriques modes (si gold disponible) ──────────────────────
     per_mode = None
@@ -441,7 +433,7 @@ def main():
             gold_mode_matrix, pred_mode_matrix, MODE_ORDER
         )
         _print_metrics_table("MÉTRIQUES PAR MODE D'EXPRESSION", per_mode, 
-                           global_mode_metrics, threshold_info=f"{args.mode_threshold}")
+                           global_mode_metrics, threshold_info=f"{DEFAULT_THRESHOLD}")
 
     # ── 7c. Métriques Emo (si gold disponible) ────────────────────────
     per_emo_label = None
@@ -469,8 +461,8 @@ def main():
     for j, emo in enumerate(EMOTION_ORDER):
         export_dict[emo] = pred_matrix[:, j]
         
-    # Catégorie Autre (seuil par défaut à 0.5)
-    export_dict["Autre"] = (all_probs_19[:, EMOTYC_LABEL2ID["Autre"]] >= 0.5).astype(int)
+    # Catégorie Autre
+    export_dict["Autre"] = (all_probs_19[:, EMOTYC_LABEL2ID["Autre"]] >= DEFAULT_THRESHOLD).astype(int)
     
     # 4 modes d'expression (avec accents)
     for j, mode in enumerate(MODE_ORDER):
@@ -497,7 +489,7 @@ def main():
                         "gold": g,
                         "pred": p,
                         "proba": round(float(emotion_probs[i, j]), 6),
-                        "seuil": EMOTION_THRESHOLD,
+                        "seuil": DEFAULT_THRESHOLD,
                         "type_divergence": div_type,
                     })
 
@@ -514,7 +506,7 @@ def main():
                             "gold": g,
                             "pred": p,
                             "proba": round(float(mode_probs[i, j]), 6),
-                            "seuil": args.mode_threshold,
+                            "seuil": DEFAULT_THRESHOLD,
                             "type_divergence": div_type,
                         })
 
@@ -532,8 +524,9 @@ def main():
                 "text_prev": prev_text,
                 "text_next": next_text,
                 "template_used": template_name,
-                "emotion_threshold": EMOTION_THRESHOLD,
-                "mode_threshold": args.mode_threshold,
+                "threshold": DEFAULT_THRESHOLD,
+                "emotion_threshold": DEFAULT_THRESHOLD,
+                "mode_threshold": DEFAULT_THRESHOLD,
                 # Émotions
                 "probas": {
                     emo: round(float(emotion_probs[i, j]), 6)
@@ -597,8 +590,9 @@ def main():
         "n_samples": N,
         "n_divergent_rows": n_divergent,
         "template": template_name,
-        "emotion_threshold": EMOTION_THRESHOLD,
-        "mode_threshold": args.mode_threshold,
+        "threshold": DEFAULT_THRESHOLD,
+        "emotion_threshold": DEFAULT_THRESHOLD,
+        "mode_threshold": DEFAULT_THRESHOLD,
         "per_emotion": per_emotion,
         "global_metrics": global_metrics,
     }

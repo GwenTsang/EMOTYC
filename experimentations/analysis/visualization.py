@@ -545,59 +545,6 @@ def plot_logit_distributions(logit_df, df, out_dir):
     print(f"  ✓ logit_distributions.png")
 
 
-def plot_threshold_pareto(sweep_results, out_dir):
-    """
-    For each mode: F1 and violation rate vs threshold, with Pareto front.
-    """
-    plot_dir = _ensure_dir(out_dir)
-
-    if not sweep_results:
-        return
-
-    sweep_df = sweep_results.get("sweep_results")
-    if sweep_df is None or sweep_df.empty:
-        return
-
-    modes = sweep_df["mode"].unique()
-    fig, axes = plt.subplots(1, len(modes),
-                             figsize=(5 * len(modes), 4.5),
-                             squeeze=False)
-    axes = axes.flatten()
-
-    for idx, mode in enumerate(modes):
-        ax = axes[idx]
-        mode_data = sweep_df[sweep_df["mode"] == mode]
-
-        ax.plot(mode_data["threshold"], mode_data["f1"],
-                "b-", linewidth=1.5, label="F1")
-        ax.set_ylabel("F1", color="blue")
-        ax.tick_params(axis="y", labelcolor="blue")
-
-        ax2 = ax.twinx()
-        ax2.plot(mode_data["threshold"], mode_data["violation_rate"],
-                 "r--", linewidth=1.5, label="Violation rate")
-        ax2.set_ylabel("Violation rate", color="red")
-        ax2.tick_params(axis="y", labelcolor="red")
-
-        # Mark default (0.5) and optimal
-        opt_thr = sweep_results.get("optimal_thresholds", {}).get(mode, 0.5)
-        ax.axvline(0.5, color="gray", linestyle=":", alpha=0.7, label="θ=0.5")
-        ax.axvline(opt_thr, color="green", linestyle="-.", alpha=0.7,
-                   label=f"θ_opt={opt_thr:.2f}")
-
-        ax.set_xlabel("Threshold")
-        ax.set_title(f"{mode}")
-        ax.legend(loc="upper left", fontsize=7)
-        ax2.legend(loc="upper right", fontsize=7)
-
-    fig.suptitle("Threshold Sweep: F1 vs Violation Rate per Mode",
-                 fontsize=12)
-    plt.tight_layout()
-    fig.savefig(plot_dir / "threshold_pareto.png")
-    plt.close(fig)
-    print(f"  ✓ threshold_pareto.png")
-
-
 def plot_calibration_diagrams(calibration_data, out_dir):
     """Reliability diagrams for emotions and modes."""
     plot_dir = _ensure_dir(out_dir)
@@ -755,7 +702,6 @@ def plot_all(df, eval_labels, out_dir, *,
              cond_results=None,
              interaction_results=None,
              logit_df=None,
-             sweep_results=None,
              calibration_data=None,
              density_results=None,
              length_results=None,
@@ -793,9 +739,6 @@ def plot_all(df, eval_labels, out_dir, *,
 
     if logit_df is not None and not logit_df.empty:
         plot_logit_distributions(logit_df, df, out_dir)
-
-    if sweep_results:
-        plot_threshold_pareto(sweep_results, out_dir)
 
     if calibration_data:
         plot_calibration_diagrams(calibration_data, out_dir)

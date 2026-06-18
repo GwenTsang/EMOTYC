@@ -84,8 +84,8 @@ def generate_report(out_dir, config_str="", **kwargs):
         Conditional (Obj 1 & 2):
             cond_results, interaction_results, profile_stats
 
-        Logit & Threshold (Obj 3):
-            logit_df, sweep_results, calibration_data
+        Logit & Calibration (Obj 3):
+            logit_df, calibration_data
 
         Stratification (Obj 4):
             density_results, length_results,
@@ -392,13 +392,12 @@ def generate_report(out_dir, config_str="", **kwargs):
         lines.append("")
 
     # ──────────────────────────────────────────────────────────────────
-    #  §7. LOGIT & THRESHOLD ANALYSIS  (Objective 3)
+    #  §7. LOGIT & CALIBRATION ANALYSIS  (Objective 3)
     # ──────────────────────────────────────────────────────────────────
     logit_df = kwargs.get("logit_df")
-    sweep_results = kwargs.get("sweep_results")
 
-    if (logit_df is not None and not logit_df.empty) or sweep_results:
-        lines.append(_section("7. Logit & Threshold Analysis"))
+    if logit_df is not None and not logit_df.empty:
+        lines.append(_section("7. Logit & Calibration Analysis"))
 
     if logit_df is not None and not logit_df.empty:
         lines.append(_section("Logit Separation", 3))
@@ -421,40 +420,6 @@ def generate_report(out_dir, config_str="", **kwargs):
         lines.append("")
         lines.append("![Logit distributions](plots/logit_distributions.png)")
         lines.append("")
-
-    if sweep_results:
-        lines.append(_section("Threshold Sweep for Expression Modes", 3))
-        opt_thr = sweep_results.get("optimal_thresholds", {})
-        if opt_thr:
-            lines.append("> [!TIP]")
-            lines.append("> Custom mode thresholds can reduce annotation "
-                          "scheme violations while preserving or improving F1.")
-            lines.append("")
-            lines.append("| Mode | Current θ | Optimal θ | "
-                          "F1@0.5 | F1@opt |")
-            lines.append("|------|----------:|----------:|"
-                          "------:|-------:|")
-            sweep_df = sweep_results.get("sweep_results")
-            for mode, thr in opt_thr.items():
-                if sweep_df is not None:
-                    at_05 = sweep_df[
-                        (sweep_df["mode"] == mode) &
-                        (sweep_df["threshold"] == 0.5)
-                    ]
-                    at_opt = sweep_df[
-                        (sweep_df["mode"] == mode) &
-                        ((sweep_df["threshold"] - thr).abs() < 0.005)
-                    ]
-                    f1_05 = at_05["f1"].values[0] if len(at_05) else "N/A"
-                    f1_opt = at_opt["f1"].values[0] if len(at_opt) else "N/A"
-                    lines.append(
-                        f"| {mode} | 0.500 | {thr:.3f} | "
-                        f"{_fmt_float(f1_05, '.3f')} | "
-                        f"{_fmt_float(f1_opt, '.3f')} |"
-                    )
-            lines.append("")
-            lines.append("![Threshold Pareto](plots/threshold_pareto.png)")
-            lines.append("")
 
     # Calibration
     calibration_data = kwargs.get("calibration_data")
@@ -788,20 +753,6 @@ def _build_synthesis(kwargs):
                 f"hypothesis that denser vectors degrade performance."
             )
 
-    # Finding 4: Mode thresholds
-    sweep_results = kwargs.get("sweep_results")
-    if sweep_results:
-        opt_thr = sweep_results.get("optimal_thresholds", {})
-        if opt_thr:
-            modes_below_05 = {m: t for m, t in opt_thr.items() if t < 0.5}
-            if modes_below_05:
-                findings.append(
-                    f"4. **Threshold optimization**: Lowering mode "
-                    f"thresholds for "
-                    f"{', '.join(f'{m}→{t:.2f}' for m, t in modes_below_05.items())} "
-                    f"could reduce annotation scheme violations."
-                )
-
     for f in findings:
         lines.append(f)
         lines.append("")
@@ -814,9 +765,9 @@ def _build_synthesis(kwargs):
                   "scheme consistency (∀ emotion → Emo=1; "
                   "∀ emotion → at least one mode).")
     lines.append("")
-    lines.append("2. **Mode threshold calibration**: Use the Pareto-optimal "
-                  "thresholds from the sweep analysis to balance F1 and "
-                  "structural consistency.")
+    lines.append("2. **Fixed threshold monitoring**: Keep the decision "
+                  "threshold at 0.5 and monitor calibration drift through "
+                  "the probability and Brier analyses.")
     lines.append("")
     lines.append("3. **Context disabled for OOD**: Based on prior sanity "
                   "checks, context should be disabled for OOD data "

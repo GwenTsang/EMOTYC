@@ -120,7 +120,7 @@ Le script est entièrement configurable via des variables d'environnement (voir 
 
 ## Démarrage rapide
 
-### Pipeline complet (8 conditions expérimentales)
+### Pipeline complet (4 conditions expérimentales)
 
 ```bash
 python scripts/emotyc_pipeline.py \
@@ -131,15 +131,7 @@ python scripts/emotyc_pipeline.py \
 
 ### Inférence unitaire (paramètres recommandés)
 
-```bash
-python scripts/emotyc_predict.py \
-    --xlsx golds/racisme/racisme_annotations_gold_flat.xlsx \
-    --out_dir results/racisme_eval \
-    --no-optimized-thresholds \
-    --mode-threshold 0.06
-```
-
-Lance une inférence avec un seuil de 0.06 pour les modes d'expression, des seuils de 0.5 pour les émotions, avec le template BCA, sans les phrases adjacentes.
+Lance une inférence avec un seuil fixe de 0.5 pour tous les labels, avec le template BCA, sans les phrases adjacentes.
 
 ### Analyse d'erreurs
 
@@ -186,7 +178,7 @@ EMOTYC/
 │   │   ├── inference.py              # Inférence EMOTYC + cache des prédictions
 │   │   ├── metrics.py                # Métriques d'erreur (Hamming, Jaccard, Brier)
 │   │   ├── conditional.py            # Analyse conditionnelle modes ↔ émotions
-│   │   ├── logit_analysis.py         # Distribution des logits, threshold sweep
+│   │   ├── logit_analysis.py         # Distribution des logits, calibration
 │   │   ├── stratification.py         # Stratification densité / longueur / domaine
 │   │   ├── explainability.py         # Random Forest + SHAP, règles d'association
 │   │   ├── visualization.py          # Toutes les fonctions de visualisation
@@ -278,7 +270,7 @@ Le dossier `new_golds/` contient des versions révisées des annotations gold (`
 - Calcul de métriques par label : accuracy, kappa de Cohen, F1, précision, rappel
 - Métriques globales : macro-F1, micro-F1, exact match
 - Identification des divergences individuelles (faux positifs / faux négatifs) avec probabilités
-- Seuils configurables indépendamment pour chaque catégorie de label
+- Seuil fixe de 0.5 pour tous les labels
 
 **Sorties** :
 - `emotyc_predictions.jsonl` — résultats détaillés ligne par ligne
@@ -295,11 +287,6 @@ Le dossier `new_golds/` contient des versions révisées des annotations gold (`
 | `--no-template` | Phrase brute sans template BCA | `False` |
 | `--batch-size` | Taille du batch d'inférence | `16` |
 | `--device` | Device PyTorch (`cuda`, `cpu`) | auto-détection |
-| `--mode-threshold` | Seuil pour les modes d'expression | `0.5` |
-| `--no-optimized-thresholds` | Désactiver les seuils optimisés par émotion | `False` |
-| `--emo-threshold` | Seuil pour le label `Emo` | `0.5` |
-| `--base-complexe-threshold` | Seuil pour `Base` et `Complexe` | `0.5` |
-| `--autre-threshold` | Seuil pour le label `Autre` | `0.5` |
 
 
 ### 2. `emotyc_batch_predict.py` — Inférence batch multi-fichiers
@@ -309,7 +296,7 @@ Le dossier `new_golds/` contient des versions révisées des annotations gold (`
 **Fonctionnalités** :
 - Découverte des fichiers XLSX (`rglob("*.xlsx")`)
 - Attribution automatique du domaine à partir du nom de fichier
-- Génération d'un tag de condition descriptif (ex. `ctx0_thr1_tpl1`)
+- Génération d'un tag de condition descriptif (ex. `ctx0_tpl1`)
 - Stockage des probabilités, prédictions binaires et seuils pour les 19 labels
 - Export en CSV unique par condition
 
@@ -321,10 +308,8 @@ Le dossier `new_golds/` contient des versions révisées des annotations gold (`
 | `--out-dir` | Dossier de sortie | *requis* |
 | `--use-context` | Utiliser les phrases voisines | `False` |
 | `--no-template` | Phrase brute sans template BCA | `False` |
-| `--no-optimized-thresholds` | Seuils fixes à 0.5 partout | `False` |
 | `--batch-size` | Taille du batch d'inférence | `32` |
 | `--device` | Device PyTorch | auto-détection |
-| `--mode-threshold` | Seuil pour les modes d'expression | `0.5` |
 
 **Usage** :
 
@@ -356,7 +341,7 @@ python scripts/emotyc_batch_predict.py \
 ```bash
 # Vérifier des prédictions (préfixe "pred_" par défaut)
 python scripts/emotyc_sanity_check.py \
-    --input results/predictions/predictions_ctx0_thr1_tpl1.csv \
+    --input results/predictions/predictions_ctx0_tpl1.csv \
     --out-dir results/sanity \
     --prefix pred_
 
@@ -370,10 +355,10 @@ python scripts/emotyc_sanity_check.py \
 
 ### 4. `emotyc_pipeline.py` — Orchestrateur du pipeline complet
 
-**Rôle** : Script 3/3. Orchestre le pipeline complet en chaînant les scripts 1 et 2. Charge le modèle une seule fois, puis itère sur toutes les combinaisons de conditions expérimentales (2³ = 8, voir [Conditions expérimentales](#conditions-expérimentales)), exécute l'inférence + le sanity check pour chacune, et produit un rapport comparatif synthétique.
+**Rôle** : Script 3/3. Orchestre le pipeline complet en chaînant les scripts 1 et 2. Charge le modèle une seule fois, puis itère sur toutes les combinaisons de conditions expérimentales (2² = 4, voir [Conditions expérimentales](#conditions-expérimentales)), exécute l'inférence + le sanity check pour chacune, et produit un rapport comparatif synthétique.
 
 **Fonctionnalités** :
-- Génération automatique des 8 conditions (produit cartésien de 3 paramètres booléens)
+- Génération automatique des 4 conditions (produit cartésien de 2 paramètres booléens)
 - Ou restriction à une seule condition via les flags CLI
 - Mode `--sanity-only` pour relancer uniquement les sanity checks sans réinférer
 - Rapport comparatif avec tableau des violations, pourcentage de cohérence, et identification de la meilleure condition
@@ -382,7 +367,7 @@ python scripts/emotyc_sanity_check.py \
 **Usage** :
 
 ```bash
-# Pipeline complet (8 conditions)
+# Pipeline complet (4 conditions)
 python scripts/emotyc_pipeline.py \
     --input-dir golds/ \
     --out-dir results/sanity_pipeline
@@ -391,7 +376,7 @@ python scripts/emotyc_pipeline.py \
 python scripts/emotyc_pipeline.py \
     --input-dir golds/ \
     --out-dir results/sanity_pipeline \
-    --use-context --no-optimized-thresholds
+    --use-context
 
 # Sanity check uniquement (sans ré-inférer)
 python scripts/emotyc_pipeline.py \
@@ -420,7 +405,7 @@ python scripts/emotyc_pipeline.py \
 
 ### 6. `error_analysis.py` — Pipeline d'analyse d'erreurs modulaire
 
-**Rôle** : Orchestrateur d'un pipeline d'analyse d'erreurs en **9 phases** et **23 étapes**, structuré en sous-modules spécialisés dans `experimentations/analysis/`.
+**Rôle** : Orchestrateur d'un pipeline d'analyse d'erreurs en **9 phases** et **22 étapes**, structuré en sous-modules spécialisés dans `experimentations/analysis/`.
 
 **Phases du pipeline** :
 
@@ -430,22 +415,22 @@ python scripts/emotyc_pipeline.py \
 | 2 | 4 | `data_loader` | Feature engineering (densité, longueur, features textuelles) |
 | 3 | 5–7 | `metrics` | Erreurs par label, violations du schéma, décomposition de Brier |
 | 4 | 8–10 | `conditional` | Analyse conditionnelle modes ↔ émotions, interactions, profils de combinaisons |
-| 5 | 11–13 | `logit_analysis` | Distribution des logits, threshold sweep pour les modes, calibration |
-| 6 | 14–17 | `stratification` | Stratification par densité, longueur, cross-stratification, contrôle par domaine |
-| 7 | 18–21 | `explainability` | Analyses univariée/bivariée, Random Forest + SHAP, règles d'association (FP-Growth) |
-| 8 | 22 | `visualization` | Génération de toutes les visualisations (plots) |
-| 9 | 23 | `report` | Génération du rapport textuel final |
+| 5 | 11–12 | `logit_analysis` | Distribution des logits, calibration |
+| 6 | 13–16 | `stratification` | Stratification par densité, longueur, cross-stratification, contrôle par domaine |
+| 7 | 17–20 | `explainability` | Analyses univariée/bivariée, Random Forest + SHAP, règles d'association (FP-Growth) |
+| 8 | 21 | `visualization` | Génération de toutes les visualisations (plots) |
+| 9 | 22 | `report` | Génération du rapport textuel final |
 
 **Sous-modules** (`experimentations/analysis/`) :
 
 | Module | Responsabilité |
 |:-------|:---------------|
-| `config.py` | Constantes, chemins, mappings des 19 labels, seuils optimisés, définitions des features |
+| `config.py` | Constantes, chemins, mappings des 19 labels, seuil fixe, définitions des features |
 | `data_loader.py` | Chargement des 4 XLSX OOD, nettoyage des colonnes, features textuelles dérivées (longueur, % majuscules, ponctuation), construction de la matrice de features pour RF/SHAP |
 | `inference.py` | Inférence EMOTYC avec cache des prédictions pré-calculées (JSONL) |
 | `metrics.py` | Hamming loss, Jaccard error, Brier score decomposition, violations du schéma d'annotation |
 | `conditional.py` | Analyse conditionnelle des erreurs modes ↔ émotions, matrice d'interaction, profils de combinaisons |
-| `logit_analysis.py` | Distribution des probabilités sigmoid par label, sweep de seuils pour les modes, courbes de calibration |
+| `logit_analysis.py` | Distribution des probabilités sigmoid par label, courbes de calibration |
 | `stratification.py` | Stratification des erreurs par densité de labels, longueur textuelle, et croisement densité × longueur |
 | `explainability.py` | Random Forest entraîné sur les features pour prédire l'erreur Hamming, SHAP values, analyse univariée/bivariée, règles d'association FP-Growth |
 | `visualization.py` | Toutes les fonctions `matplotlib`/`seaborn` de visualisation |
@@ -460,9 +445,6 @@ python experimentations/error_analysis.py
 # Avec contexte
 python experimentations/error_analysis.py --use-context
 
-# Seuils fixes
-python experimentations/error_analysis.py --no-optimized-thresholds
-
 # Depuis un CSV pré-calculé (skip inférence + métriques)
 python experimentations/error_analysis.py \
     --from-csv experimentations/error_analysis_results/analysis_data.csv
@@ -472,17 +454,16 @@ python experimentations/error_analysis.py \
 
 ## Conditions expérimentales
 
-Le pipeline explore systématiquement **8 conditions**, correspondant au produit cartésien de 3 paramètres binaires :
+Le pipeline explore systématiquement **4 conditions**, correspondant au produit cartésien de 2 paramètres binaires. Les seuils ne sont plus une condition expérimentale : ils sont toujours fixés à 0.5.
 
 | Paramètre | Valeurs | Description |
 |:-----------|:--------|:------------|
 | **Contexte** | `ctx0` / `ctx1` | Sans / avec phrases voisines (i-1, i+1) |
-| **Seuils** | `thr0` / `thr1` | Seuil fixe 0.5 / seuils optimisés par émotion |
 | **Template** | `tpl0` / `tpl1` | Phrase brute / template BCA |
 
-**Convention de nommage** : `ctx{0|1}_thr{0|1}_tpl{0|1}`, ex. : `ctx0_thr1_tpl1` = sans contexte, seuils optimisés, avec template BCA.
+**Convention de nommage** : `ctx{0|1}_tpl{0|1}`, ex. : `ctx0_tpl1` = sans contexte, avec template BCA.
 
-La **condition canonique** est `ctx0_thr1_tpl1` (marquée ★), correspondant à la configuration la plus proche de l'usage officiel du modèle.
+La **condition canonique** est `ctx0_tpl1` (marquée ★), correspondant à la configuration la plus proche de l'usage officiel du modèle.
 
 ---
 
@@ -506,9 +487,9 @@ before:{phrase i-1}</s>current:{phrase i}</s>after:{phrase i+1}</s>
 
 Nos expérimentations montrent que le template BCA améliore la cohérence de +9pp en in-domain et de **+34pp en OOD**. C'est un stabilisateur structurel critique pour les données hors-domaine. En revanche, le contexte dégrade la cohérence en OOD (−9pp) alors qu'il l'améliore légèrement en in-domain (+0.3pp).
 
-### Seuils des modes et méta-labels
+### Seuils
 
-Les modes d'expression (`Comportementale`, `Désignée`, `Montrée`, `Suggérée`), `Emo`, `Base`, `Complexe` et `Autre` utilisent un seuil fixe de **0.5** par défaut. Le seuil des modes est configurable via `--mode-threshold`. Les seuils de `Emo`, `Base`/`Complexe` et `Autre` sont configurables indépendamment via `--emo-threshold`, `--base-complexe-threshold` et `--autre-threshold`.
+Tous les labels utilisent un seuil fixe de **0.5**.
 
 ---
 
