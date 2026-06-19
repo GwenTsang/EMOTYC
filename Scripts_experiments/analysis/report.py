@@ -45,16 +45,13 @@ def _section(title, level=2):
     return f"\n{prefix} {title}\n"
 
 
-def _format_itemset(items, drop_domain=True):
+def _format_itemset(items):
     """Format a mlxtend frozenset for compact Markdown tables."""
     try:
         values = list(items)
     except TypeError:
         values = [items]
-    labels = [
-        str(v) for v in values
-        if not (drop_domain and str(v).startswith("domain="))
-    ]
+    labels = [str(v) for v in values]
     return " ∧ ".join(sorted(labels))
 
 
@@ -88,8 +85,7 @@ def generate_report(out_dir, config_str="", **kwargs):
             logit_df, calibration_data
 
         Stratification (Obj 4):
-            density_results, length_results,
-            cross_results, domain_density_results
+            density_results, length_results, cross_results
 
         Explainability:
             univar_results, bivar_results,
@@ -117,14 +113,7 @@ def generate_report(out_dir, config_str="", **kwargs):
 
     if df is not None:
         n = len(df)
-        lines.append(f"**Dataset**: {n} samples across "
-                      f"{df['domain'].nunique()} domains")
-        lines.append("")
-        lines.append("| Domain | N | % |")
-        lines.append("|--------|--:|--:|")
-        for domain in sorted(df["domain"].unique()):
-            nd = (df["domain"] == domain).sum()
-            lines.append(f"| {domain} | {nd} | {100*nd/n:.1f}% |")
+        lines.append(f"**Dataset**: {n} samples")
         lines.append("")
         lines.append(f"**Labels evaluated**: {len(eval_labels)} "
                       f"({', '.join(eval_labels[:6])}...)")
@@ -151,18 +140,6 @@ def generate_report(out_dir, config_str="", **kwargs):
         if "n_errors_12" in df.columns:
             lines.append(f"| Exact Match rate | "
                           f"{(df['n_errors_12'] == 0).mean():.4f} |")
-        lines.append("")
-
-        # Per-domain breakdown
-        lines.append(_section("Per-domain breakdown", 3))
-        lines.append("| Domain | Mean | Median | Exact Match |")
-        lines.append("|--------|-----:|-------:|------------:|")
-        for domain in sorted(df["domain"].unique()):
-            m = df.loc[df["domain"] == domain, "hamming_12"]
-            lines.append(
-                f"| {domain} | {m.mean():.4f} | {m.median():.4f} | "
-                f"{(m == 0).mean():.4f} |"
-            )
         lines.append("")
 
     # ──────────────────────────────────────────────────────────────────
@@ -435,8 +412,6 @@ def generate_report(out_dir, config_str="", **kwargs):
     density_results = kwargs.get("density_results")
     length_results = kwargs.get("length_results")
     cross_results = kwargs.get("cross_results")
-    domain_density = kwargs.get("domain_density_results")
-
     if density_results or length_results:
         lines.append(_section("8. Density & Length Stratification"))
 
@@ -469,27 +444,6 @@ def generate_report(out_dir, config_str="", **kwargs):
         lines.append("![Density stratification](plots/"
                       "density_stratification.png)")
         lines.append("")
-
-        # Domain-controlled
-        if domain_density:
-            lines.append(_section("Domain-controlled density effect", 3))
-            lines.append("Testing whether the density→error relationship "
-                          "survives within individual domains:")
-            lines.append("")
-            lines.append("| Domain | n | Mean Density | Mean Error | "
-                          "ρ | p |")
-            lines.append("|--------|--:|------------:|-----------:|"
-                          "--:|--:|")
-            for domain, vals in domain_density.items():
-                sig = _sig_stars(vals["spearman_p"])
-                rho_str = _fmt_float(vals["spearman_rho"], ".3f")
-                lines.append(
-                    f"| {domain} | {vals['n']} | "
-                    f"{vals['mean_density']:.2f} | "
-                    f"{vals['mean_error']:.4f} | "
-                    f"{rho_str} | {vals['spearman_p']:.2e} {sig} |"
-                )
-            lines.append("")
 
     if length_results:
         lines.append(_section("Length-stratified performance", 3))

@@ -152,79 +152,71 @@ def run_emotyc_inference(
 
 def load_cached_predictions(df, predictions_dir):
     """
-    Charge des JSONL de prédictions produites par emotyc_predict.py.
+    Charge un JSONL de prédictions produit par emotyc_predict.py.
     Joint les prédictions au DataFrame d'analyse.
 
     Parameters
     ----------
     df : pd.DataFrame
-        Must contain 'domain' column.
+        Gold data in the same row order as the cached predictions.
     predictions_dir : str or Path
-        Directory containing domain subdirectories with JSONL files.
+        Either a JSONL file path or a directory containing one
+        emotyc_predictions.jsonl file.
 
     Returns
     -------
     pd.DataFrame
         Input df augmented with pred_* and proba_* columns.
     """
-    domain_dirs = {
-        "Homophobie": "homophobie",
-        "Obésité":    "obésité",
-        "Racisme":    "racisme",
-        "Religion":   "religion",
-    }
-
-    for domain, subdir in domain_dirs.items():
-        # Chercher le JSONL dans le dossier emotyc_eval
-        jsonl_candidates = list(
-            Path(predictions_dir).glob(f"{subdir}/**/emotyc_predictions.jsonl")
-        )
-        if not jsonl_candidates:
+    predictions_path = Path(predictions_dir)
+    if predictions_path.is_file():
+        jsonl_path = predictions_path
+    else:
+        candidates = [predictions_path / "emotyc_predictions.jsonl"]
+        candidates.extend(sorted(predictions_path.glob("**/emotyc_predictions.jsonl")))
+        jsonl_path = next((path for path in candidates if path.exists()), None)
+        if jsonl_path is None:
             raise FileNotFoundError(
-                f"JSONL introuvable pour {domain} dans {predictions_dir}/{subdir}/. "
-                f"Exécutez d'abord: python scripts/emotyc_predict.py --xlsx ... "
-                f"--out_dir outputs/{subdir}/emotyc_eval"
-            )
-        jsonl_path = jsonl_candidates[0]
-
-        records = []
-        with open(jsonl_path, encoding="utf-8") as f:
-            for line in f:
-                records.append(json.loads(line))
-
-        mask = df["domain"] == domain
-        domain_idx = df.index[mask].tolist()
-
-        if len(records) != len(domain_idx):
-            raise ValueError(
-                f"Mismatch {domain}: {len(records)} prédictions "
-                f"vs {len(domain_idx)} lignes gold"
+                f"JSONL introuvable dans {predictions_path}. "
+                "Attendu: emotyc_predictions.jsonl"
             )
 
-        for i, (global_idx, rec) in enumerate(zip(domain_idx, records)):
-            # Émotions
-            for emo in config.EMOTION_12:
-                if emo in rec.get("preds", {}):
-                    df.at[global_idx, f"pred_{emo}"] = rec["preds"][emo]
-                    df.at[global_idx, f"proba_{emo}"] = rec["probas"].get(emo, np.nan)
-            # Modes
-            for mode in config.MODES_4:
-                emotyc_mode = mode.replace("é", "e").replace("è", "e")
-                if emotyc_mode in rec.get("preds_mode", {}):
-                    df.at[global_idx, f"pred_{mode}"] = rec["preds_mode"][emotyc_mode]
-                    df.at[global_idx, f"proba_{mode}"] = rec["probas_mode"].get(
-                        emotyc_mode, np.nan
-                    )
-            # Emo
-            if "pred_emo" in rec:
-                df.at[global_idx, "pred_Emo"] = rec["pred_emo"]
-                df.at[global_idx, "proba_Emo"] = rec.get("proba_emo", np.nan)
-            # Type
-            for t in config.TYPES_2:
-                if t in rec.get("preds_type", {}):
-                    df.at[global_idx, f"pred_{t}"] = rec["preds_type"][t]
-                    df.at[global_idx, f"proba_{t}"] = rec["probas_type"].get(t, np.nan)
-    print(f"  ✓ Prédictions chargées depuis {predictions_dir}")
+    records = []
+    with open(jsonl_path, encoding="utf-8") as f:
+        for line in f:
+            records.append(json.loads(line))
+
+    if len(records) != len(df):
+        raise ValueError(
+            f"Mismatch predictions/gold: {len(records)} prédictions "
+            f"vs {len(df)} lignes gold"
+        )
+
+    for global_idx, rec in zip(df.index.tolist(), records):
+        # Émotions
+        for emo in config.EMOTION_12:
+            if emo in rec.get("preds", {}):
+                df.at[global_idx, f"pred_{emo}"] = rec["preds"][emo]
+                df.at[global_idx, f"proba_{emo}"] = rec["probas"].get(emo, np.nan)
+        # Modes
+        for mode in config.MODES_4:
+            emotyc_mode = mode.replace("é", "e").replace("è", "e")
+            if emotyc_mode in rec.get("preds_mode", {}):
+                df.at[global_idx, f"pred_{mode}"] = rec["preds_mode"][emotyc_mode]
+                df.at[global_idx, f"proba_{mode}"] = rec["probas_mode"].get(
+                    emotyc_mode, np.nan
+                )
+        # Emo
+        if "pred_emo" in rec:
+            df.at[global_idx, "pred_Emo"] = rec["pred_emo"]
+            df.at[global_idx, "proba_Emo"] = rec.get("proba_emo", np.nan)
+        # Type
+        for t in config.TYPES_2:
+            if t in rec.get("preds_type", {}):
+                df.at[global_idx, f"pred_{t}"] = rec["preds_type"][t]
+                df.at[global_idx, f"proba_{t}"] = rec["probas_type"].get(t, np.nan)
+
+    print(f"  ✓ Prédictions chargées depuis {jsonl_path}")
     return df
 
 

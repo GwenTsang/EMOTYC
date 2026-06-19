@@ -28,49 +28,23 @@ from EMOTYC.common.common import (
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 
-XLSX_PATHS = {
-    "CyberAggAdo": PROJECT_ROOT / "data" / "CyberAdoAgg_gold_global_total_latest.xlsx",
-}
+XLSX_PATH = PROJECT_ROOT / "data" / "CyberAdoAgg_gold_global_total_latest.xlsx"
 
 
-def resolve_xlsx_paths(xlsx_dir=None, overrides=None):
-    """Resolve the four domain XLSX paths from defaults, a directory, and/or explicit overrides."""
-    paths = {domain: Path(path) for domain, path in XLSX_PATHS.items()}
+def resolve_xlsx_path(xlsx_path=None):
+    """Resolve the single input XLSX path from the CLI value or the default."""
+    path = Path(xlsx_path).expanduser() if xlsx_path is not None else XLSX_PATH
+    if not path.is_absolute() and not path.exists():
+        path = PROJECT_ROOT / path
 
-    if xlsx_dir is not None:
-        root = Path(xlsx_dir)
-        if not root.exists():
-            raise FileNotFoundError(f"Input XLSX directory not found: {root}")
+    if not path.exists():
+        raise FileNotFoundError(f"Input XLSX file not found: {path}")
+    if path.suffix.lower() != ".xlsx":
+        raise ValueError(f"Input file must be an .xlsx file: {path}")
 
-        for domain, filenames in XLSX_FILENAMES_BY_DOMAIN.items():
-            slug = domain.lower()
-            candidates = [root / filename for filename in filenames]
-            candidates.extend(root.glob(f"{slug}/**/*.xlsx"))
-            candidates.extend(root.glob(f"**/{slug}*.xlsx"))
+    return path
 
-            chosen = next((candidate for candidate in candidates if Path(candidate).exists()), None)
-            if chosen is None:
-                raise FileNotFoundError(
-                    f"Could not resolve an XLSX file for domain '{domain}' from directory: {root}"
-                )
-            paths[domain] = Path(chosen)
 
-    if overrides:
-        for domain, path in overrides.items():
-            if path is None:
-                continue
-            canonical_domain = canonicalize_domain_name(domain)
-            if canonical_domain not in XLSX_PATHS:
-                raise KeyError(f"Unknown domain for XLSX override: {domain}")
-            paths[canonical_domain] = Path(path)
-
-    missing = [f"{domain}: {path}" for domain, path in paths.items() if not Path(path).exists()]
-    if missing:
-        raise FileNotFoundError(
-            "Some XLSX inputs do not exist:\n - " + "\n - ".join(missing)
-        )
-
-    return paths
 DEFAULT_OUTPUT_DIR = PROJECT_ROOT / "experimentations" / "error_analysis_results"
 
 # ═══════════════════════════════════════════════════════════════════════════

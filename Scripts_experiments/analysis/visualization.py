@@ -46,7 +46,7 @@ def _ensure_dir(out_dir):
 
 def plot_error_distributions(df, out_dir, metric="hamming_12"):
     """
-    4-panel figure: histogram by domain, boxplot, n_errors distribution,
+    4-panel figure: histogram, boxplot, n_errors distribution,
     Hamming vs Jaccard scatter.
     """
     plot_dir = _ensure_dir(out_dir)
@@ -55,21 +55,19 @@ def plot_error_distributions(df, out_dir, metric="hamming_12"):
 
     fig, axes = plt.subplots(2, 2, figsize=(14, 10))
 
-    # 1. Histogram by domain
+    # 1. Histogram
     ax = axes[0, 0]
-    for domain in sorted(df["domain"].unique()):
-        vals = df.loc[df["domain"] == domain, metric]
-        ax.hist(vals, bins=12, alpha=0.5, label=domain, density=True)
+    ax.hist(df[metric].dropna(), bins=12, alpha=0.8,
+            color="steelblue", density=True)
     ax.set_xlabel(f"{metric}")
     ax.set_ylabel("Densité")
-    ax.set_title("Distribution de l'erreur par domaine")
-    ax.legend()
+    ax.set_title("Distribution de l'erreur")
 
-    # 2. Boxplot by domain
+    # 2. Boxplot
     ax = axes[0, 1]
-    sns.boxplot(data=df, x="domain", y=metric, ax=ax, palette="Set2")
-    ax.set_title(f"{metric} par domaine")
-    ax.set_xlabel("Domaine")
+    sns.boxplot(y=df[metric], ax=ax, color="steelblue")
+    ax.set_title(f"Distribution de {metric}")
+    ax.set_xlabel("")
     ax.set_ylabel(metric)
 
     # 3. N_errors distribution
@@ -86,8 +84,7 @@ def plot_error_distributions(df, out_dir, metric="hamming_12"):
     ax = axes[1, 1]
     if j_col in df.columns:
         ax.scatter(df[metric], df[j_col],
-                   c=df["domain"].astype("category").cat.codes,
-                   cmap="Set2", alpha=0.5, s=15)
+                   color="steelblue", alpha=0.5, s=15)
         ax.set_xlabel("Hamming Error")
         ax.set_ylabel("Jaccard Error")
         ax.set_title("Hamming vs Jaccard Error")
@@ -107,7 +104,7 @@ def plot_error_distributions(df, out_dir, metric="hamming_12"):
 
 def plot_per_label_errors(label_errors_df, df, eval_labels, out_dir):
     """
-    Stacked bar (OK/FP/FN per label) + heatmap by domain.
+    Stacked bar (OK/FP/FN per label).
     """
     plot_dir = _ensure_dir(out_dir)
 
@@ -144,48 +141,7 @@ def plot_per_label_errors(label_errors_df, df, eval_labels, out_dir):
     fig.savefig(path)
     plt.close(fig)
 
-    # ── Heatmap: error by label × domain ──────────────────────────────
-    fig, axes = plt.subplots(1, 2, figsize=(16, 6))
-    for ax_idx, err_type in enumerate(["FP", "FN"]):
-        mat = []
-        domains_found = sorted(df["domain"].unique())
-        for domain in domains_found:
-            mask = df["domain"] == domain
-            row = []
-            for emo in eval_labels:
-                err_col = f"err_{emo}"
-                if err_col in df.columns:
-                    rate = (df.loc[mask, err_col] == err_type).mean()
-                else:
-                    rate = np.nan
-                row.append(rate)
-            mat.append(row)
-        mat = np.array(mat)
-
-        im = axes[ax_idx].imshow(mat, cmap="Reds", aspect="auto", vmin=0)
-        axes[ax_idx].set_xticks(range(len(eval_labels)))
-        axes[ax_idx].set_xticklabels(eval_labels, rotation=45, ha="right",
-                                     fontsize=8)
-        axes[ax_idx].set_yticks(range(len(domains_found)))
-        axes[ax_idx].set_yticklabels(domains_found)
-        axes[ax_idx].set_title(f"Taux de {err_type} par label × domaine")
-
-        for i in range(len(domains_found)):
-            for j in range(len(eval_labels)):
-                val = mat[i, j]
-                if not np.isnan(val):
-                    axes[ax_idx].text(
-                        j, i, f"{val:.2f}", ha="center", va="center",
-                        fontsize=7,
-                        color="white" if val > 0.3 else "black"
-                    )
-        plt.colorbar(im, ax=axes[ax_idx], shrink=0.8)
-
-    plt.tight_layout()
-    path = plot_dir / "error_by_label_domain.png"
-    fig.savefig(path)
-    plt.close(fig)
-    print(f"  ✓ per_label_error_decomposition.png + error_by_label_domain.png")
+    print(f"  ✓ per_label_error_decomposition.png")
     return path
 
 

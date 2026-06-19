@@ -188,7 +188,7 @@ EMOTYC/
 │   │   ├── metrics.py                # Métriques d'erreur (Hamming, Jaccard, Brier)
 │   │   ├── conditional.py            # Analyse conditionnelle modes ↔ émotions
 │   │   ├── logit_analysis.py         # Distribution des logits, calibration
-│   │   ├── stratification.py         # Stratification densité / longueur / domaine
+│   │   ├── stratification.py         # Stratification densité / longueur
 │   │   ├── explainability.py         # Random Forest + SHAP, règles d'association
 │   │   ├── visualization.py          # Toutes les fonctions de visualisation
 │   │   └── report.py                 # Génération de rapports textuels
@@ -452,17 +452,17 @@ le mapping complet des anciens fichiers vers les nouveaux modules.
 | 3 | 5–7 | `metrics` | Erreurs par label, violations du schéma, décomposition de Brier |
 | 4 | 8–10 | `conditional` | Analyse conditionnelle modes ↔ émotions, interactions, profils de combinaisons |
 | 5 | 11–12 | `logit_analysis` | Distribution des logits, calibration |
-| 6 | 13–16 | `stratification` | Stratification par densité, longueur, cross-stratification, contrôle par domaine |
-| 7 | 17–20 | `explainability` | Analyses univariée/bivariée, Random Forest + SHAP, règles d'association (FP-Growth) |
-| 8 | 21 | `visualization` | Génération de toutes les visualisations (plots) |
-| 9 | 22 | `report` | Génération du rapport textuel final |
+| 6 | 13–15 | `stratification` | Stratification par densité, longueur, cross-stratification |
+| 7 | 16–19 | `explainability` | Analyses univariée/bivariée, Random Forest + SHAP, règles d'association (FP-Growth) |
+| 8 | 20 | `visualization` | Génération de toutes les visualisations (plots) |
+| 9 | 21–22 | `report`, export structuré | Génération du rapport textuel final et des sorties machine-readable |
 
 **Sous-modules** (`experimentations/analysis/`) :
 
 | Module | Responsabilité |
 |:-------|:---------------|
 | `config.py` | Constantes, chemins, mappings des 19 labels, seuil fixe, définitions des features |
-| `data_loader.py` | Chargement des 4 XLSX OOD, nettoyage des colonnes, features textuelles dérivées (longueur, % majuscules, ponctuation), construction de la matrice de features pour RF/SHAP |
+| `data_loader.py` | Chargement d'un XLSX OOD, nettoyage des colonnes, features textuelles dérivées (longueur, % majuscules, ponctuation), construction de la matrice de features pour RF/SHAP |
 | `inference.py` | Inférence EMOTYC avec cache des prédictions pré-calculées (JSONL) |
 | `metrics.py` | Hamming loss, Jaccard error, Brier score decomposition, violations du schéma d'annotation |
 | `conditional.py` | Analyse conditionnelle des erreurs modes ↔ émotions, matrice d'interaction, profils de combinaisons |
@@ -476,7 +476,8 @@ le mapping complet des anciens fichiers vers les nouveaux modules.
 
 ```bash
 # Pipeline complet (inférence + analyse)
-python experimentations/error_analysis.py
+python experimentations/error_analysis.py \
+    --xlsx data/CyberAdoAgg_gold_global_total_latest.xlsx
 
 # Avec contexte
 python experimentations/error_analysis.py --use-context

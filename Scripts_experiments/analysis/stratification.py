@@ -1,13 +1,12 @@
 # -*- coding: utf-8 -*-
 """
-Stratification — Density, Length, and Domain Stratification
-════════════════════════════════════════════════════════════
+Stratification — Density and Length Stratification
+══════════════════════════════════════════════════
 
 Implements Objective 4:
   - Density-stratified evaluation (label density quartiles → performance)
   - Text length stratification (word count bins → performance)
   - Cross-stratification (density × length 2D grid)
-  - Domain-controlled density analysis (within-domain density effects)
 """
 
 import numpy as np
@@ -91,8 +90,6 @@ def density_stratified_analysis(df, metric="hamming_12"):
             Per-stratum metrics.
         "spearman_global" : dict
             Spearman correlation (rho, p-value) globally.
-        "spearman_per_domain" : dict
-            {domain: {rho, p-value}} within each domain.
     """
     density_col = "emotion_density_12"
     if density_col not in df.columns:
@@ -150,17 +147,6 @@ def density_stratified_analysis(df, metric="hamming_12"):
     else:
         spearman_global = {"rho": np.nan, "p_value": np.nan}
 
-    # Per-domain Spearman
-    spearman_per_domain = {}
-    if "domain" in df.columns:
-        for domain in sorted(df["domain"].unique()):
-            sub = df.loc[df["domain"] == domain, [density_col, metric]].dropna()
-            if len(sub) > 5:
-                rho, p_val = stats.spearmanr(sub[density_col], sub[metric])
-                spearman_per_domain[domain] = {
-                    "rho": round(rho, 4), "p_value": p_val, "n": len(sub)
-                }
-
     # Cleanup
     df.drop(columns=["_density_bin"], inplace=True, errors="ignore")
 
@@ -177,19 +163,9 @@ def density_stratified_analysis(df, metric="hamming_12"):
               f"median={s['median_error']:.4f}  "
               f"exact_match={s['exact_match_rate']:.3f}")
 
-    if spearman_per_domain:
-        print(f"\n  Per-domain correlations:")
-        for domain, vals in spearman_per_domain.items():
-            sig = "***" if vals["p_value"] < 0.001 else \
-                  "**" if vals["p_value"] < 0.01 else \
-                  "*" if vals["p_value"] < 0.05 else "ns"
-            print(f"    {domain:<15s}: ρ={vals['rho']:.3f}  "
-                  f"p={vals['p_value']:.2e} {sig}  n={vals['n']}")
-
     return {
         "strata": strata,
         "spearman_global": spearman_global,
-        "spearman_per_domain": spearman_per_domain,
     }
 
 
@@ -392,61 +368,3 @@ def cross_stratification(df, metric="hamming_12"):
         "grid_n": grid_n,
         "danger_zones": danger_zones,
     }
-
-
-def domain_controlled_density_analysis(df, metric="hamming_12"):
-    """
-    Runs density analysis within each domain separately to disentangle
-    the density effect from the domain shift effect.
-
-    Returns
-    -------
-    dict
-        {domain: density_stratified_results}
-    """
-    if "domain" not in df.columns:
-        return {}
-
-    density_col = "emotion_density_12"
-    if density_col not in df.columns or metric not in df.columns:
-        return {}
-
-    print(f"\n  ═══ Domain-Controlled Density Analysis ═══")
-
-    results = {}
-    for domain in sorted(df["domain"].unique()):
-        mask = df["domain"] == domain
-        df_domain = df.loc[mask].copy()
-        n = len(df_domain)
-
-        if n < 20:
-            continue
-
-        # Spearman within domain
-        valid = df_domain[[density_col, metric]].dropna()
-        if len(valid) > 5:
-            rho, p_val = stats.spearmanr(valid[density_col], valid[metric])
-        else:
-            rho, p_val = np.nan, np.nan
-
-        # Density statistics
-        mean_density = df_domain[density_col].mean()
-        mean_error = df_domain[metric].mean()
-
-        results[domain] = {
-            "n": n,
-            "mean_density": round(mean_density, 2),
-            "mean_error": round(mean_error, 4),
-            "spearman_rho": round(rho, 4) if not np.isnan(rho) else np.nan,
-            "spearman_p": p_val,
-        }
-
-        sig = "***" if p_val < 0.001 else \
-              "**" if p_val < 0.01 else \
-              "*" if p_val < 0.05 else "ns"
-        print(f"  {domain:<15s}  n={n:>3d}  "
-              f"mean_density={mean_density:.2f}  "
-              f"mean_err={mean_error:.4f}  "
-              f"ρ={rho:.3f} p={p_val:.2e} {sig}")
-
-    return results

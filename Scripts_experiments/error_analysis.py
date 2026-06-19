@@ -13,7 +13,7 @@ Modules (in experimentations/analysis/):
     metrics         — Error metrics (Hamming, Jaccard, Brier, violations)
     conditional     — Conditional error analysis (modes ↔ emotions)
     logit_analysis  — Logit distributions, calibration
-    stratification  — Density / length / domain stratification
+    stratification  — Density / length stratification
     explainability  — RF + SHAP, univariate, bivariate, association rules
     visualization   — All plotting functions
     report          — Report generation
@@ -55,36 +55,6 @@ from analysis import stratification
 from analysis import explainability
 from analysis import visualization
 from analysis import report
-
-
-def _parse_domain_path(value):
-    """Parse --xlsx DOMAIN=PATH entries."""
-    if "=" not in value:
-        raise argparse.ArgumentTypeError(
-            "Expected DOMAIN=PATH, for example: Homophobie=data/homophobie.xlsx"
-        )
-    domain, path = value.split("=", 1)
-    domain = config.canonicalize_domain_name(domain)
-    if domain not in config.XLSX_PATHS:
-        raise argparse.ArgumentTypeError(
-            f"Unknown domain '{domain}'. Expected one of: {', '.join(config.XLSX_PATHS)}"
-        )
-    return domain, path
-
-
-def _build_xlsx_paths_from_args(args):
-    """Resolve input XLSX paths from CLI arguments."""
-    overrides = dict(args.xlsx or [])
-
-    per_domain_args = {
-        "Homophobie": args.xlsx_homophobie,
-        "Obésité": args.xlsx_obesite,
-        "Racisme": args.xlsx_racisme,
-        "Religion": args.xlsx_religion,
-    }
-    overrides.update({domain: path for domain, path in per_domain_args.items() if path})
-
-    return config.resolve_xlsx_paths(xlsx_dir=args.xlsx_dir, overrides=overrides)
 
 
 def _json_ready(obj):
@@ -139,7 +109,6 @@ def _export_structured_outputs(
     density_results,
     length_results,
     cross_results,
-    domain_density_results,
     univar_results,
     bivar_results,
     rf_model,
@@ -157,7 +126,6 @@ def _export_structured_outputs(
     summary = {
         "n_rows": len(df),
         "eval_labels": list(eval_labels),
-        "domains": df["domain"].value_counts().sort_index().to_dict() if "domain" in df.columns else {},
         "run_metadata": run_metadata or {},
     }
     _write_json(structured_dir / "run_summary.json", summary)
@@ -203,10 +171,6 @@ def _export_structured_outputs(
         danger = cross_results.get("danger_zones")
         if danger:
             _write_df(structured_dir / "stratification" / "danger_zones.csv", pd.DataFrame(danger))
-    if domain_density_results:
-        _write_json(structured_dir / "stratification" / "domain_density_results.json",
-                    domain_density_results)
-
     if univar_results:
         _write_json(structured_dir / "explainability" / "univariate_results.json", univar_results)
     if bivar_results:
@@ -246,7 +210,7 @@ def parse_args(argv=None):
                     help="Skip inference, load from pre-computed JSONL")
     p.add_argument("--predictions-dir", type=str,
                     default=str(config.PROJECT_ROOT / "outputs"),
-                    help="Directory with pre-computed JSONL predictions")
+                    help="JSONL file or directory with pre-computed predictions")
     p.add_argument("--batch-size", type=int, default=64)
     p.add_argument("--device", type=str, default=None)
     p.add_argument("--model-path", type=str, default=None,
@@ -262,18 +226,8 @@ def parse_args(argv=None):
     p.add_argument("--from-csv", type=str, default=None,
                     help="Load a pre-computed analysis_data.csv "
                          "(skips inference + metrics)")
-    p.add_argument("--xlsx-dir", type=str, default=None,
-                    help="Directory containing the 4 input XLSX files. Supports both golds/ and new_golds/ layouts.")
-    p.add_argument("--xlsx", action="append", type=_parse_domain_path,
-                    help="Override one XLSX path with DOMAIN=PATH. Repeatable.")
-    p.add_argument("--xlsx-homophobie", type=str, default=None,
-                    help="Explicit XLSX path for Homophobie")
-    p.add_argument("--xlsx-obesite", type=str, default=None,
-                    help="Explicit XLSX path for Obésité")
-    p.add_argument("--xlsx-racisme", type=str, default=None,
-                    help="Explicit XLSX path for Racisme")
-    p.add_argument("--xlsx-religion", type=str, default=None,
-                    help="Explicit XLSX path for Religion")
+    p.add_argument("--xlsx", type=str, default=None,
+                    help=f"Input XLSX file (default: {config.XLSX_PATH})")
     return p.parse_args(argv)
 
 
@@ -285,7 +239,7 @@ def main():
     args = parse_args()
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    xlsx_paths = None
+    xlsx_path = None
     model_name = args.model_name
     if model_name is None and args.model_path:
         model_name = Path(args.model_path).parent.name
@@ -293,7 +247,7 @@ def main():
         model_name = "default"
 
     if not args.from_csv:
-        xlsx_paths = _build_xlsx_paths_from_args(args)
+        xlsx_path = config.resolve_xlsx_path(args.xlsx)
 
     config_str = (
         f"context={'yes' if args.use_context else 'no'}, "
@@ -310,7 +264,7 @@ def main():
         "device": args.device,
         "skip_inference": args.skip_inference,
         "from_csv": args.from_csv,
-        "xlsx_paths": {domain: str(path) for domain, path in (xlsx_paths or {}).items()},
+        "xlsx_path": str(xlsx_path) if xlsx_path is not None else None,
     }
     print(f"\n{'═' * 70}")
     print(f"  EMOTYC Error Analysis Pipeline (modular)")
@@ -341,10 +295,8 @@ def main():
     else:
         # ── Fresh load ────────────────────────────────────────────────
         print("\n▸ 1. Chargement et nettoyage des données…")
-        print("  XLSX utilisés :")
-        for domain, path in xlsx_paths.items():
-            print(f"    - {domain}: {path}")
-        df = data_loader.load_and_clean_data(xlsx_paths=xlsx_paths)
+        print(f"  XLSX utilisé : {xlsx_path}")
+        df = data_loader.load_and_clean_data(xlsx_path=xlsx_path)
         df = data_loader.add_text_features(df)
 
         # ── Inference ─────────────────────────────────────────────────
@@ -366,7 +318,7 @@ def main():
     # ── Save augmented DataFrame ──────────────────────────────────────
     csv_path = out_dir / "analysis_data.csv"
     export_cols = (
-        ["domain", "_original_idx", "TEXT", "text_length", "word_count"]
+        ["_original_idx", "TEXT", "text_length", "word_count"]
         + config.BINARY_FEATURES
         + [c for c in config.QUALITATIVE_FEATURES if c in df.columns]
         + [l for l in eval_labels if l in df.columns]
@@ -439,25 +391,22 @@ def main():
     print("\n▸ 15. Cross-stratification (densité × longueur)…")
     cross_results = stratification.cross_stratification(df)
 
-    print("\n▸ 16. Analyse densité contrôlée par domaine…")
-    domain_density_results = stratification.domain_controlled_density_analysis(df)
-
     # ══════════════════════════════════════════════════════════════════
     #  PHASE 7: EXPLAINABILITY
     # ══════════════════════════════════════════════════════════════════
 
-    print("\n▸ 17. Analyse univariée…")
+    print("\n▸ 16. Analyse univariée…")
     univar_results = explainability.univariate_analysis(df)
 
-    print("\n▸ 18. Analyse bivariée…")
+    print("\n▸ 17. Analyse bivariée…")
     bivar_results = explainability.bivariate_analysis(df)
 
-    print("\n▸ 19. Random Forest + SHAP…")
+    print("\n▸ 18. Random Forest + SHAP…")
     rf_model, shap_values, feat_names, dt_model = explainability.rf_shap_analysis(
         df, X_df, feature_names
     )
 
-    print("\n▸ 20. Règles d'association (FP-Growth)…")
+    print("\n▸ 19. Règles d'association (FP-Growth)…")
     rules = explainability.association_rule_analysis(
         df, min_support=args.min_support, min_confidence=args.min_confidence,
     )
@@ -466,7 +415,7 @@ def main():
     #  PHASE 8: VISUALIZATION
     # ══════════════════════════════════════════════════════════════════
 
-    print("\n▸ 21. Visualisations…")
+    print("\n▸ 20. Visualisations…")
     visualization.plot_all(
         df, eval_labels, out_dir,
         label_errors_df=label_errors_df,
@@ -489,7 +438,7 @@ def main():
     #  PHASE 9: REPORT
     # ══════════════════════════════════════════════════════════════════
 
-    print("\n▸ 22. Génération du rapport…")
+    print("\n▸ 21. Génération du rapport…")
     report.generate_report(
         out_dir, config_str,
         df=df,
@@ -505,7 +454,6 @@ def main():
         density_results=density_results,
         length_results=length_results,
         cross_results=cross_results,
-        domain_density_results=domain_density_results,
         univar_results=univar_results,
         bivar_results=bivar_results,
         rf_model=rf_model,
@@ -515,7 +463,7 @@ def main():
         rules=rules,
     )
 
-    print("\n▸ 23. Export structuré…")
+    print("\n▸ 22. Export structuré…")
     _export_structured_outputs(
         out_dir,
         run_metadata=run_metadata,
@@ -532,7 +480,6 @@ def main():
         density_results=density_results,
         length_results=length_results,
         cross_results=cross_results,
-        domain_density_results=domain_density_results,
         univar_results=univar_results,
         bivar_results=bivar_results,
         rf_model=rf_model,

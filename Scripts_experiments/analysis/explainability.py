@@ -39,7 +39,7 @@ def univariate_analysis(df, metric="hamming_12"):
         return []
 
     results = []
-    all_features = config.BINARY_FEATURES + config.QUALITATIVE_FEATURES + ["domain"]
+    all_features = config.BINARY_FEATURES + config.QUALITATIVE_FEATURES
 
     for feat in all_features:
         if feat not in df.columns:
@@ -134,12 +134,9 @@ def bivariate_analysis(df, metric="hamming_12", top_n_pairs=10):
         return []
 
     cat_features = []
-    for feat in config.QUALITATIVE_FEATURES + ["domain"]:
+    for feat in config.QUALITATIVE_FEATURES:
         if feat in df.columns:
-            col = (
-                df[feat].astype(str).replace("nan", "MISSING")
-                if feat != "domain" else df[feat].astype(str)
-            )
+            col = df[feat].astype(str).replace("nan", "MISSING")
             n_levels = col.nunique()
             if 2 <= n_levels <= 8:
                 cat_features.append(feat)
@@ -319,13 +316,10 @@ def association_rule_analysis(df, metric="hamming_12",
         if col in df.columns:
             items[f"{col}=1"] = (df[col] == 1).astype(bool)
 
-    for col in config.QUALITATIVE_FEATURES + ["domain"]:
+    for col in config.QUALITATIVE_FEATURES:
         if col not in df.columns:
             continue
-        series = (
-            df[col].astype(str).replace("nan", "MISSING")
-            if col != "domain" else df[col].astype(str)
-        )
+        series = df[col].astype(str).replace("nan", "MISSING")
         for level in series.unique():
             if level == "MISSING":
                 continue

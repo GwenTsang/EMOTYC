@@ -83,19 +83,13 @@ def _normalize_gold_column_aliases(df):
 #  PUBLIC API
 # ═══════════════════════════════════════════════════════════════════════════
 
-def load_and_clean_data(xlsx_paths=None):
-    if xlsx_paths is None:
-        xlsx_paths = config.XLSX_PATHS
+def load_and_clean_data(xlsx_path=None):
+    xlsx_path = config.resolve_xlsx_path(xlsx_path)
 
-    frames = []
-    for domain, xlsx_path in xlsx_paths.items():
-        df = pd.read_excel(xlsx_path)
-        df["domain"] = domain
-        df["_original_idx"] = range(len(df))
-        frames.append(df)
-        print(f"  ✓ {domain}: {len(df)} lignes, {len(df.columns)} colonnes")
+    df_all = pd.read_excel(xlsx_path)
+    df_all["_original_idx"] = range(len(df_all))
+    print(f"  ✓ {xlsx_path}: {len(df_all)} lignes, {len(df_all.columns)} colonnes")
 
-    df_all = pd.concat(frames, ignore_index=True)
     df_all = _normalize_gold_column_aliases(df_all)
     n_total = len(df_all)
     print(f"\n  Total : {n_total} lignes")
@@ -291,9 +285,9 @@ def add_text_features(df):
 
 
 def add_density_features(df):
-    emo_cols = [e for e in config.EMOTION_12]
-    mode_cols = [m for m in config.MODES_4]
-    all_cols = [l for l in config.ALL_19]
+    emo_cols = [e for e in config.EMOTION_12 if e in df.columns]
+    mode_cols = [m for m in config.MODES_4 if m in df.columns]
+    all_cols = [l for l in config.ALL_19 if l in df.columns]
 
     if emo_cols:
         df["emotion_density_12"] = df[emo_cols].sum(axis=1)
@@ -339,12 +333,7 @@ def build_analysis_features(df):
             parts.append(df[col].fillna(0).values.reshape(-1, 1))
             feature_names.append(col)
 
-    # C) Domain (one-hot)
-    domain_dummies = pd.get_dummies(df["domain"], prefix="domain")
-    parts.append(domain_dummies.values)
-    feature_names.extend(domain_dummies.columns.tolist())
-
-    # D) Features qualitatives (one-hot, with MISSING category)
+    # C) Features qualitatives (one-hot, with MISSING category)
     for col in config.QUALITATIVE_FEATURES:
         if col not in df.columns:
             continue
@@ -352,6 +341,11 @@ def build_analysis_features(df):
         dummies = pd.get_dummies(series, prefix=col)
         parts.append(dummies.values)
         feature_names.extend(dummies.columns.tolist())
+
+    if not parts:
+        X_df = pd.DataFrame(index=df.index)
+        print(f"  Matrice de features : {X_df.shape[0]} lignes × 0 features")
+        return X_df, feature_names
 
     X = np.hstack(parts)
     X_df = pd.DataFrame(X, columns=feature_names, index=df.index)
