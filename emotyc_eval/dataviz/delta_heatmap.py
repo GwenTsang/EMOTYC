@@ -17,7 +17,7 @@ import argparse
 import webbrowser
 from pathlib import Path
 
-from emotyc_eval.common import (
+from EMOTYC.common.common import (
     ALL_LABELS,
     DISPLAY_NAMES,
     css_delta_color as delta_color,

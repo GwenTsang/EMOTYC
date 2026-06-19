@@ -2,10 +2,6 @@
 """
 Orchestrateur EMOTYC — charge le modèle ONNX une seule fois
 et évalue tous les fichiers XLSX d'un dossier.
-
-Remplace l'ancien orchestration_cyberaggado.py (supprimé).
-Usage équivalent :
-    python orchestrate_emotyc_folder.py
 """
 
 import argparse
@@ -13,7 +9,7 @@ import sys
 from pathlib import Path
 import numpy as np
 
-from emotyc_eval.common import (
+from EMOTYC.common.common import (
     ALL_LABELS,
     THRESHOLD,
     build_context_texts,
@@ -67,16 +63,16 @@ def build_texts(sentences, use_context):
 
 def print_group_metrics(gold, pred, threshold):
     """Affiche les métriques par groupe sémantique (rappel, précision, F1)."""
-    print(f"\n{'═' * 65}")
+    print(f"\n")
     print(f"  MÉTRIQUES PAR GROUPE SÉMANTIQUE  (seuil: {threshold})")
-    print(f"{'═' * 65}")
+    print(f"\n")
     for metrics in compute_group_metrics(gold, pred, ALL_LABELS).values():
         labels = ", ".join(metrics["labels"])
         print(f"\n── {metrics['display_name']} ({labels}) ──")
         print(f"   Macro Rappel    : {metrics['recall']:.3f}")
         print(f"   Macro Précision : {metrics['precision']:.3f}")
         print(f"   Macro F1        : {metrics['macro_f1']:.3f}")
-    print(f"\n{'═' * 65}")
+    print(f"\n")
 
 
 def main() -> None:

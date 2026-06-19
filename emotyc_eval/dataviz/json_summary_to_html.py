@@ -23,7 +23,7 @@ import argparse
 import json
 from html import escape
 
-from emotyc_eval.common import LABEL_GROUPS, GROUP_DISPLAY_NAMES
+from EMOTYC.common.common import LABEL_GROUPS, GROUP_DISPLAY_NAMES
 
 
 # ═══════════════════════════════════════════════════════════════════════════

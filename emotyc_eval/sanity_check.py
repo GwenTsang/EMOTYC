@@ -36,7 +36,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from emotyc_eval.common import (
+from EMOTYC.common.common import (
     EMOTION_DISPLAY_LABELS,
     MODE_DISPLAY_LABELS,
 )
@@ -368,16 +368,7 @@ def check_modes_vs_emotions(df, prefix="pred_"):
 # ═══════════════════════════════════════════════════════════════════════════
 
 def run_all_checks(df, prefix="pred_"):
-    """
-    Exécute les 3 vérifications de cohérence et agrège les résultats.
 
-    Args:
-        df: DataFrame contenant les colonnes à vérifier
-        prefix: "pred_" pour les prédictions, "" pour les gold labels
-
-    Returns:
-        dict structuré avec tous les résultats
-    """
     checks = {
         "emo_vs_emotions": check_emo_vs_emotions(df, prefix),
         "base_complex": check_base_complex_vs_emotions(df, prefix),

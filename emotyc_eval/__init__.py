@@ -1,6 +1,6 @@
 """Package canonique pour les workflows locaux d'évaluation EMOTYC."""
 
-from emotyc_eval.common import (
+from EMOTYC.common.common import (
     ALL_LABELS,
     ANNOTATION_GOLD_TO_EMOTYC,
     DISPLAY_NAMES,

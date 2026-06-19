@@ -9,7 +9,7 @@ import argparse
 import os
 import sys
 
-from emotyc_eval.common import (
+from EMOTYC.common.common import (
     ALL_LABELS,
     THRESHOLD,
     build_context_texts,

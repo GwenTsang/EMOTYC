@@ -25,7 +25,7 @@ from sklearn.ensemble import RandomForestClassifier
 from sklearn.model_selection import KFold
 from sklearn.metrics import f1_score
 
-from emotyc_eval.common import (
+from EMOTYC.common.common import (
     EMOTION_LABELS,
     EVALUATION_LABEL_GROUPS,
     LABELS_19,

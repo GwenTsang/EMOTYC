@@ -27,7 +27,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from emotyc_eval.common import (
+from EMOTYC.common.common import (
     ANNOTATION_GOLD_TO_EMOTYC,
     DEFAULT_MODEL_NAME,
     DEFAULT_MODEL_DIR,
@@ -129,9 +129,6 @@ def load_all_xlsx(xlsx_dict: dict[str, Path]) -> pd.DataFrame:
 #  INFERENCE
 # ═══════════════════════════════════════════════════════════════════════════
 
-DEFAULT_THRESHOLD = THRESHOLD
-
-
 def load_model(model_dir=None, model_name=DEFAULT_MODEL_NAME, intra_threads=2, device=None):
     """Compatibilité historique : charge le prédicteur ONNX canonique."""
     if device is not None:
@@ -156,7 +153,7 @@ def build_condition_description(use_context: bool, use_template: bool) -> str:
     """Description humainement lisible d'une condition."""
     parts = []
     parts.append("bca" if use_template else "raw")
-    parts.append(f"seuil={DEFAULT_THRESHOLD}")
+    parts.append(f"seuil={THRESHOLD}")
     if use_context:
         parts.append("+ctx")
     return ", ".join(parts)
@@ -203,7 +200,7 @@ def run_inference(df: pd.DataFrame, predictor,
 
     # ── Seuils ────────────────────────────────────────────────────────
     # Construire la matrice de seuils pour les 19 labels
-    thresholds_19 = np.full(19, DEFAULT_THRESHOLD)
+    thresholds_19 = np.full(19, THRESHOLD)
 
     pred_matrix = (all_probs_19 >= thresholds_19).astype(int)
 

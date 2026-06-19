@@ -10,7 +10,7 @@ import argparse
 import numpy as np
 import pandas as pd
 
-from emotyc_eval.common import (
+from EMOTYC.common.common import (
     ALL_LABELS,
     EMOTYC_LABEL2ID,
     THRESHOLD,
