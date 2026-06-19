@@ -1,0 +1,335 @@
+#!/usr/bin/env python3
+"""
+EMOTYC Batch Predict — Script 1/3
+══════════════════════════════════
+
+Charge le modèle EMOTYC une seule fois, parcourt tous les fichiers XLSX
+d'un répertoire donné, et exécute l'inférence pour une condition donnée.
+Sauvegarde les résultats (probas + prédictions binaires) en CSV.
+
+Usage :
+    # Condition par défaut (bca template, seuil fixe 0.5, sans contexte)
+    python scripts/emotyc_batch_predict.py \\
+        --input-dir golds/ \\
+        --out-dir results/predictions
+
+    # Condition spécifique
+    python scripts/emotyc_batch_predict.py \\
+        --input-dir golds/ \\
+        --out-dir results/predictions \\
+        --use-context --no-template
+"""
+
+import argparse
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+from emotyc_eval.common import (
+    ANNOTATION_GOLD_TO_EMOTYC,
+    DEFAULT_MODEL_NAME,
+    DEFAULT_MODEL_DIR,
+    EMOTYC_ID2LABEL,
+    THRESHOLD,
+    get_predictor,
+    format_input,
+)
+
+# ═══════════════════════════════════════════════════════════════════════════
+#  LABEL DEFINITIONS
+# ═══════════════════════════════════════════════════════════════════════════
+
+GOLD_NAME_TO_EMOTYC = {
+    gold_label: emotyc_label
+    for gold_label, (emotyc_label, _) in ANNOTATION_GOLD_TO_EMOTYC.items()
+}
+EMOTYC_TO_GOLD_NAME = {
+    emotyc_label: gold_label
+    for gold_label, emotyc_label in GOLD_NAME_TO_EMOTYC.items()
+}
+
+
+# ═══════════════════════════════════════════════════════════════════════════
+#  DATA LOADING
+# ═══════════════════════════════════════════════════════════════════════════
+
+def discover_xlsx_files(input_dir: str) -> dict[str, Path]:
+    """
+    Découvre tous les fichiers XLSX dans un répertoire (récursif).
+    Retourne un dict {domain_name: Path}.
+    Le nom de domaine est déduit du nom du fichier (sans suffixe).
+    """
+    input_path = Path(input_dir)
+    if not input_path.exists():
+        print(f"✗ Répertoire introuvable : {input_path}")
+        sys.exit(1)
+
+    xlsx_files = sorted(input_path.rglob("*.xlsx"))
+    if not xlsx_files:
+        print(f"✗ Aucun fichier XLSX trouvé dans {input_path}")
+        sys.exit(1)
+
+    result = {}
+    for f in xlsx_files:
+        # Ignore les fichiers temporaires Excel
+        if f.name.startswith("~$"):
+            continue
+        # Déduire le nom du domaine depuis le nom du fichier
+        domain = f.stem.replace("_annotations_gold_flat", "").replace("_gold_flat", "")
+        result[domain] = f
+
+    print(f"✓ {len(result)} fichier(s) XLSX découvert(s) :")
+    for domain, path in result.items():
+        print(f"  {domain}: {path}")
+
+    return result
+
+
+def load_single_xlsx(xlsx_path: Path) -> pd.DataFrame:
+    """Charge un XLSX et valide la présence de la colonne TEXT."""
+    df = pd.read_excel(xlsx_path)
+
+    # Trouver la colonne texte
+    text_col = None
+    for candidate in ("TEXT", "text", "sentence"):
+        if candidate in df.columns:
+            text_col = candidate
+            break
+    if text_col is None:
+        raise ValueError(f"Colonne texte introuvable dans {xlsx_path} (attendu: TEXT/text/sentence)")
+    if text_col != "TEXT":
+        df = df.rename(columns={text_col: "TEXT"})
+
+    df["TEXT"] = df["TEXT"].fillna("").astype(str)
+    return df
+
+
+def load_all_xlsx(xlsx_dict: dict[str, Path]) -> pd.DataFrame:
+    """
+    Charge tous les XLSX, ajoute une colonne 'domain' et un index global.
+    Retourne un DataFrame concaténé.
+    """
+    frames = []
+    for domain, xlsx_path in xlsx_dict.items():
+        df = load_single_xlsx(xlsx_path)
+        df["domain"] = domain
+        df["_source_file"] = str(xlsx_path)
+        df["_domain_idx"] = range(len(df))
+        frames.append(df)
+        print(f"  ✓ {domain}: {len(df)} lignes")
+
+    df_all = pd.concat(frames, ignore_index=True)
+    print(f"  Total : {len(df_all)} lignes")
+    return df_all
+
+
+# ═══════════════════════════════════════════════════════════════════════════
+#  INFERENCE
+# ═══════════════════════════════════════════════════════════════════════════
+
+DEFAULT_THRESHOLD = THRESHOLD
+
+
+def load_model(model_dir=None, model_name=DEFAULT_MODEL_NAME, intra_threads=2, device=None):
+    """Compatibilité historique : charge le prédicteur ONNX canonique."""
+    if device is not None:
+        print("  Note: --device est ignoré par l'inférence ONNX canonique.")
+    predictor = get_predictor(
+        model_dir=model_dir or DEFAULT_MODEL_DIR,
+        model_name=model_name,
+        intra_threads=intra_threads,
+    )
+    print(f"✓ Modèle EMOTYC ONNX chargé ({len(predictor.labels)} labels)")
+    return predictor
+
+
+def build_condition_tag(use_context: bool, use_template: bool) -> str:
+    """Construit un tag descriptif pour une condition d'inférence."""
+    ctx = "ctx1" if use_context else "ctx0"
+    tpl = "tpl1" if use_template else "tpl0"
+    return f"{ctx}_{tpl}"
+
+
+def build_condition_description(use_context: bool, use_template: bool) -> str:
+    """Description humainement lisible d'une condition."""
+    parts = []
+    parts.append("bca" if use_template else "raw")
+    parts.append(f"seuil={DEFAULT_THRESHOLD}")
+    if use_context:
+        parts.append("+ctx")
+    return ", ".join(parts)
+
+
+def run_inference(df: pd.DataFrame, predictor,
+                  use_context: bool = False,
+                  no_template: bool = False,
+                  batch_size: int = 16) -> pd.DataFrame:
+    """
+    Exécute l'inférence EMOTYC sur tout le DataFrame.
+    Respecte les frontières de domaine pour le contexte.
+    Ajoute les colonnes proba_* et pred_* pour les 19 labels.
+
+    Les colonnes pred_* utilisent les noms gold (avec accents) comme
+    convention, cohérent avec error_analysis.py.
+    """
+    N = len(df)
+
+    # ── Formater les textes, domaine par domaine ──────────────────────
+    formatted_texts = [""] * N
+
+    for domain in df["domain"].unique():
+        mask = df["domain"] == domain
+        idxs = df.index[mask].tolist()
+        domain_texts = df.loc[mask, "TEXT"].tolist()
+
+        for pos, global_idx in enumerate(idxs):
+            prev_s = domain_texts[pos - 1] if (pos > 0 and use_context) else None
+            next_s = domain_texts[pos + 1] if (pos < len(domain_texts) - 1 and use_context) else None
+            formatted_texts[global_idx] = (
+                domain_texts[pos]
+                if no_template
+                else format_input(domain_texts[pos], prev_s, next_s, use_context=use_context)
+            )
+
+    # ── Inférence ─────────────────────────────────────────────────────
+    template_name = "raw" if no_template else ("bca_context" if use_context else "bca_no_context")
+    print(f"  Template : {template_name}")
+    print(f"  Inférence sur {N} textes (batch_size={batch_size})…")
+
+    all_probs_19 = predictor.predict_texts(formatted_texts, batch_size=batch_size)
+    print(f"  ✓ Inférence terminée — shape: {all_probs_19.shape}")
+
+    # ── Seuils ────────────────────────────────────────────────────────
+    # Construire la matrice de seuils pour les 19 labels
+    thresholds_19 = np.full(19, DEFAULT_THRESHOLD)
+
+    pred_matrix = (all_probs_19 >= thresholds_19).astype(int)
+
+    # ── Stocker dans le DataFrame ─────────────────────────────────────
+    # Utiliser les noms gold (avec accents) pour les colonnes
+    new_cols = {}
+    for model_idx in range(19):
+        emotyc_label = EMOTYC_ID2LABEL[model_idx]
+        gold_name = EMOTYC_TO_GOLD_NAME.get(emotyc_label, emotyc_label)
+
+        new_cols[f"proba_{gold_name}"] = all_probs_19[:, model_idx]
+        new_cols[f"pred_{gold_name}"] = pred_matrix[:, model_idx]
+        new_cols[f"threshold_{gold_name}"] = thresholds_19[model_idx]
+
+    result_df = pd.concat([df, pd.DataFrame(new_cols, index=df.index)], axis=1)
+    return result_df
+
+
+# ═══════════════════════════════════════════════════════════════════════════
+#  EXPORT
+# ═══════════════════════════════════════════════════════════════════════════
+
+def save_predictions(df: pd.DataFrame, out_dir: Path, condition_tag: str):
+    """
+    Sauvegarde les prédictions dans un CSV unique par condition.
+    Le fichier contient toutes les lignes de tous les domaines.
+    """
+    out_dir.mkdir(parents=True, exist_ok=True)
+    out_path = out_dir / f"predictions_{condition_tag}.csv"
+
+    # Sélectionner les colonnes pertinentes
+    meta_cols = ["domain", "_domain_idx", "_source_file", "TEXT"]
+    # Colonnes gold (si présentes)
+    gold_cols = [c for c in df.columns if c in GOLD_NAME_TO_EMOTYC]
+    # Colonnes prédictions
+    pred_cols = sorted([c for c in df.columns if c.startswith("pred_")])
+    proba_cols = sorted([c for c in df.columns if c.startswith("proba_")])
+    threshold_cols = sorted([c for c in df.columns if c.startswith("threshold_")])
+
+    export_cols = meta_cols + gold_cols + proba_cols + pred_cols + threshold_cols
+    export_cols = [c for c in export_cols if c in df.columns]
+
+    df[export_cols].to_csv(out_path, index=False, encoding="utf-8-sig")
+    print(f"  ✓ Prédictions exportées : {out_path} ({len(df)} lignes)")
+    return out_path
+
+
+# ═══════════════════════════════════════════════════════════════════════════
+#  CLI
+# ═══════════════════════════════════════════════════════════════════════════
+
+def parse_args():
+    p = argparse.ArgumentParser(
+        description="EMOTYC Batch Predict — Inférence sur tous les XLSX d'un répertoire",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog=__doc__,
+    )
+    p.add_argument("--input-dir", required=True,
+                    help="Répertoire contenant les fichiers XLSX gold")
+    p.add_argument("--out-dir", required=True,
+                    help="Dossier de sortie pour les CSV de prédictions")
+    p.add_argument("--use-context", action="store_true",
+                    help="Utiliser les phrases voisines (i-1, i+1) comme contexte")
+    p.add_argument("--no-template", action="store_true",
+                    help="Phrase brute sans template bca")
+    p.add_argument("--batch-size", type=int, default=16,
+                    help="Taille du batch pour l'inférence (défaut: 16)")
+    p.add_argument("--device", default=None,
+                    help="Device PyTorch (défaut: auto-détection cuda/cpu)")
+    p.add_argument("--model-dir", default=None,
+                    help="Dossier des artefacts ONNX (défaut: ./model_onnx)")
+    p.add_argument("--model-name", default=DEFAULT_MODEL_NAME,
+                    help="Nom du sous-modèle ONNX (défaut: EMOTYC_2)")
+    p.add_argument("--intra-threads", type=int, default=2,
+                    help="Threads CPU ONNX Runtime (défaut: 2)")
+    return p.parse_args()
+
+
+def main():
+    args = parse_args()
+
+    use_context = args.use_context
+    use_template = not args.no_template
+
+    condition_tag = build_condition_tag(use_context, use_template)
+    condition_desc = build_condition_description(use_context, use_template)
+
+    print(f"\n{'═' * 70}")
+    print(f"  EMOTYC Batch Predict")
+    print(f"  Condition : {condition_tag} ({condition_desc})")
+    print(f"{'═' * 70}")
+
+    # ── 1. Découverte des fichiers ────────────────────────────────────
+    print("\n▸ 1. Découverte des fichiers XLSX…")
+    xlsx_dict = discover_xlsx_files(args.input_dir)
+
+    # ── 2. Chargement des données ─────────────────────────────────────
+    print("\n▸ 2. Chargement des données…")
+    df = load_all_xlsx(xlsx_dict)
+
+    # ── 3. Chargement du modèle (une seule fois) ─────────────────────
+    print("\n▸ 3. Chargement du modèle…")
+    predictor = load_model(
+        model_dir=args.model_dir,
+        model_name=args.model_name,
+        intra_threads=args.intra_threads,
+        device=args.device,
+    )
+
+    # ── 4. Inférence ──────────────────────────────────────────────────
+    print(f"\n▸ 4. Inférence ({condition_desc})…")
+    df = run_inference(
+        df, predictor,
+        use_context=use_context,
+        no_template=not use_template,
+        batch_size=args.batch_size,
+    )
+
+    # ── 5. Export ─────────────────────────────────────────────────────
+    print("\n▸ 5. Export…")
+    out_path = save_predictions(df, Path(args.out_dir), condition_tag)
+
+    print(f"\n{'═' * 70}")
+    print(f"  ✓ Terminé. Fichier : {out_path}")
+    print(f"{'═' * 70}")
+
+
+if __name__ == "__main__":
+    main()

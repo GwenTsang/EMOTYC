@@ -8,6 +8,15 @@ Single source of truth for all constants used across the pipeline.
 
 from pathlib import Path
 
+from emotyc_eval.common import (
+    ANNOTATION_GOLD_TO_EMOTYC,
+    DISPLAY_NAMES,
+    EMOTION_LABELS,
+    GOLD_COLUMN_ALIASES,
+    MODE_LABELS,
+    TYPE_LABELS,
+)
+
 # ═══════════════════════════════════════════════════════════════════════════
 #  PATHS
 # ═══════════════════════════════════════════════════════════════════════════
@@ -99,57 +108,21 @@ DEFAULT_OUTPUT_DIR = PROJECT_ROOT / "experimentations" / "error_analysis_results
 # ═══════════════════════════════════════════════════════════════════════════
 
 # Mapping: gold column name → (EMOTYC model label name, model output index)
-FULL_GOLD_TO_EMOTYC = {
-    # 11 core emotions
-    "Colère":           ("Colere",           9),
-    "Dégoût":           ("Degout",          11),
-    "Joie":             ("Joie",            15),
-    "Peur":             ("Peur",            16),
-    "Surprise":         ("Surprise",        17),
-    "Tristesse":        ("Tristesse",       18),
-    "Admiration":       ("Admiration",       7),
-    "Culpabilité":      ("Culpabilite",     10),
-    "Embarras":         ("Embarras",        12),
-    "Fierté":           ("Fierte",          13),
-    "Jalousie":         ("Jalousie",        14),
-    # Autre
-    "Autre":            ("Autre",            8),
-    # Meta: emotional character
-    "Emo":              ("Emo",              0),
-    # Expression modes
-    "Comportementale":  ("Comportementale",  1),
-    "Désignée":         ("Designee",         2),
-    "Montrée":          ("Montree",          3),
-    "Suggérée":         ("Suggeree",         4),
-    # Emotion types
-    "Base":             ("Base",             5),
-    "Complexe":         ("Complexe",         6),
-}
-
-# Some consolidated XLSX exports use the model's ASCII label names for gold
-# columns. Normalize them to the canonical annotation names above.
-GOLD_COLUMN_ALIASES = {
-    "Colere": "Colère",
-    "Degout": "Dégoût",
-    "Culpabilite": "Culpabilité",
-    "Fierte": "Fierté",
-    "Designee": "Désignée",
-    "Montree": "Montrée",
-    "Suggeree": "Suggérée",
-}
+FULL_GOLD_TO_EMOTYC = ANNOTATION_GOLD_TO_EMOTYC
 
 # ── Structured label groups ───────────────────────────────────────────────
 
 EMOTION_11 = [
-    "Colère", "Dégoût", "Joie", "Peur", "Surprise", "Tristesse",
-    "Admiration", "Culpabilité", "Embarras", "Fierté", "Jalousie",
+    DISPLAY_NAMES[label]
+    for label in EMOTION_LABELS
+    if label != "Autre"
 ]
 
 EMOTION_12 = EMOTION_11 + ["Autre"]
 
-MODES_4 = ["Comportementale", "Désignée", "Montrée", "Suggérée"]
+MODES_4 = [DISPLAY_NAMES[label] for label in MODE_LABELS]
 
-TYPES_2 = ["Base", "Complexe"]
+TYPES_2 = [DISPLAY_NAMES[label] for label in TYPE_LABELS]
 
 META_LABELS = ["Emo"]
 

@@ -28,6 +28,7 @@ EMOTYC_LABEL2ID = {
 
 ALL_LABELS = list(EMOTYC_LABEL2ID.keys())  # 19 labels
 LABELS_19 = ALL_LABELS
+EMOTYC_ID2LABEL = {index: label for label, index in EMOTYC_LABEL2ID.items()}
 
 #  GROUPES SÉMANTIQUES
 
@@ -83,6 +84,47 @@ DISPLAY_NAMES = {
     "Peur": "Peur",
     "Surprise": "Surprise",
     "Tristesse": "Tristesse",
+}
+
+DISPLAY_TO_EMOTYC_LABEL = {
+    display_name: label
+    for label, display_name in DISPLAY_NAMES.items()
+}
+DISPLAY_TO_EMOTYC_LABEL.update({label: label for label in ALL_LABELS})
+
+EMOTYC_TO_DISPLAY_LABEL = DISPLAY_NAMES
+
+FULL_GOLD_TO_EMOTYC = {
+    gold_label: (emotyc_label, EMOTYC_LABEL2ID[emotyc_label])
+    for gold_label, emotyc_label in DISPLAY_TO_EMOTYC_LABEL.items()
+}
+DISPLAY_GOLD_TO_EMOTYC = {
+    DISPLAY_NAMES[label]: (label, EMOTYC_LABEL2ID[label])
+    for label in ALL_LABELS
+}
+ANNOTATION_LABEL_NAMES = [
+    "Emo" if label == "Emo" else DISPLAY_NAMES[label]
+    for label in ALL_LABELS
+]
+ANNOTATION_GOLD_TO_EMOTYC = {
+    gold_label: (label, EMOTYC_LABEL2ID[label])
+    for gold_label, label in zip(ANNOTATION_LABEL_NAMES, ALL_LABELS, strict=True)
+}
+
+EMOTION_DISPLAY_LABELS = [DISPLAY_NAMES[label] for label in EMOTION_LABELS]
+EMOTION_11_DISPLAY_LABELS = [
+    DISPLAY_NAMES[label]
+    for label in EMOTION_LABELS
+    if label != "Autre"
+]
+MODE_DISPLAY_LABELS = [DISPLAY_NAMES[label] for label in MODE_LABELS]
+TYPE_DISPLAY_LABELS = [DISPLAY_NAMES[label] for label in TYPE_LABELS]
+ALL_DISPLAY_LABELS = [DISPLAY_NAMES[label] for label in ALL_LABELS]
+
+GOLD_COLUMN_ALIASES = {
+    label: DISPLAY_NAMES[label]
+    for label in ALL_LABELS
+    if DISPLAY_NAMES[label] != label
 }
 
 GOLD_COLUMN_CANDIDATES = {
@@ -175,6 +217,74 @@ def _first_existing(candidates: list[Path], label: str) -> Path:
     raise FileNotFoundError(f"Artefact {label} introuvable. Chemins testés: {checked}")
 
 
+def labels_from_config(config_path: str | Path) -> list[str]:
+    """Lit l'ordre des labels depuis une config Hugging Face/ONNX."""
+    config = json.loads(Path(config_path).read_text(encoding="utf-8"))
+    raw = config.get("id2label", {})
+    return [raw.get(str(index), f"LABEL_{index}") for index in range(len(raw))]
+
+
+def assert_label_order(config_path: str | Path, expected: list[str] = ALL_LABELS) -> None:
+    """Vérifie que la config modèle suit l'ordre canonique EMOTYC."""
+    labels = labels_from_config(config_path)
+    if labels != expected:
+        raise RuntimeError(f"Ordre des labels incompatible dans {config_path}")
+
+
+def load_tokenizer(tokenizer_path: str | Path) -> "Tokenizer":
+    """Charge le tokenizer partagé par les modèles ONNX EMOTYC."""
+    from tokenizers import Tokenizer
+
+    tokenizer = Tokenizer.from_file(str(tokenizer_path))
+    tokenizer.enable_truncation(max_length=512)
+    return tokenizer
+
+
+def load_onnx_session(model_path: str | Path, intra_threads: int = 2) -> Any:
+    """Charge une session ONNX Runtime avec les options EMOTYC standard."""
+    import onnxruntime as ort
+
+    options = ort.SessionOptions()
+    options.intra_op_num_threads = intra_threads
+    options.inter_op_num_threads = 1
+    options.execution_mode = ort.ExecutionMode.ORT_SEQUENTIAL
+    options.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_ALL
+    options.enable_cpu_mem_arena = True
+    options.enable_mem_pattern = True
+    options.log_severity_level = 3
+
+    providers = ["CPUExecutionProvider"]
+    available_providers = ort.get_available_providers()
+    if "CUDAExecutionProvider" in available_providers:
+        providers.insert(0, "CUDAExecutionProvider")
+    return ort.InferenceSession(str(model_path), sess_options=options, providers=providers)
+
+
+def predictor_from_paths(
+    *,
+    model_path: str | Path,
+    tokenizer_path: str | Path,
+    config_path: str | Path | None = None,
+    intra_threads: int = 2,
+) -> EmotycPredictor:
+    """Construit un prédicteur ONNX à partir de chemins explicites."""
+    if config_path is not None:
+        assert_label_order(config_path)
+    tokenizer = load_tokenizer(tokenizer_path)
+    session = load_onnx_session(model_path, intra_threads=intra_threads)
+    input_names = {inp.name for inp in session.get_inputs()}
+    pad_id = tokenizer.token_to_id("<pad>")
+    if pad_id is None:
+        pad_id = 1
+    return EmotycPredictor(
+        session=session,
+        tokenizer=tokenizer,
+        labels=ALL_LABELS,
+        input_names=input_names,
+        pad_id=int(pad_id),
+    )
+
+
 def resolve_model_artifacts(
     model_dir: str | Path | None = DEFAULT_MODEL_DIR,
     model_name: str = DEFAULT_MODEL_NAME,
@@ -240,25 +350,7 @@ def get_predictor(
     if pad_id is None:
         pad_id = 1
 
-    import onnxruntime as ort
-
-    # Configurer la session ONNX Runtime
-    options = ort.SessionOptions()
-    options.intra_op_num_threads = intra_threads
-    options.inter_op_num_threads = 1
-    options.execution_mode = ort.ExecutionMode.ORT_SEQUENTIAL
-    options.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_ALL
-    options.enable_cpu_mem_arena = True
-    options.enable_mem_pattern = True
-    options.log_severity_level = 3
-
-    # Utiliser le GPU CUDA si disponible
-    providers = ["CPUExecutionProvider"]
-    available_providers = ort.get_available_providers()
-    if "CUDAExecutionProvider" in available_providers:
-        providers.insert(0, "CUDAExecutionProvider")
-
-    session = ort.InferenceSession(str(onnx_path), sess_options=options, providers=providers)
+    session = load_onnx_session(onnx_path, intra_threads=intra_threads)
     input_names = {inp.name for inp in session.get_inputs()}
 
     return EmotycPredictor(

@@ -25,7 +25,7 @@ Le depot contient maintenant deux familles de code :
 - `scripts/` et `experimentations/`, historiques et orientes execution directe.
 - `emotyc_eval/`, package reutilisable migre depuis `Eval-EMOTYC`.
 
-Prochaine etape recommandee : faire de `emotyc_eval` le package canonique pour
+Tâche : faire de `emotyc_eval` le package canonique pour
 les constantes, l'inference ONNX, les metriques et les entrees CLI simples. Les
 scripts historiques doivent devenir des wrappers minces ou etre deplaces dans le
 package.

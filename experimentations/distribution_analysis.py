@@ -18,25 +18,29 @@ import pandas as pd
 from collections import Counter
 from scipy import stats
 
+from emotyc_eval.common import (
+    ALL_DISPLAY_LABELS,
+    DISPLAY_NAMES,
+    EMOTION_LABELS,
+    EMOTYC_LABEL2ID,
+    MODE_LABELS,
+)
+
 # ════════════════════════════════════════════════════════════════
 #  CONSTANTS — 19 labels in canonical order
 # ════════════════════════════════════════════════════════════════
-LABELS_19 = [
-    "Emo",
-    "Colère", "Dégoût", "Joie", "Peur", "Surprise", "Tristesse",
-    "Admiration", "Culpabilité", "Embarras", "Fierté", "Jalousie", "Autre",
-    "Comportementale", "Désignée", "Montrée", "Suggérée",
-    "Base", "Complexe",
-]
-EMOTIONS_12 = LABELS_19[1:13]
-MODES_4 = LABELS_19[13:17]
+LABELS_19 = ALL_DISPLAY_LABELS
+EMOTIONS_12 = [DISPLAY_NAMES[label] for label in EMOTION_LABELS]
+MODES_4 = [DISPLAY_NAMES[label] for label in MODE_LABELS]
+EMOTION_INDICES = [EMOTYC_LABEL2ID[label] for label in EMOTION_LABELS]
+MODE_INDICES = [EMOTYC_LABEL2ID[label] for label in MODE_LABELS]
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 def load_xlsx(rel_path, split_filter=None):
     """Load an XLSX and return the (N, 19) binary label matrix."""
-    df = pd.read_excel(os.path.join(ROOT, rel_path))
+    df = pd.read_excel(os.path.join(ROOT, rel_path.replace("\\", os.sep)))
     if split_filter and "split" in df.columns:
         df = df[df["split"] == split_filter].reset_index(drop=True)
     mat = np.zeros((len(df), len(LABELS_19)), dtype=np.float32)
@@ -106,11 +110,11 @@ for metric_name, func in [
     ("Mean active labels (all 19)",     lambda Y: Y.sum(axis=1).mean()),
     ("Median active labels (all 19)",   lambda Y: np.median(Y.sum(axis=1))),
     ("Std active labels (all 19)",      lambda Y: Y.sum(axis=1).std()),
-    ("Mean active emotions (12)",       lambda Y: Y[:, 1:13].sum(axis=1).mean()),
-    ("Mean active modes (4)",           lambda Y: Y[:, 13:17].sum(axis=1).mean()),
+    ("Mean active emotions (12)",       lambda Y: Y[:, EMOTION_INDICES].sum(axis=1).mean()),
+    ("Mean active modes (4)",           lambda Y: Y[:, MODE_INDICES].sum(axis=1).mean()),
     ("% instances with 0 active labels",lambda Y: 100 * (Y.sum(axis=1) == 0).mean()),
-    ("% instances with ≥3 active emot.",lambda Y: 100 * (Y[:, 1:13].sum(axis=1) >= 3).mean()),
-    ("% instances with ≥2 modes",       lambda Y: 100 * (Y[:, 13:17].sum(axis=1) >= 2).mean()),
+    ("% instances with ≥3 active emot.",lambda Y: 100 * (Y[:, EMOTION_INDICES].sum(axis=1) >= 3).mean()),
+    ("% instances with ≥2 modes",       lambda Y: 100 * (Y[:, MODE_INDICES].sum(axis=1) >= 2).mean()),
     ("Max active labels seen",          lambda Y: int(Y.sum(axis=1).max())),
 ]:
     row = f"{metric_name:<35s}"
@@ -177,13 +181,13 @@ def print_cooc_matrix(cooc, names, title):
 
 
 # Emotion × Emotion co-occurrences
-emo_indices = list(range(1, 13))  # indices 1-12 in LABELS_19
+emo_indices = EMOTION_INDICES
 for name, Y in datasets.items():
     cooc = compute_cooccurrence(Y, emo_indices)
     print_cooc_matrix(cooc, EMOTIONS_12, f"Emotion×Emotion co-occurrence (normalized) — {name}")
 
 # Emotion × Mode co-occurrences
-mode_indices = list(range(13, 17))  # indices 13-16 in LABELS_19
+mode_indices = MODE_INDICES
 for name, Y in datasets.items():
     # Cross co-occurrence: emotion (rows) × mode (cols)
     n_emo = 12
@@ -191,7 +195,7 @@ for name, Y in datasets.items():
     cross = np.zeros((n_emo, n_mode))
     for i in range(n_emo):
         for j in range(n_mode):
-            cross[i, j] = ((Y[:, 1 + i] == 1) & (Y[:, 13 + j] == 1)).sum()
+            cross[i, j] = ((Y[:, EMOTION_INDICES[i]] == 1) & (Y[:, MODE_INDICES[j]] == 1)).sum()
     if Y.shape[0] > 0:
         cross = cross / Y.shape[0]
     print(f"\n  Emotion×Mode cross co-occurrence (normalized) — {name}")
@@ -323,7 +327,7 @@ print("=" * 80)
 
 for name, Y in datasets.items():
     density = Y.sum(axis=1).mean()
-    emo_count = Y[:, 1:13].sum(axis=1).mean()
+    emo_count = Y[:, EMOTION_INDICES].sum(axis=1).mean()
     print(f"  {name:<25s}  n={Y.shape[0]:>5d}  density={density:.2f}  emo_count={emo_count:.2f}")
 
 print("\nAnalysis complete.")
