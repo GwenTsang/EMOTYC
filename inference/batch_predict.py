@@ -6,18 +6,6 @@ EMOTYC Batch Predict — Script 1/3
 Charge le modèle EMOTYC une seule fois, parcourt tous les fichiers XLSX
 d'un répertoire donné, et exécute l'inférence pour une condition donnée.
 Sauvegarde les résultats (probas + prédictions binaires) en CSV.
-
-Usage :
-    # Condition par défaut (bca template, seuil fixe 0.5, sans contexte)
-    python scripts/emotyc_batch_predict.py \\
-        --input-dir golds/ \\
-        --out-dir results/predictions
-
-    # Condition spécifique
-    python scripts/emotyc_batch_predict.py \\
-        --input-dir golds/ \\
-        --out-dir results/predictions \\
-        --use-context --no-template
 """
 
 import argparse

@@ -1,17 +1,4 @@
 #!/usr/bin/env python3
-"""
-Comparative distribution analysis of the 19 EMOTYC labels across three datasets:
-  1. data/emotexttokids_gold_flat.xlsx  (EmoTextToKids — training data)
-  2. outputs/homophobie/homophobie_annotations_gold_flat.xlsx
-  3. outputs/obésité/obésité_annotations_gold_flat.xlsx
-
-Outputs:
-  - Per-label distribution tables
-  - Density analysis (number of active labels per instance)
-  - Co-occurrence matrices (emotion×emotion, emotion×mode)
-  - Profile rarity analysis
-"""
-
 import os
 import numpy as np
 import pandas as pd

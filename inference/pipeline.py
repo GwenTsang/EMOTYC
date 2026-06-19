@@ -20,7 +20,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from emotyc_eval.batch_predict import (
+from EMOTYC.inference.batch_predict import (
     load_model,
     discover_xlsx_files,
     load_all_xlsx,
@@ -29,7 +29,7 @@ from emotyc_eval.batch_predict import (
     build_condition_tag,
     build_condition_description,
 )
-from emotyc_eval.sanity_check import (
+from eval.sanity_check import (
     run_all_checks,
     print_sanity_report,
     export_sanity_report,
